@@ -21,11 +21,6 @@ ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "models.json"
 OUT = ROOT / "out"
 
-# Third-party measurement ledgers, merged into models.json at build time.
-# Keeping them separate means provenance stays separate: a bad ledger is one
-# file to delete, not a diff to unpick from the curated rows.
-LEDGERS = ("velogb10.json", "miaai.json")
-
 # ---- hardware budget -------------------------------------------------------
 # 2 x DGX Spark (GB10). The OS reports ~121 GiB of unified memory per unit.
 VRAM_GIB_PER_UNIT = 121.0
@@ -72,11 +67,19 @@ VERDICT_LABEL = {
 }
 
 
+def ledger_paths() -> list[Path]:
+    """Every data/*.json except the curated file and the AA score join.
+
+    Third-party measurements live in their own files, one per source, so
+    provenance stays separate: a bad ledger is one file to delete, not a diff
+    to unpick from the curated rows. Adding a source is dropping in a file.
+    """
+    skip = {"models.json", "aa.json"}
+    return sorted(p for p in (ROOT / "data").glob("*.json") if p.name not in skip)
+
+
 def merge_ledgers(data: dict) -> None:
-    for name in LEDGERS:
-        path = ROOT / "data" / name
-        if not path.exists():
-            continue
+    for path in ledger_paths():
         ledger = json.loads(path.read_text())
         by_id = {m["id"]: m for m in data["models"]}
         for m in ledger["models"]:

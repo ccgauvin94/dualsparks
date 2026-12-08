@@ -1,0 +1,36 @@
+{
+  "source": {
+    "label": "jayleaton, deepseek-v41-tensorfold-spark",
+    "url": "https://github.com/jayleaton/deepseek-v41-tensorfold-spark"
+  },
+  "models": [
+    {
+      "id": "deepseek-v4-1-flash-1017",
+      "recipes": [
+        {
+          "quant": "EXL3 2.8 bpw (flash17)",
+          "size_gib": 189.8,
+          "bpw": 2.8,
+          "engine": "TensorFold",
+          "split": "TP=2, CX7",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 32768, "tps": 2349},
+            {"ctx": 131072, "tps": 2198}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 87.9},
+            {"ctx": 32768, "tps": 64.1},
+            {"ctx": 131072, "tps": 64.9}
+          ],
+          "note": "4 slots at 1M, 2.1M-token pool. Decode barely moves from 32K to 131K, where the veloGB10 row collapses to 6.9. 356-item task suite matched Mia's 2.9 bpw pack within noise",
+          "source": {
+            "label": "jayleaton, 2026-11",
+            "url": "https://github.com/jayleaton/deepseek-v41-tensorfold-spark"
+          }
+        }
+      ]
+    }
+  ]
+}
