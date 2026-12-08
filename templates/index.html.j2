@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>2× DGX Spark — model reference</title>
-<meta name="description" content="What actually runs on two DGX Sparks: the best recipe each source measured, with quant, context, prefill and decode.">
+<meta name="description" content="What actually runs on two DGX Sparks: quant, engine, context, prefill and decode, one row per source.">
 <link rel="stylesheet" href="style.css">
 <style>
-  /* Narrow cards: 3-4 across, equal heights per row, table keeps only the two
-     numbers as columns and everything else rides in the quant cell. */
   main.grid {
     grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
     gap: 16px;
@@ -23,20 +21,14 @@
   .head { gap: 10px; margin-bottom: 10px; }
   h2 { font-size: 15px; }
   .meta { font-size: 11px; gap: 3px 8px; }
-  .stats {
-    display: flex;
-    flex: 0 0 auto;
-    gap: 12px;
-    text-align: right;
-  }
+  .stats { display: flex; flex: 0 0 auto; gap: 14px; text-align: right; }
   .stats .stat { display: flex; flex-direction: column; }
   .stats .num { font-size: 16px; }
   .stats .lbl { font-size: 9px; margin-top: 2px; }
-  /* About three recipe rows; beyond that the table scrolls inside the card
-     instead of stretching it. */
+  /* Roughly three or four rows; beyond that the table scrolls in place. */
   .tablewrap {
     flex: 1 1 auto;
-    max-height: 236px;
+    max-height: 180px;
     overflow-y: auto;
     scrollbar-width: thin;
   }
@@ -48,19 +40,17 @@
   }
   table { font-size: 11px; }
   thead th { font-size: 9px; padding: 0 3px 4px; }
-  tbody td { padding: 7px 3px; }
-  .quant { width: auto; }
-  .numcell { width: 21%; }
-  /* Context is a headline fact, not decoration: read it first in the cell. */
-  .quant .ctxline { display: block; margin-top: 3px; font-size: 10px; color: var(--muted); }
-  .quant .ctxline b { font-weight: 600; color: var(--fg); }
-  .quant .ctxline .dim { color: var(--faint); }
-  .quant .src { display: block; margin-top: 3px; font-size: 9px; color: var(--faint); }
-  .quant .src:hover { color: var(--accent); }
-  .quant .sub { font-size: 9px; }
-  /* Sub-4-bit lanes are visible by default now; the toggle hides them. */
+  tbody td { padding: 6px 3px; vertical-align: top; }
+  .quant { width: 44%; }
+  .engine { width: 17%; }
+  .ctx, .prefill, .decode { width: 13%; white-space: nowrap; }
+  .quant code { font-size: 10px; }
+  .quant a { color: inherit; }
+  .quant a:hover code { color: var(--accent); }
+  .engine { font-size: 10px; color: var(--muted); }
+  .main { font-size: 12px; }
   tr.low, tr.low:hover { opacity: 1; }
-  .links { margin-top: auto; padding-top: 10px; font-size: 9px; }
+  .links { margin-top: auto; padding-top: 8px; font-size: 9px; }
   @media (max-width: 700px) {
     main.grid { grid-template-columns: 1fr; }
     .head { flex-direction: column; }
@@ -73,7 +63,6 @@
 
 <header>
   <h1>2× DGX Spark</h1>
-  <p class="lede">Every open-weights model that fits in two Sparks — one row per source, showing the best that source measured.</p>
   <dl class="specs">
     <div><dt>Memory</dt><dd>{{ total_gib|num }} GiB</dd></div>
     <div><dt>Usable</dt><dd>~{{ usable|num }} GiB</dd></div>
@@ -87,12 +76,10 @@
   <select id="sort" aria-label="Sort models">
     <option value="aa-desc" selected>AA score ↓</option>
     <option value="aa-asc">AA score ↑</option>
-    <option value="ctx-desc">Max context ↓</option>
-    <option value="ctx-asc">Max context ↑</option>
+    <option value="ctx-desc">Context ↓</option>
+    <option value="ctx-asc">Context ↑</option>
     <option value="decode-desc">Decode ↓</option>
     <option value="decode-asc">Decode ↑</option>
-    <option value="size-desc">Size ↓</option>
-    <option value="size-asc">Size ↑</option>
     <option value="name-asc">Name A–Z</option>
   </select>
   <label class="toggle">
@@ -107,26 +94,16 @@
   <span id="count" class="count"></span>
 </div>
 
-<p class="howto">
-  Decode is tokens/s for one request — <strong>code</strong> first, prose underneath.
-  Prefill is prompt tokens/s. <strong>c=</strong> is the highest concurrency measured.
-  Context is the window the recipe is set up for, not the depth it was benchmarked at.
-  <strong>Compute</strong> is total minus the n-gram tables: the parameters that cost per-token work.
-  Everything is shown by default; tick a box to filter down.
-</p>
-
 {% macro card(m) %}
 <article class="model"
   data-name="{{ m.search_key }}"
   data-aa="{{ m.aa.intelligence if m.aa.intelligence is not none else '' }}"
   data-ctx="{{ m.max_ctx or '' }}"
-  data-decode="{{ m.best_decode or '' }}"
-  data-size="{{ m.max_size or '' }}">
+  data-decode="{{ m.best_decode or '' }}">
   <div class="head">
     <div class="ident">
       <h2>{{ m.name }}</h2>
       <p class="meta">
-        <span class="family">{{ m.family }}</span>
         {% if m.params_total_b %}
         <span>{{ m.params_total_b }}B total</span>
         {% if m.params_ngram_b %}
@@ -142,12 +119,12 @@
       {% if m.aa.intelligence is not none %}
       <div class="stat">
         <a href="{{ m.aa.url }}" class="num">{{ m.aa.intelligence }}</a>
-        <span class="lbl">AA<br>{{ m.aa.index_version or '' }}</span>
+        <span class="lbl">AA</span>
       </div>
       {% else %}
       <div class="stat">
         <span class="num nil">—</span>
-        <span class="lbl">not<br>scored</span>
+        <span class="lbl">AA</span>
       </div>
       {% endif %}
       <div class="stat">
@@ -166,7 +143,9 @@
   <table>
     <thead>
       <tr>
-        <th>Quant · engine · size · ctx</th>
+        <th>Quant</th>
+        <th>Engine</th>
+        <th class="r">Context</th>
         <th class="r">Prefill</th>
         <th class="r">Decode</th>
       </tr>
@@ -175,23 +154,15 @@
     {% for r in m.recipes %}
       <tr{% if r.low %} class="low"{% endif %} data-fp4="{% if 'fp4' in r.quant|lower %}1{% else %}0{% endif %}">
         <td class="quant">
-          <code>{{ r.quant }}</code>
-          <span class="ctxline">
-            {% if r.max_ctx %}<b>{{ r.ctx_label }}</b> ctx{% else %}<span class="dim">ctx not stated</span>{% endif %}
-            <span class="dim">· {% if r.size_gib %}{{ r.size_gib }} GiB{% else %}size ?{% endif %}{% if r.kv_gib and r.kv_gib >= 0.5 %} +{{ r.kv_gib }} KV{% endif %}</span>
-          </span>
-          <span class="bpw">{% if r.bpw %}≈{{ r.bpw }} bpw{% else %}bpw ?{% endif %}{% if r.engine %} · {{ r.engine }}{% endif %}</span>
-          <a class="src" href="{{ r.source.url }}" title="{{ r.source.label }}">{{ r.source.label.split(',')[0] }}</a>
+          <a href="{{ r.source.url }}" title="{{ r.source.label }}"><code>{{ r.quant }}</code></a>
         </td>
-        <td class="r numcell">
-          {% if r.prefill_best %}<span class="main">{{ r.prefill_best|num }}</span>{% else %}<span class="nil">—</span>{% endif %}
-        </td>
-        <td class="r numcell">
+        <td class="engine">{{ r.engine }}</td>
+        <td class="r ctx">{{ r.ctx_label }}</td>
+        <td class="r prefill">{% if r.prefill_best %}<span class="main">{{ r.prefill_best|num }}</span>{% else %}<span class="nil">—</span>{% endif %}</td>
+        <td class="r decode">
           {% if r.code %}<span class="main">{{ r.code|num }}</span>
           {% elif r.decode_best %}<span class="main">{{ r.decode_best|num }}</span>
           {% else %}<span class="nil">—</span>{% endif %}
-          {% if r.prose %}<span class="sub">prose {{ r.prose|num }}</span>{% endif %}
-          {% if r.conc_best %}<span class="sub">c={{ r.conc_best.c }}: {{ r.conc_best.tps|num }}</span>{% endif %}
         </td>
       </tr>
     {% endfor %}
@@ -200,12 +171,6 @@
   </div>
   {% else %}
   <p class="empty">No measurements yet. If you've run this on two Sparks, the recipe row goes here — one JSON object.</p>
-  {% endif %}
-
-  {% if m.links %}
-  <p class="links">
-    {% for label, url in m.links.items() %}<a href="{{ url }}">{{ label }}</a>{% endfor %}
-  </p>
   {% endif %}
 </article>
 {% endmacro %}
@@ -216,7 +181,6 @@
 {% if unscored %}
 <div class="span-all" data-divider>
   <h2 class="section">Not scored on the current AA index</h2>
-  <p class="section-note">AA re-scores models against a new index every so often and marks older ones N/A. These are ordered by best measured decode instead.</p>
 </div>
 {% for m in unscored %}{{ card(m) }}{% endfor %}
 {% endif %}
@@ -224,7 +188,6 @@
 
 <footer>
   <p>{{ n_models }} models · {{ n_recipes }} recipes · generated {{ generated }}.</p>
-  <p>One row per source per weight pack: repeated runs of the same pack collapse. Every number is somebody's measurement, linked at the row. If a row has no source, it doesn't belong here.</p>
 </footer>
 
 <script>
@@ -238,8 +201,6 @@
   var count = document.getElementById('count');
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.model'));
 
-  // Browsers restore form state on reload; force the documented default:
-  // everything visible.
   fp4.checked = false;
   hideLowBox.checked = false;
 
@@ -265,7 +226,6 @@
         if (keep) visibleRows++;
       }
       var nameHit = !term || c.dataset.name.indexOf(term) !== -1;
-      // A card with no rows survives only when no row filter is active.
       var rowHit = rows.length ? visibleRows > 0 : (!onlyFp4 && !hideLow);
       var hit = nameHit && rowHit;
       c.hidden = !hit;
@@ -285,8 +245,6 @@
       }
       var av = value(a, key);
       var bv = value(b, key);
-      // A model with no measurement for this key always sorts last,
-      // in both directions — a missing score is not a low score.
       if (av === null && bv === null) return a.dataset.name < b.dataset.name ? -1 : 1;
       if (av === null) return 1;
       if (bv === null) return -1;
