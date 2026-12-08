@@ -21,6 +21,11 @@ ROOT = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data" / "models.json"
 OUT = ROOT / "out"
 
+# Third-party measurement ledgers, merged into models.json at build time.
+# Keeping them separate means provenance stays separate: a bad ledger is one
+# file to delete, not a diff to unpick from the curated rows.
+LEDGERS = ("velogb10.json",)
+
 # ---- hardware budget -------------------------------------------------------
 # 2 x DGX Spark (GB10). The OS reports ~121 GiB of unified memory per unit.
 VRAM_GIB_PER_UNIT = 121.0
@@ -67,6 +72,22 @@ VERDICT_LABEL = {
 }
 
 
+def merge_ledgers(data: dict) -> None:
+    for name in LEDGERS:
+        path = ROOT / "data" / name
+        if not path.exists():
+            continue
+        ledger = json.loads(path.read_text())
+        by_id = {m["id"]: m for m in data["models"]}
+        for m in ledger["models"]:
+            existing = by_id.get(m["id"])
+            if existing is not None:
+                existing.setdefault("recipes", []).extend(m.get("recipes", []))
+            else:
+                data["models"].append(m)
+                by_id[m["id"]] = m
+
+
 def validate(data: dict) -> None:
     """A row without a source doesn't belong on the site, so it fails the build."""
     problems = []
@@ -83,7 +104,7 @@ def validate(data: dict) -> None:
 
 
 def prepare(model: dict) -> dict:
-    params = model["params_total_b"]
+    params = model.get("params_total_b")
     kv_kib = model.get("kv_kib_per_token")
     recipes = []
 
@@ -104,7 +125,13 @@ def prepare(model: dict) -> dict:
         else:
             verdict = "fits"
 
-        bpw = r.get("bpw") or (bits_per_weight(size, params) if size else None)
+        if r.get("bpw"):
+            bpw = r["bpw"]
+        elif size and params:
+            bpw = bits_per_weight(size, params)
+        else:
+            bpw = None
+
         recipes.append({
             **r,
             "units": units,
@@ -147,6 +174,7 @@ def build() -> Path:
             if m["id"] in fetched:
                 m.setdefault("aa", {}).update(fetched[m["id"]])
 
+    merge_ledgers(data)
     validate(data)
 
     units = data["hardware"]["units"]

@@ -1,0 +1,151 @@
+{
+  "source": {
+    "label": "veloGB10, PERFORMANCE.md snapshot 2026-12-01",
+    "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md",
+    "engine": "veloGB10 v0.8.1, master caa439ef, sm_121a"
+  },
+  "models": [
+    {
+      "id": "qwen3-8-flash-next",
+      "name": "Qwen3.8-Flash-Next",
+      "family": "Qwen3.8",
+      "params_total_b": null,
+      "params_active_b": null,
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/qwen3-8-flash-next"},
+      "links": {
+        "EXL3 pack": "https://huggingface.co/doth4580/Qwen3.8-Flash-Next-EXL3-3.05bpw-DotH-MTP",
+        "FP4 pack": "https://huggingface.co/nvidia/Qwen3.8-Flash-Next-FP4-Local"
+      },
+      "recipes": [
+        {
+          "quant": "EXL3 3.05 bpw",
+          "size_gib": 80.3,
+          "bpw": 3.05,
+          "engine": "veloGB10",
+          "split": "TP=2, Velo-Fabric",
+          "units": 2,
+          "max_ctx": 24300,
+          "prefill": [{"ctx": 24300, "tps": 2935}],
+          "decode": [{"ctx": 0, "tps": 102.4}, {"ctx": 24300, "tps": 166.1}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 154.5}],
+          "note": "code greedy; sampled 91.6, story 86.7. Prefix-cache TTFT 1,353 -> 106 ms",
+          "source": {"label": "veloGB10, snapshot 2026-12-01", "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"}
+        },
+        {
+          "quant": "FP4-Local NVFP4",
+          "size_gib": 93.1,
+          "engine": "veloGB10",
+          "split": "TP=2, Velo-Fabric",
+          "units": 2,
+          "max_ctx": 24300,
+          "prefill": [{"ctx": 24300, "tps": 3042}],
+          "decode": [{"ctx": 0, "tps": 78.7}, {"ctx": 24300, "tps": 99.3}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 131.9}],
+          "note": "pack is 97-103 GB; sampled 76.5, story 60.4",
+          "source": {"label": "veloGB10, snapshot 2026-12-01", "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"}
+        }
+      ]
+    },
+    {
+      "id": "naive-n0-5-flash",
+      "name": "Naive-N0.5-Flash",
+      "family": "Naive",
+      "params_total_b": 309,
+      "params_active_b": null,
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": null},
+      "links": {"EXL3 pack": "https://huggingface.co/doth4580/Naive-N0.5-Flash-EXL3-3.5bpw"},
+      "recipes": [
+        {
+          "quant": "EXL3 3.5 bpw",
+          "size_gib": 130.9,
+          "bpw": 3.5,
+          "engine": "veloGB10",
+          "split": "TP=2, Velo-Fabric",
+          "units": 2,
+          "max_ctx": 8192,
+          "prefill": [{"ctx": 8192, "tps": 501}],
+          "decode": [{"ctx": 0, "tps": 51.9}],
+          "note": "pre-Wave 6 baseline: 309B MoE at 3.5 bpw on two boxes",
+          "source": {"label": "veloGB10, snapshot 2026-12-01", "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"}
+        }
+      ]
+    },
+    {
+      "id": "tencent-hy3-295b-a21b",
+      "name": "Tencent Hy3 295B A21B",
+      "family": "Tencent Hy3",
+      "params_total_b": 295,
+      "params_active_b": 21,
+      "released": "2026",
+      "kv_kib_per_token": 223,
+      "kv_note": "q4 KV: ~30 GB per rank at 256K",
+      "aa": {"intelligence": null, "url": null},
+      "links": {"NVFP4 pack": "https://huggingface.co/doth4580/Tencent-Hy3-295B-A21B-NVFP4"},
+      "recipes": [
+        {
+          "quant": "NVFP4",
+          "size_gib": 157.9,
+          "engine": "veloGB10",
+          "split": "TP=2, Velo-Fabric",
+          "units": 2,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 25}],
+          "note": "~80.2 GB weights per rank; MTP off. The only 295B model with a 2-box row here",
+          "source": {"label": "veloGB10, snapshot 2026-12-01", "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"}
+        }
+      ]
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling-2-Mini",
+      "family": "Inkling",
+      "params_total_b": null,
+      "params_active_b": null,
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/inkling-2-mini"},
+      "links": {"pack": "https://huggingface.co/thinkingmachines/Inkling-2-Mini"},
+      "recipes": [
+        {
+          "quant": "NVFP4 + DWarp-v1",
+          "size_gib": 17.7,
+          "engine": "veloGB10",
+          "split": "TP=2, Velo-Fabric",
+          "units": 2,
+          "max_ctx": 0,
+          "decode": [{"ctx": 0, "tps": 111}],
+          "note": "median across ANSI C 135 / Python 151 / philosophy 88.9 / story 78.6; TPOT 11.8 ms. +37.7% over stock DSpark",
+          "source": {"label": "veloGB10, snapshot 2026-12-01", "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"}
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8-27b",
+      "name": "Qwen3.8 27B",
+      "family": "Qwen3.8",
+      "params_total_b": 27,
+      "params_active_b": null,
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": null},
+      "links": {"NVFP4 pack": "https://huggingface.co/doth4580/Qwen3.8-27B-NVFP4-FULL"},
+      "recipes": [
+        {
+          "quant": "NVFP4-FULL + DFlash2",
+          "size_gib": 15.2,
+          "engine": "veloGB10",
+          "split": "TP=2, Velo-Fabric",
+          "units": 2,
+          "max_ctx": 0,
+          "decode": [{"ctx": 0, "tps": 39.1}],
+          "note": "sampled 43.3 t/s. EXL3 3.5 bpw reaches 60.3 t/s on the same pair",
+          "source": {"label": "veloGB10, snapshot 2026-12-01", "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"}
+        }
+      ]
+    }
+  ]
+}
