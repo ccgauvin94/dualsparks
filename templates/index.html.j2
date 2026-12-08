@@ -72,9 +72,8 @@
         <th>Fit</th>
         <th class="r">Max ctx</th>
         <th>Engine</th>
-        <th class="r">Prefill t/s</th>
-        <th class="r">Decode t/s</th>
-        <th class="r">TTFT</th>
+        <th class="r">Prefill</th>
+        <th class="r">Decode</th>
         <th>Source</th>
       </tr>
     </thead>
@@ -112,11 +111,7 @@
             {% for p in r.decode[1:] %}<span class="sub">{{ p.ctx|ctx }}: {{ p.tps|num }}</span>{% endfor %}
           {% else %}<span class="nil">—</span>{% endif %}
           {% for c in r.concurrent %}<span class="sub">{{ c.c }} users: {{ c.tps|num }}</span>{% endfor %}
-        </td>
-        <td class="r">
-          {% if r.ttft %}
-            {% for t in r.ttft[:2] %}<span class="main">{{ t.s }}s</span>{% if r.ttft|length > 1 %}<span class="sub">{{ t.ctx|ctx }}</span>{% endif %}{% endfor %}
-          {% else %}<span class="nil">—</span>{% endif %}
+          {% if r.ttft %}<span class="sub">TTFT {{ r.ttft[0].s }}s{% if r.ttft|length > 1 %} / {{ r.ttft[-1].s }}s{% endif %}</span>{% endif %}
         </td>
         <td class="source">
           <a href="{{ r.source.url }}">{{ r.source.label }}</a>
@@ -138,12 +133,14 @@
 </article>
 {% endmacro %}
 
-<main>
+<main class="grid">
 {% for m in scored %}{{ card(m) }}{% endfor %}
 
 {% if unscored %}
-<h2 class="section">Not scored on the current AA index</h2>
-<p class="section-note">AA re-scores models against a new index every so often and marks older ones N/A. These are ordered by best measured decode instead.</p>
+<div class="span-all">
+  <h2 class="section">Not scored on the current AA index</h2>
+  <p class="section-note">AA re-scores models against a new index every so often and marks older ones N/A. These are ordered by best measured decode instead.</p>
+</div>
 {% for m in unscored %}{{ card(m) }}{% endfor %}
 {% endif %}
 </main>
