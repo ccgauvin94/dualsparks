@@ -6,6 +6,104 @@
   },
   "models": [
     {
+      "id": "deepseek-v4-1-flash-1017",
+      "name": "DeepSeek V4.1 Flash-1017",
+      "family": "DeepSeek V4.1",
+      "params_total_b": null,
+      "params_active_b": null,
+      "released": "2026-10",
+      "kv_kib_per_token": null,
+      "aa": {
+        "intelligence": 32,
+        "index_version": "v5.0.2",
+        "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017"
+      },
+      "links": {
+        "EXL3 pack": "https://huggingface.co/doth4580/DeepSeek-V4.1-Flash-1017-Mia-EXL3-2.9bpw-Engram",
+        "official": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"
+      },
+      "recipes": [
+        {
+          "quant": "EXL3 2.9 bpw + Engram",
+          "size_gib": 197,
+          "bpw": 2.9,
+          "engine": "veloGB10",
+          "split": "TP=2, Velo-Fabric",
+          "units": 2,
+          "max_ctx": 65536,
+          "prefill": [
+            {"ctx": 24300, "tps": 2316}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 61.6},
+            {"ctx": 24300, "tps": 6.9}
+          ],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 176.7}
+          ],
+          "note": "197 GiB of resident trunk; the other ~190 GiB of Engram tables stream from NVMe (256 MiB row cache). Sampled 91.4, story 54.1. Decode collapses to 6.9 t/s at 24.3K",
+          "source": {
+            "label": "veloGB10, snapshot 2026-12-01",
+            "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3-6-35b-a3b",
+      "name": "Qwen3.6 35B A3B",
+      "family": "Qwen3.6",
+      "params_total_b": 35,
+      "params_active_b": 3,
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": null},
+      "links": {},
+      "recipes": [
+        {
+          "quant": "EXL3 3.5 bpw",
+          "size_gib": 14.3,
+          "bpw": 3.5,
+          "engine": "veloGB10",
+          "split": "TP=2, Velo-Fabric",
+          "units": 2,
+          "max_ctx": 0,
+          "decode": [
+            {"ctx": 0, "tps": 80.6}
+          ],
+          "note": "size derived from 3.5 bpw x 35B; sampled 124.7 t/s. Context and KV not stated in the ledger",
+          "source": {
+            "label": "veloGB10, snapshot 2026-12-01",
+            "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3-5-122b-a10b",
+      "recipes": [
+        {
+          "quant": "NVFP4-MIXED",
+          "size_gib": 56.8,
+          "engine": "veloGB10",
+          "split": "TP=2, Velo-Fabric",
+          "units": 2,
+          "max_ctx": 0,
+          "prefill": [
+            {"ctx": 2048, "tps": 504}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 46.1}
+          ],
+          "note": "Oct 2026 baseline: code 46.1, prose 32.6, c=4 14.5-15.0 per lane. Size derived from 4 bpw x 122B; the pack is NVFP4-MIXED so some layers are wider",
+          "source": {
+            "label": "veloGB10, snapshot 2026-12-01",
+            "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"
+          }
+        }
+      ]
+    },
+    {
       "id": "qwen3-8-flash-next",
       "name": "Qwen3.8-Flash-Next",
       "family": "Qwen3.8",
