@@ -5,6 +5,30 @@
   },
   "models": [
     {
+      "id": "deepseek-v4-flash-0731",
+      "recipes": [
+        {
+          "quant": "DSpark + NVFP4 MLA KV",
+          "size_gib": 157,
+          "engine": "vLLM",
+          "split": "TP=2, Ray",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [
+            {"ctx": 0, "tps": 75}
+          ],
+          "concurrent": [
+            {"c": 6, "ctx": 0, "tps": 160}
+          ],
+          "note": "62-83 single-stream on one chat at any length through 128K; 160-190 aggregate on six short chats (30-37 per stream). NVFP4 MLA pool holds 2.33M tokens in 17.04 GiB",
+          "source": {
+            "label": "MiaAI-Lab, DeepSeek-v4-Flash-DSpark-2x",
+            "url": "https://github.com/MiaAI-Lab/DeepSeek-v4-Flash-DSpark-2x-DGX-Spark"
+          }
+        }
+      ]
+    },
+    {
       "id": "inkling-2-small",
       "name": "Inkling-2-Small",
       "family": "Inkling",
