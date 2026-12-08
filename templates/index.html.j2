@@ -43,12 +43,10 @@
 </div>
 
 <p class="howto">
-  <strong>Decode</strong> is tokens/s for a single request; <strong>prefill</strong> is prompt tokens/s.
-  <strong>Max ctx</strong> is the context the recipe is set up for, not the depth the benchmark ran at —
-  the small numbers under each cell are the depths actually measured.
-  <strong>Total − n-gram</strong> is the parameters that cost per-token compute; n-gram tables cost memory only.
+  Decode is tokens/s for one request — <strong>code</strong> first, prose underneath.
+  Prefill is prompt tokens/s. <strong>c=</strong> is the highest concurrency measured.
+  <strong>Total − n-gram</strong> is the parameters that cost per-token compute.
   Rows dimmed grey are below {{ low_threshold|int }} bits per weight.
-  A model with no AA score sorts last, whichever direction you pick.
 </p>
 
 {% macro card(m) %}
@@ -69,7 +67,6 @@
         <span>{{ m.params_core_b|num if m.params_core_b else '—' }}B total − n-gram</span>
         {% if m.params_active_b %}<span>{{ m.params_active_b }}B active</span>{% endif %}
         {% endif %}
-        {% if m.released %}<span>{{ m.released }}</span>{% endif %}
         {% if m.one_unit %}<span class="pill">fits on 1</span>{% endif %}
       </p>
     </div>
@@ -104,9 +101,7 @@
       <tr{% if r.low %} class="low"{% endif %}>
         <td class="quant">
           <code>{{ r.quant }}</code>
-          {% if r.variant %}<span class="variant">{{ r.variant }}</span>{% endif %}
           <span class="bpw">{% if r.bpw %}≈{{ r.bpw }} bpw{% else %}bpw ?{% endif %}</span>
-          {% if r.note %}<span class="note">{{ r.note }}</span>{% endif %}
         </td>
         <td class="r">
           {% if r.size_gib %}{{ r.size_gib }} GiB{% else %}<span class="nil">—</span>{% endif %}
@@ -122,18 +117,14 @@
           {% if r.split %}<span class="sub">{{ r.split }}</span>{% endif %}
         </td>
         <td class="r numcell">
-          {% if r.prefill %}
-            <span class="main">{{ r.prefill[0].tps|num }}</span>
-            {% for p in r.prefill[1:] %}<span class="sub">{{ p.ctx|ctx }}: {{ p.tps|num }}</span>{% endfor %}
-          {% else %}<span class="nil">—</span>{% endif %}
+          {% if r.prefill_best %}<span class="main">{{ r.prefill_best|num }}</span>{% else %}<span class="nil">—</span>{% endif %}
         </td>
         <td class="r numcell">
-          {% if r.decode %}
-            <span class="main">{{ r.decode[0].tps|num }}</span>
-            {% for p in r.decode[1:] %}<span class="sub">{{ p.ctx|ctx }}: {{ p.tps|num }}</span>{% endfor %}
+          {% if r.code %}<span class="main">{{ r.code|num }}</span>
+          {% elif r.decode_best %}<span class="main">{{ r.decode_best|num }}</span>
           {% else %}<span class="nil">—</span>{% endif %}
-          {% for c in r.concurrent %}<span class="sub">{{ c.c }} users: {{ c.tps|num }}</span>{% endfor %}
-          {% if r.ttft %}<span class="sub">TTFT {{ r.ttft[0].s }}s{% if r.ttft|length > 1 %} / {{ r.ttft[-1].s }}s{% endif %}</span>{% endif %}
+          {% if r.prose %}<span class="sub">prose {{ r.prose|num }}</span>{% endif %}
+          {% if r.conc_best %}<span class="sub">c={{ r.conc_best.c }}: {{ r.conc_best.tps|num }}</span>{% endif %}
         </td>
         <td class="source">
           <a href="{{ r.source.url }}">{{ r.source.label }}</a>
@@ -169,7 +160,7 @@
 
 <footer>
   <p>{{ n_models }} models · {{ n_recipes }} recipes · generated {{ generated }}.</p>
-  <p>One row per source: each is that source's fastest recipe for the model, so a card compares stacks rather than repeating one stack's tuning steps. Every number is somebody's measurement, linked at the row. If a row has no source, it doesn't belong here.</p>
+  <p>One row per source: each is that source's fastest recipe for the model. Every number is somebody's measurement, linked at the row. If a row has no source, it doesn't belong here.</p>
 </footer>
 
 <script>
