@@ -38,6 +38,10 @@
   tbody td { padding: 7px 3px; }
   .quant { width: auto; }
   .numcell { width: 21%; }
+  /* Context is a headline fact, not decoration: read it first in the cell. */
+  .quant .ctxline { display: block; margin-top: 3px; font-size: 10px; color: var(--muted); }
+  .quant .ctxline b { font-weight: 600; color: var(--fg); }
+  .quant .ctxline .dim { color: var(--faint); }
   .quant .src { display: block; margin-top: 3px; font-size: 9px; color: var(--faint); }
   .quant .src:hover { color: var(--accent); }
   .quant .sub { font-size: 9px; }
@@ -91,6 +95,7 @@
 <p class="howto">
   Decode is tokens/s for one request — <strong>code</strong> first, prose underneath.
   Prefill is prompt tokens/s. <strong>c=</strong> is the highest concurrency measured.
+  Context is the window the recipe is set up for, not the depth it was benchmarked at.
   <strong>Compute</strong> is total minus the n-gram tables: the parameters that cost per-token work.
   Rows dimmed grey are below {{ low_threshold|int }} bits per weight.
 </p>
@@ -156,8 +161,11 @@
       <tr{% if r.low %} class="low"{% endif %} data-fp4="{% if 'fp4' in r.quant|lower %}1{% else %}0{% endif %}">
         <td class="quant">
           <code>{{ r.quant }}</code>
+          <span class="ctxline">
+            {% if r.max_ctx %}<b>{{ r.ctx_label }}</b> ctx{% else %}<span class="dim">ctx not stated</span>{% endif %}
+            <span class="dim">· {% if r.size_gib %}{{ r.size_gib }} GiB{% else %}size ?{% endif %}{% if r.kv_gib and r.kv_gib >= 0.5 %} +{{ r.kv_gib }} KV{% endif %}</span>
+          </span>
           <span class="bpw">{% if r.bpw %}≈{{ r.bpw }} bpw{% else %}bpw ?{% endif %}{% if r.engine %} · {{ r.engine }}{% endif %}</span>
-          <span class="sub">{% if r.size_gib %}{{ r.size_gib }} GiB{% else %}—{% endif %} · {{ r.ctx_label }}{% if r.kv_gib and r.kv_gib >= 0.5 %} +{{ r.kv_gib }} KV{% endif %}</span>
           <a class="src" href="{{ r.source.url }}" title="{{ r.source.label }}">{{ r.source.label.split(',')[0] }}</a>
         </td>
         <td class="r numcell">
@@ -213,6 +221,7 @@
   var fp4 = document.getElementById('fp4');
   var sortSel = document.getElementById('sort');
   var count = document.getElementById('count');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.model'));
 
   function value(el, key) {
     var v = el.dataset[key];
@@ -275,8 +284,6 @@
       grid.insertBefore(divider, grid.firstChild);
     }
   }
-
-  var cards = Array.prototype.slice.call(grid.querySelectorAll('.model'));
 
   q.addEventListener('input', apply);
   fp4.addEventListener('change', apply);
