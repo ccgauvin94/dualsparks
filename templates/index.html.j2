@@ -46,6 +46,7 @@
   <strong>Decode</strong> is tokens/s for a single request; <strong>prefill</strong> is prompt tokens/s.
   <strong>Max ctx</strong> is the context the recipe is set up for, not the depth the benchmark ran at —
   the small numbers under each cell are the depths actually measured.
+  <strong>Total − n-gram</strong> is the parameters that cost per-token compute; n-gram tables cost memory only.
   Rows dimmed grey are below {{ low_threshold|int }} bits per weight.
   A model with no AA score sorts last, whichever direction you pick.
 </p>
@@ -62,7 +63,12 @@
       <h2>{{ m.name }}</h2>
       <p class="meta">
         <span class="family">{{ m.family }}</span>
-        {% if m.params_total_b %}<span>{{ m.params_total_b }}B total{% if m.params_active_b %} · {{ m.params_active_b }}B active{% endif %}</span>{% endif %}
+        {% if m.params_total_b %}
+        <span>{{ m.params_total_b }}B total</span>
+        <span>{{ m.params_ngram_b|num if m.params_ngram_b else '—' }}B n-gram</span>
+        <span>{{ m.params_core_b|num if m.params_core_b else '—' }}B total − n-gram</span>
+        {% if m.params_active_b %}<span>{{ m.params_active_b }}B active</span>{% endif %}
+        {% endif %}
         {% if m.released %}<span>{{ m.released }}</span>{% endif %}
         {% if m.one_unit %}<span class="pill">fits on 1</span>{% endif %}
       </p>

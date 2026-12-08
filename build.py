@@ -151,6 +151,7 @@ def validate(data: dict) -> None:
 
 def prepare(model: dict) -> dict:
     params = model.get("params_total_b")
+    ngram = model.get("params_ngram_b")
     kv_kib = model.get("kv_kib_per_token")
     recipes = []
 
@@ -203,10 +204,15 @@ def prepare(model: dict) -> dict:
     sizes = [r["size_gib"] for r in recipes if r.get("size_gib")]
     aa = model.get("aa") or {}
 
+    # N-gram tables (Engram, lookup tables) are parameters that cost memory but
+    # not per-token compute, so the card separates them from the rest.
+    core = round(params - ngram, 1) if (params and ngram) else None
+
     return {
         **model,
         "aa": aa,
         "recipes": recipes,
+        "params_core_b": core,
         "best_decode": max(decodes) if decodes else None,
         "max_ctx": max(ctxs) if ctxs else None,
         "max_size": max(sizes) if sizes else None,
