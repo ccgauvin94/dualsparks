@@ -23,6 +23,17 @@
 
 <div class="controls">
   <input id="q" type="search" placeholder="Filter models…" autocomplete="off" spellcheck="false">
+  <select id="sort" aria-label="Sort models">
+    <option value="aa-desc" selected>AA score ↓</option>
+    <option value="aa-asc">AA score ↑</option>
+    <option value="ctx-desc">Max context ↓</option>
+    <option value="ctx-asc">Max context ↑</option>
+    <option value="decode-desc">Decode ↓</option>
+    <option value="decode-asc">Decode ↑</option>
+    <option value="size-desc">Size ↓</option>
+    <option value="size-asc">Size ↑</option>
+    <option value="name-asc">Name A–Z</option>
+  </select>
   <label class="toggle">
     <input type="checkbox" id="low">
     Show &lt;{{ low_threshold|int }}-bit quants
@@ -36,11 +47,16 @@
   <strong>Max ctx</strong> is the context the recipe is set up for, not the depth the benchmark ran at —
   the small numbers under each cell are the depths actually measured.
   Rows dimmed grey are below {{ low_threshold|int }} bits per weight.
-  Sorted by AA intelligence index; a blank means AA hasn't scored the model on the current index, not that it's bad.
+  A model with no AA score sorts last, whichever direction you pick.
 </p>
 
 {% macro card(m) %}
-<article class="model" data-name="{{ m.search_key }}">
+<article class="model"
+  data-name="{{ m.search_key }}"
+  data-aa="{{ m.aa.intelligence if m.aa.intelligence is not none else '' }}"
+  data-ctx="{{ m.max_ctx or '' }}"
+  data-decode="{{ m.best_decode or '' }}"
+  data-size="{{ m.max_size or '' }}">
   <div class="head">
     <div class="ident">
       <h2>{{ m.name }}</h2>
@@ -137,7 +153,7 @@
 {% for m in scored %}{{ card(m) }}{% endfor %}
 
 {% if unscored %}
-<div class="span-all">
+<div class="span-all" data-divider>
   <h2 class="section">Not scored on the current AA index</h2>
   <p class="section-note">AA re-scores models against a new index every so often and marks older ones N/A. These are ordered by best measured decode instead.</p>
 </div>
@@ -152,27 +168,86 @@
 
 <script>
 (function () {
+  var grid = document.querySelector('main.grid');
+  var divider = document.querySelector('[data-divider]');
   var q = document.getElementById('q');
   var low = document.getElementById('low');
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.model'));
+  var sortSel = document.getElementById('sort');
   var count = document.getElementById('count');
 
-  function apply() {
-    var term = q.value.trim().toLowerCase();
+  function value(el, key) {
+    var v = el.dataset[key];
+    return v === undefined || v === '' ? null : parseFloat(v);
+  }
+
+  function countVisible() {
+    var cards = grid.querySelectorAll('.model');
     var shown = 0;
-    cards.forEach(function (c) {
-      var hit = !term || c.dataset.name.indexOf(term) !== -1;
-      c.hidden = !hit;
-      if (hit) shown++;
-    });
+    for (var i = 0; i < cards.length; i++) {
+      if (!cards[i].hidden) shown++;
+    }
     count.textContent = shown + ' / ' + cards.length;
   }
 
-  q.addEventListener('input', apply);
+  function sortCards() {
+    var mode = sortSel.value.split('-');
+    var key = mode[0];
+    var asc = mode[1] === 'asc';
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.model'));
+
+    cards.sort(function (a, b) {
+      if (key === 'name') {
+        return a.dataset.name < b.dataset.name ? -1 : 1;
+      }
+      var av = value(a, key);
+      var bv = value(b, key);
+      // A model with no measurement for this key always sorts last,
+      // in both directions — a missing score is not a low score.
+      if (av === null && bv === null) return a.dataset.name < b.dataset.name ? -1 : 1;
+      if (av === null) return 1;
+      if (bv === null) return -1;
+      return asc ? av - bv : bv - av;
+    });
+
+    cards.forEach(function (c) { grid.appendChild(c); });
+
+    if (!divider) return;
+    if (key !== 'aa') {
+      divider.hidden = true;
+      return;
+    }
+    divider.hidden = false;
+    var lastScored = null;
+    cards.forEach(function (c) {
+      if (value(c, 'aa') !== null) lastScored = c;
+    });
+    if (lastScored) {
+      lastScored.after(divider);
+    } else {
+      grid.insertBefore(divider, grid.firstChild);
+    }
+  }
+
+  function filterCards() {
+    var term = q.value.trim().toLowerCase();
+    var cards = grid.querySelectorAll('.model');
+    for (var i = 0; i < cards.length; i++) {
+      cards[i].hidden = term !== '' && cards[i].dataset.name.indexOf(term) === -1;
+    }
+    countVisible();
+  }
+
+  q.addEventListener('input', filterCards);
   low.addEventListener('change', function () {
     document.body.classList.toggle('show-low', low.checked);
   });
-  apply();
+  sortSel.addEventListener('change', function () {
+    sortCards();
+    countVisible();
+  });
+
+  sortCards();
+  countVisible();
 })();
 </script>
 

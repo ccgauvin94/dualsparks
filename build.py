@@ -152,6 +152,8 @@ def prepare(model: dict) -> dict:
         })
 
     decodes = [r["decode"][0]["tps"] for r in recipes if r["decode"]]
+    ctxs = [r["max_ctx"] for r in recipes if r.get("max_ctx")]
+    sizes = [r["size_gib"] for r in recipes if r.get("size_gib")]
     aa = model.get("aa") or {}
 
     return {
@@ -159,6 +161,8 @@ def prepare(model: dict) -> dict:
         "aa": aa,
         "recipes": recipes,
         "best_decode": max(decodes) if decodes else None,
+        "max_ctx": max(ctxs) if ctxs else None,
+        "max_size": max(sizes) if sizes else None,
         "one_unit": any(r["units"] == 1 and r["verdict"] == "fits" for r in recipes),
         "search_key": model["name"].lower(),
     }
