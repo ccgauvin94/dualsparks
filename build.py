@@ -94,8 +94,8 @@ def best_per_source(recipes: list[dict]) -> list[dict]:
 
 
 def ledger_paths() -> list[Path]:
-    """Every data/*.json except the curated file and the AA score join."""
-    skip = {"models.json", "aa.json"}
+    """Every data/*.json except the curated file and the join tables."""
+    skip = {"models.json", "aa.json", "workloads.json"}
     return sorted(p for p in (ROOT / "data").glob("*.json") if p.name not in skip)
 
 
@@ -153,8 +153,11 @@ def prepare(model: dict) -> dict:
     params = model.get("params_total_b")
     ngram = model.get("params_ngram_b")
     kv_kib = model.get("kv_kib_per_token")
-    recipes = []
 
+    wl_path = ROOT / "data" / "workloads.json"
+    workloads = json.loads(wl_path.read_text()) if wl_path.exists() else {}
+
+    recipes = []
     for r in model.get("recipes", []):
         size = r.get("size_gib")
         units = r.get("units", 2)
@@ -182,6 +185,11 @@ def prepare(model: dict) -> dict:
         # agree: 3.9992 is displayed as 4.0 and should not be dimmed.
         bpw = round(bpw, 1) if bpw else None
 
+        prefill = sorted(r.get("prefill") or [], key=lambda p: p["ctx"])
+        decode = sorted(r.get("decode") or [], key=lambda p: p["ctx"])
+        conc = sorted(r.get("concurrent") or [], key=lambda p: p["ctx"])
+        workload = workloads.get(f'{model["id"]}|{source_key(r)}') or {}
+
         recipes.append({
             **r,
             "units": units,
@@ -192,14 +200,16 @@ def prepare(model: dict) -> dict:
             "bpw": bpw,
             "low": bool(bpw and bpw < LOW_QUANT_BPW),
             "ctx_label": fmt_ctx(ctx) if ctx else "—",
-            "prefill": sorted(r.get("prefill") or [], key=lambda p: p["ctx"]),
-            "decode": sorted(r.get("decode") or [], key=lambda p: p["ctx"]),
-            "ttft": sorted(r.get("ttft") or [], key=lambda p: p["ctx"]),
-            "concurrent": sorted(r.get("concurrent") or [], key=lambda p: p["ctx"]),
+            # One number per cell: the best measured value, not the curve.
+            "code": workload.get("code"),
+            "prose": workload.get("prose"),
+            "decode_best": max((p["tps"] for p in decode), default=None),
+            "prefill_best": max((p["tps"] for p in prefill), default=None),
+            "conc_best": max(conc, key=lambda c: c["c"]) if conc else None,
         })
 
     recipes = best_per_source(recipes)
-    decodes = [peak_decode(r) for r in recipes if r["decode"]]
+    decodes = [r["code"] or r["decode_best"] for r in recipes if (r["code"] or r["decode_best"])]
     ctxs = [r["max_ctx"] for r in recipes if r.get("max_ctx")]
     sizes = [r["size_gib"] for r in recipes if r.get("size_gib")]
     aa = model.get("aa") or {}

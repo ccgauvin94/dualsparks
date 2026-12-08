@@ -1,0 +1,15 @@
+{
+  "deepseek-v4-1-flash-1017|veloGB10": {"code": 61.6, "prose": 54.1},
+  "qwen3-8-flash-next|veloGB10": {"code": 102.4, "prose": 86.7},
+  "glm-5-3-flash|MiaAI-Lab": {"code": 54.6, "prose": 36.1},
+  "mimo-v2-6-flash|MiaAI-Lab": {"code": 69.8, "prose": 25.8},
+  "minimax-m3-1-flash|tonyd2wild": {"code": 30.4, "prose": 19.8},
+  "inkling-2-mini|veloGB10": {"code": 151, "prose": 78.6},
+  "inkling-2-small|MiaAI-Lab": {"code": 40.7},
+  "qwen3-5-122b-a10b|veloGB10": {"code": 46.1, "prose": 32.6},
+  "qwen3-6-35b-a3b|veloGB10": {"code": 80.6},
+  "naive-n0-5-flash|veloGB10": {"code": 51.9},
+  "qwen3-8-27b|veloGB10": {"code": 39.1},
+  "qwen4-35b-a3b|veloGB10": {"code": 172},
+  "qwen4-35b-a3b|tonyd2wild": {"code": 171.8, "prose": 83.7}
+}
