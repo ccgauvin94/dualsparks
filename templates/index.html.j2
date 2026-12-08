@@ -77,6 +77,10 @@
     <option value="name-asc">Name A–Z</option>
   </select>
   <label class="toggle">
+    <input type="checkbox" id="fp4">
+    NVFP4 only
+  </label>
+  <label class="toggle">
     <input type="checkbox" id="low">
     Show &lt;{{ low_threshold|int }}-bit quants
     <span class="dim-note">({{ n_low }} dimmed)</span>
@@ -149,7 +153,7 @@
     </thead>
     <tbody>
     {% for r in m.recipes %}
-      <tr{% if r.low %} class="low"{% endif %}>
+      <tr{% if r.low %} class="low"{% endif %} data-fp4="{% if 'fp4' in r.quant|lower %}1{% else %}0{% endif %}">
         <td class="quant">
           <code>{{ r.quant }}</code>
           <span class="bpw">{% if r.bpw %}≈{{ r.bpw }} bpw{% else %}bpw ?{% endif %}{% if r.engine %} · {{ r.engine }}{% endif %}</span>
@@ -206,6 +210,7 @@
   var divider = document.querySelector('[data-divider]');
   var q = document.getElementById('q');
   var low = document.getElementById('low');
+  var fp4 = document.getElementById('fp4');
   var sortSel = document.getElementById('sort');
   var count = document.getElementById('count');
 
@@ -214,12 +219,22 @@
     return v === undefined || v === '' ? null : parseFloat(v);
   }
 
-  function countVisible() {
-    var cards = grid.querySelectorAll('.model');
+  function apply() {
+    var term = q.value.trim().toLowerCase();
+    var onlyFp4 = fp4.checked;
     var shown = 0;
-    for (var i = 0; i < cards.length; i++) {
-      if (!cards[i].hidden) shown++;
-    }
+    cards.forEach(function (c) {
+      var rows = c.querySelectorAll('tbody tr');
+      var anyFp4 = false;
+      for (var i = 0; i < rows.length; i++) {
+        var isFp4 = rows[i].dataset.fp4 === '1';
+        if (isFp4) anyFp4 = true;
+        rows[i].hidden = onlyFp4 && !isFp4;
+      }
+      var hit = (!term || c.dataset.name.indexOf(term) !== -1) && (!onlyFp4 || anyFp4);
+      c.hidden = !hit;
+      if (hit) shown++;
+    });
     count.textContent = shown + ' / ' + cards.length;
   }
 
@@ -227,7 +242,6 @@
     var mode = sortSel.value.split('-');
     var key = mode[0];
     var asc = mode[1] === 'asc';
-    var cards = Array.prototype.slice.call(grid.querySelectorAll('.model'));
 
     cards.sort(function (a, b) {
       if (key === 'name') {
@@ -262,26 +276,20 @@
     }
   }
 
-  function filterCards() {
-    var term = q.value.trim().toLowerCase();
-    var cards = grid.querySelectorAll('.model');
-    for (var i = 0; i < cards.length; i++) {
-      cards[i].hidden = term !== '' && cards[i].dataset.name.indexOf(term) === -1;
-    }
-    countVisible();
-  }
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.model'));
 
-  q.addEventListener('input', filterCards);
+  q.addEventListener('input', apply);
+  fp4.addEventListener('change', apply);
   low.addEventListener('change', function () {
     document.body.classList.toggle('show-low', low.checked);
   });
   sortSel.addEventListener('change', function () {
     sortCards();
-    countVisible();
+    apply();
   });
 
   sortCards();
-  countVisible();
+  apply();
 })();
 </script>
 
