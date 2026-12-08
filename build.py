@@ -1,0 +1,211 @@
+#!/usr/bin/env python3
+"""Generate the dualsparks.com static site from data/models.json.
+
+    uv run --with jinja2 python build.py           # writes out/index.html
+    uv run --with jinja2 python build.py --serve   # ...and serves it on :8000
+
+The site is deliberately dumb: JSON in, HTML out. No database, no API, no
+build step beyond this file.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import sys
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+ROOT = Path(__file__).resolve().parent
+DATA_PATH = ROOT / "data" / "models.json"
+OUT = ROOT / "out"
+
+# ---- hardware budget -------------------------------------------------------
+# 2 x DGX Spark (GB10). The OS reports ~121 GiB of unified memory per unit.
+VRAM_GIB_PER_UNIT = 121.0
+OVERHEAD_GIB = 4.0        # CUDA context + workspace + allocator slack
+TIGHT_FRACTION = 0.90     # above this share of usable memory, call it tight
+LOW_QUANT_BPW = 4.0       # rows below this start dimmed
+
+
+def usable_gib(units: int) -> float:
+    return units * VRAM_GIB_PER_UNIT - OVERHEAD_GIB
+
+
+def bits_per_weight(size_gib: float, params_b: float) -> float:
+    """Effective bpw, from the file size on disk."""
+    return size_gib * (2 ** 30) * 8 / (params_b * 1e9)
+
+
+def kv_gib(kib_per_token: float | None, ctx: int) -> float:
+    if not kib_per_token:
+        return 0.0
+    return kib_per_token * ctx / 1024 / 1024
+
+
+def fmt_ctx(n: int) -> str:
+    """Context lengths are exact on purpose: 32,768 is not 33k."""
+    if n >= 1_000_000:
+        return f"{n / 1_048_576:.2f}".rstrip("0").rstrip(".") + "M"
+    return f"{n:,}"
+
+
+def fmt_num(v) -> str:
+    if v is None:
+        return "—"
+    if abs(v) >= 100:
+        return f"{v:,.0f}"
+    return f"{v:.1f}"
+
+
+VERDICT_LABEL = {
+    "fits": "fits",
+    "tight": "tight",
+    "over": "over",
+    "unknown": "?",
+}
+
+
+def validate(data: dict) -> None:
+    """A row without a source doesn't belong on the site, so it fails the build."""
+    problems = []
+    for m in data["models"]:
+        for r in m.get("recipes", []):
+            src = r.get("source") or {}
+            quant = r.get("quant", "?")
+            if not src.get("url") or not src.get("label"):
+                problems.append(f'{m["id"]}: "{quant}" has no source')
+            if r.get("size_gib") is None and not r.get("bpw"):
+                problems.append(f'{m["id"]}: "{quant}" has neither size_gib nor bpw')
+    if problems:
+        sys.exit("data/models.json is invalid:\n  " + "\n  ".join(problems))
+
+
+def prepare(model: dict) -> dict:
+    params = model["params_total_b"]
+    kv_kib = model.get("kv_kib_per_token")
+    recipes = []
+
+    for r in model.get("recipes", []):
+        size = r.get("size_gib")
+        units = r.get("units", 2)
+        ctx = r.get("max_ctx") or 0
+        kv = kv_gib(kv_kib, ctx)
+        total = (size or 0) + kv + OVERHEAD_GIB
+        cap = usable_gib(units)
+
+        if size is None:
+            verdict = "unknown"
+        elif total > cap:
+            verdict = "over"
+        elif total > cap * TIGHT_FRACTION:
+            verdict = "tight"
+        else:
+            verdict = "fits"
+
+        bpw = r.get("bpw") or (bits_per_weight(size, params) if size else None)
+        recipes.append({
+            **r,
+            "units": units,
+            "kv_gib": round(kv, 1),
+            "total_gib": round(total, 1),
+            "verdict": verdict,
+            "verdict_label": VERDICT_LABEL[verdict],
+            "bpw": round(bpw, 1) if bpw else None,
+            "low": bool(bpw and bpw < LOW_QUANT_BPW),
+            "ctx_label": fmt_ctx(ctx) if ctx else "—",
+            "prefill": sorted(r.get("prefill") or [], key=lambda p: p["ctx"]),
+            "decode": sorted(r.get("decode") or [], key=lambda p: p["ctx"]),
+            "ttft": sorted(r.get("ttft") or [], key=lambda p: p["ctx"]),
+            "concurrent": sorted(r.get("concurrent") or [], key=lambda p: p["ctx"]),
+        })
+
+    decodes = [r["decode"][0]["tps"] for r in recipes if r["decode"]]
+    aa = model.get("aa") or {}
+
+    return {
+        **model,
+        "aa": aa,
+        "recipes": recipes,
+        "best_decode": max(decodes) if decodes else None,
+        "one_unit": any(r["units"] == 1 and r["verdict"] == "fits" for r in recipes),
+        "search_key": model["name"].lower(),
+    }
+
+
+def build() -> Path:
+    data = json.loads(DATA_PATH.read_text())
+
+    # Optional join: scores fetched from the AA API live in data/aa.json,
+    # keyed by model id, so they can be refreshed without touching the
+    # hand-curated recipe file.
+    aa_path = ROOT / "data" / "aa.json"
+    if aa_path.exists():
+        fetched = json.loads(aa_path.read_text())
+        for m in data["models"]:
+            if m["id"] in fetched:
+                m.setdefault("aa", {}).update(fetched[m["id"]])
+
+    validate(data)
+
+    units = data["hardware"]["units"]
+    models = [prepare(m) for m in data["models"]]
+
+    # AA re-scores models against a new index every so often and marks the rest
+    # N/A. A missing score is a gap in AA's coverage, not a verdict, so those
+    # models get their own section rather than being ranked last.
+    scored = [m for m in models if m["aa"].get("intelligence") is not None]
+    unscored = [m for m in models if m["aa"].get("intelligence") is None]
+    scored.sort(key=lambda m: (-m["aa"]["intelligence"], -(m["best_decode"] or 0), m["name"].lower()))
+    unscored.sort(key=lambda m: (-(m["best_decode"] or 0), m["name"].lower()))
+
+    env = Environment(
+        loader=FileSystemLoader(ROOT / "templates"),
+        autoescape=select_autoescape(["html"]),
+        trim_blocks=True,
+        lstrip_blocks=True,
+    )
+    env.filters["ctx"] = fmt_ctx
+    env.filters["num"] = fmt_num
+
+    n_recipes = sum(len(m["recipes"]) for m in models)
+    n_low = sum(1 for m in models for r in m["recipes"] if r["low"])
+
+    OUT.mkdir(exist_ok=True)
+    html = env.get_template("index.html.j2").render(
+        scored=scored,
+        unscored=unscored,
+        hardware=data["hardware"],
+        generated=data.get("generated"),
+        usable=usable_gib(units),
+        total_gib=usable_gib(units) + OVERHEAD_GIB,
+        low_threshold=LOW_QUANT_BPW,
+        n_models=len(models),
+        n_recipes=n_recipes,
+        n_low=n_low,
+    )
+    (OUT / "index.html").write_text(html)
+    shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")
+
+    print(f"wrote {OUT / 'index.html'}: {len(models)} models, {n_recipes} recipes, {n_low} dimmed")
+    return OUT
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--serve", action="store_true", help="serve out/ on :8000 after building")
+    args = ap.parse_args()
+
+    out = build()
+    if args.serve:
+        import http.server
+        import functools
+
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out))
+        print("serving on http://localhost:8000")
+        http.server.ThreadingHTTPServer(("", 8000), handler).serve_forever()
+
+
+if __name__ == "__main__":
+    main()
