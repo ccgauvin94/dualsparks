@@ -45,6 +45,10 @@
   .quant .src { display: block; margin-top: 3px; font-size: 9px; color: var(--faint); }
   .quant .src:hover { color: var(--accent); }
   .quant .sub { font-size: 9px; }
+  /* Dimmed is a hint, not a hiding: 0.35 read as an empty table on dark. */
+  tr.low { opacity: 0.6; }
+  tr.low:hover { opacity: 0.9; }
+  .all-low { margin: 6px 0 0; font-size: 10px; color: var(--faint); }
   .links { margin-top: auto; padding-top: 10px; font-size: 9px; }
   @media (max-width: 700px) {
     main.grid { grid-template-columns: 1fr; }
@@ -183,6 +187,10 @@
     </tbody>
   </table>
   </div>
+  {% set lows = m.recipes|selectattr('low')|list %}
+  {% if lows|length == m.recipes|length %}
+  <p class="all-low">All {{ m.recipes|length }} recipe{{ 's' if m.recipes|length > 1 }} here are below {{ low_threshold|int }} bits per weight — tick “Show &lt;{{ low_threshold|int }}-bit quants” above to un-dim them.</p>
+  {% endif %}
   {% else %}
   <p class="empty">No measurements yet. If you've run this on two Sparks, the recipe row goes here — one JSON object.</p>
   {% endif %}
