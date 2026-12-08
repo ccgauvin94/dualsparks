@@ -207,7 +207,11 @@ def prepare(model: dict) -> dict:
             # One number per cell: the best measured value, not the curve.
             "code": workload.get("code"),
             "prose": workload.get("prose"),
-            "decode_best": max((p["tps"] for p in decode), default=None),
+            # Single-request decode is the shallowest depth measured, not the
+            # max across depths: velo's spec-decode curves rise with context,
+            # and taking the peak would report a deep-context number as the
+            # headline.
+            "decode_best": decode[0]["tps"] if decode else None,
             "prefill_best": max((p["tps"] for p in prefill), default=None),
             "conc_best": max(conc, key=lambda c: c["c"]) if conc else None,
         })
