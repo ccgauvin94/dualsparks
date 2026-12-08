@@ -1,6 +1,6 @@
 {
   "source": {
-    "label": "Hugging Face model API",
+    "label": "Parameter counts from Hugging Face and model cards",
     "url": "https://huggingface.co/api/models"
   },
   "models": [
@@ -15,7 +15,22 @@
       "id": "qwen3-8-flash-next",
       "name": "Qwen3.8-Flash-Next",
       "params_total_b": 180,
-      "params_note": "180B from the HF safetensors total. Ships an n-gram table, but no parameter count is published for it"
+      "params_active_b": 6,
+      "params_note": "180B from HF; 6.0B active with all 10 routed experts a token"
+    },
+    {
+      "id": "glm-5-3-flash",
+      "name": "GLM-5.3-Flash",
+      "params_total_b": 320,
+      "params_active_b": 18,
+      "params_note": "320B MoE / 18B active"
+    },
+    {
+      "id": "mimo-v2-5",
+      "name": "MiMo-V2.5 Omni",
+      "params_total_b": 310,
+      "params_active_b": 15,
+      "params_note": "310B MoE / ~15B active; the HF tensor count on the NVFP4 pack (178.6B) is the quantised subset, not the model"
     },
     {
       "id": "inkling-2-mini",
