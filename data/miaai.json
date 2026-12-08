@@ -1,0 +1,149 @@
+{
+  "source": {
+    "label": "MiaAI-Lab DGX Spark recipes",
+    "url": "https://github.com/MiaAI-Lab"
+  },
+  "models": [
+    {
+      "id": "inkling-2-small",
+      "name": "Inkling-2-Small",
+      "family": "Inkling",
+      "params_total_b": 594,
+      "params_active_b": null,
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/inkling-2-small"},
+      "links": {
+        "EXL3 pack": "https://huggingface.co/Mia-AiLab/Inkling-2-Small-EXL3-2.55bpw",
+        "recipe": "https://github.com/MiaAI-Lab/Inkling-2-Small-DGX-Sparks"
+      },
+      "recipes": [
+        {
+          "quant": "EXL3 2.55 bpw",
+          "size_gib": 176.3,
+          "bpw": 2.55,
+          "engine": "vLLM",
+          "split": "TP=2, TensorFold",
+          "units": 2,
+          "max_ctx": 524288,
+          "prefill": [
+            {"ctx": 4096, "tps": 2398.5},
+            {"ctx": 8192, "tps": 2516.3},
+            {"ctx": 16384, "tps": 2502.3},
+            {"ctx": 32768, "tps": 2471.9},
+            {"ctx": 65536, "tps": 2386.4},
+            {"ctx": 131072, "tps": 2245.9},
+            {"ctx": 262144, "tps": 1987}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 40.7}
+          ],
+          "ttft": [
+            {"ctx": 0, "s": 0.163}
+          ],
+          "concurrent": [
+            {"c": 2, "ctx": 0, "tps": 64.2},
+            {"c": 4, "ctx": 0, "tps": 83.4}
+          ],
+          "note": "int4 KV, 524k per stream by default, up to 1M. Per-stream 33.6 at c=2, 21.2 at c=4. Size derived from 2.55 bpw x 594B",
+          "source": {
+            "label": "MiaAI-Lab, Inkling-2-Small-DGX-Sparks",
+            "url": "https://github.com/MiaAI-Lab/Inkling-2-Small-DGX-Sparks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glm-5-3-flash",
+      "name": "GLM-5.3-Flash",
+      "family": "GLM",
+      "params_total_b": null,
+      "params_active_b": null,
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/glm-5-3-flash"},
+      "links": {
+        "EXL3 pack": "https://huggingface.co/Mia-AiLab/GLM-5.3-Flash-EXL3-4bpw-TensorFold",
+        "recipe": "https://github.com/MiaAI-Lab/GLM-5.3-Flash-EXL3-2x-DGX-Sparks"
+      },
+      "recipes": [
+        {
+          "quant": "EXL3 4 bpw",
+          "size_gib": 164,
+          "bpw": 4.0,
+          "engine": "vLLM",
+          "split": "TP=2, TensorFold",
+          "units": 2,
+          "max_ctx": 850000,
+          "prefill": [
+            {"ctx": 8192, "tps": 1411},
+            {"ctx": 32768, "tps": 1511},
+            {"ctx": 98304, "tps": 1498}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 54.6}
+          ],
+          "concurrent": [
+            {"c": 2, "ctx": 0, "tps": 53.6}
+          ],
+          "note": "code 54.6 (also 54.6 at 32k), prose 36.1, structured 83.0. DFlash2, 7 draft tokens. 850k default context, 1.23M-token KV pool",
+          "source": {
+            "label": "MiaAI-Lab, GLM-5.3-Flash-EXL3-2x-DGX-Sparks",
+            "url": "https://github.com/MiaAI-Lab/GLM-5.3-Flash-EXL3-2x-DGX-Sparks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mimo-v2-6-flash",
+      "name": "MiMo-V2.6-Flash",
+      "family": "MiMo",
+      "params_total_b": 309,
+      "params_active_b": 15,
+      "released": "2026",
+      "kv_kib_per_token": 13.2,
+      "kv_note": "EAGLE MTP pool: 19.46 GB per rank held 2.88M tokens",
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/mimo-v2-6-flash"},
+      "links": {"recipe": "https://github.com/MiaAI-Lab/MiMo-V2.6-Flash-2x-DGX-Sparks"},
+      "recipes": [
+        {
+          "quant": "MXFP4 + EAGLE MTP",
+          "size_gib": 161,
+          "engine": "SGLang",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 8192, "tps": 2558},
+            {"ctx": 131072, "tps": 1227},
+            {"ctx": 262144, "tps": 764}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 46}
+          ],
+          "note": "default lane: code 46.0, prose 35.0 (+36% over DFlash). 82.7 GiB resident per rank",
+          "source": {
+            "label": "MiaAI-Lab, MiMo-V2.6-Flash-2x-DGX-Sparks",
+            "url": "https://github.com/MiaAI-Lab/MiMo-V2.6-Flash-2x-DGX-Sparks"
+          }
+        },
+        {
+          "quant": "MXFP4 + DFlash",
+          "size_gib": 161,
+          "engine": "SGLang",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [
+            {"ctx": 0, "tps": 69.8}
+          ],
+          "note": "code 69.8 but prose falls to 25.8; KV pool shrinks to 1.66M tokens",
+          "source": {
+            "label": "MiaAI-Lab, MiMo-V2.6-Flash-2x-DGX-Sparks",
+            "url": "https://github.com/MiaAI-Lab/MiMo-V2.6-Flash-2x-DGX-Sparks"
+          }
+        }
+      ]
+    }
+  ]
+}

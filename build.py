@@ -24,7 +24,7 @@ OUT = ROOT / "out"
 # Third-party measurement ledgers, merged into models.json at build time.
 # Keeping them separate means provenance stays separate: a bad ledger is one
 # file to delete, not a diff to unpick from the curated rows.
-LEDGERS = ("velogb10.json",)
+LEDGERS = ("velogb10.json", "miaai.json")
 
 # ---- hardware budget -------------------------------------------------------
 # 2 x DGX Spark (GB10). The OS reports ~121 GiB of unified memory per unit.
@@ -171,9 +171,12 @@ def prepare(model: dict) -> dict:
 def build() -> Path:
     data = json.loads(DATA_PATH.read_text())
 
-    # Optional join: scores fetched from the AA API live in data/aa.json,
-    # keyed by model id, so they can be refreshed without touching the
-    # hand-curated recipe file.
+    merge_ledgers(data)
+
+    # Optional join: scores scraped from Artificial Analysis live in
+    # data/aa.json, keyed by model id, so they can be refreshed without
+    # touching the recipe files. Runs after the ledgers so their models get
+    # scores too.
     aa_path = ROOT / "data" / "aa.json"
     if aa_path.exists():
         fetched = json.loads(aa_path.read_text())
@@ -181,7 +184,6 @@ def build() -> Path:
             if m["id"] in fetched:
                 m.setdefault("aa", {}).update(fetched[m["id"]])
 
-    merge_ledgers(data)
     validate(data)
 
     units = data["hardware"]["units"]
