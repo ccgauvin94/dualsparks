@@ -1,6 +1,6 @@
 {
   "source": {
-    "label": "Parameter counts from Hugging Face and model cards",
+    "label": "Parameter counts from Hugging Face, model cards and Artificial Analysis",
     "url": "https://huggingface.co/api/models"
   },
   "models": [
@@ -8,8 +8,37 @@
       "id": "deepseek-v4-1-flash-1017",
       "name": "DeepSeek V4.1 Flash-1017",
       "params_total_b": 763,
-      "params_ngram_b": 190,
-      "params_note": "763B from the HF safetensors total; ~190B of it is the Engram tables (190 GiB of native FP8), which cost memory but not per-token compute"
+      "params_ngram_b": 196,
+      "params_active_b": 16,
+      "params_note": "552B backbone plus 196B of Engram conditional memory (sparsely looked up, so memory not compute). 16B active in decode, 8B during prefill because of the causal encoder/decoder split"
+    },
+    {
+      "id": "naive-n0-5-flash",
+      "name": "Naive-N0.5-Flash",
+      "params_total_b": 309,
+      "params_active_b": 15.5,
+      "params_note": "309B MoE / 15.5B active, per the model card; 8 of 256 experts per token across 47 MoE layers"
+    },
+    {
+      "id": "inkling-2-small",
+      "name": "Inkling-2-Small",
+      "params_total_b": 594,
+      "params_active_b": 17,
+      "params_note": "594B total / 17B active, per the model card"
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling-2-Mini",
+      "params_total_b": 26.4,
+      "params_active_b": 3.4,
+      "params_note": "26.4B / 3.4B active as stated, but the middle layers run three times, so effective compute per token is ~5.4B"
+    },
+    {
+      "id": "minimax-m3",
+      "name": "MiniMax-M3",
+      "params_total_b": 428,
+      "params_active_b": 23,
+      "params_note": "~428B total / ~23B activated, per the model card"
     },
     {
       "id": "qwen3-8-flash-next",
@@ -31,12 +60,6 @@
       "params_total_b": 310,
       "params_active_b": 15,
       "params_note": "310B MoE / ~15B active; the HF tensor count on the NVFP4 pack (178.6B) is the quantised subset, not the model"
-    },
-    {
-      "id": "inkling-2-mini",
-      "name": "Inkling-2-Mini",
-      "params_total_b": 26.4,
-      "params_note": "26.4B from the HF safetensors total"
     }
   ]
 }
