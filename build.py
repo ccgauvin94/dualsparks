@@ -67,13 +67,34 @@ VERDICT_LABEL = {
 }
 
 
-def ledger_paths() -> list[Path]:
-    """Every data/*.json except the curated file and the AA score join.
+def peak_decode(recipe: dict) -> float:
+    return max((p["tps"] for p in recipe.get("decode") or []), default=-1)
 
-    Third-party measurements live in their own files, one per source, so
-    provenance stays separate: a bad ledger is one file to delete, not a diff
-    to unpick from the curated rows. Adding a source is dropping in a file.
+
+def source_key(recipe: dict) -> str:
+    label = (recipe.get("source") or {}).get("label", "")
+    return label.split(",")[0].strip() or "unknown"
+
+
+def best_per_source(recipes: list[dict]) -> list[dict]:
+    """One row per source: the fastest recipe that source published.
+
+    A card is a comparison of stacks, not a dump of every run. Keeping each
+    source's best preserves that comparison without repeating one source's
+    incremental tuning steps (tonyd2wild has eight DeepSeek V4 Flash repos
+    covering about four configurations).
     """
+    best: dict[str, tuple[float, dict]] = {}
+    for r in recipes:
+        key = source_key(r)
+        score = peak_decode(r)
+        if key not in best or score > best[key][0]:
+            best[key] = (score, r)
+    return sorted((v[1] for v in best.values()), key=lambda r: -peak_decode(r))
+
+
+def ledger_paths() -> list[Path]:
+    """Every data/*.json except the curated file and the AA score join."""
     skip = {"models.json", "aa.json"}
     return sorted(p for p in (ROOT / "data").glob("*.json") if p.name not in skip)
 
@@ -176,7 +197,8 @@ def prepare(model: dict) -> dict:
             "concurrent": sorted(r.get("concurrent") or [], key=lambda p: p["ctx"]),
         })
 
-    decodes = [r["decode"][0]["tps"] for r in recipes if r["decode"]]
+    recipes = best_per_source(recipes)
+    decodes = [peak_decode(r) for r in recipes if r["decode"]]
     ctxs = [r["max_ctx"] for r in recipes if r.get("max_ctx")]
     sizes = [r["size_gib"] for r in recipes if r.get("size_gib")]
     aa = model.get("aa") or {}

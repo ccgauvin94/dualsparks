@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>2× DGX Spark — model reference</title>
-<meta name="description" content="What actually runs on two DGX Sparks: quants, context, prefill and decode, one row per recipe, with sources.">
+<meta name="description" content="What actually runs on two DGX Sparks: the best recipe each source measured, with quant, context, prefill and decode.">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
   <h1>2× DGX Spark</h1>
-  <p class="lede">Every open-weights model that fits in two Sparks — one row per recipe, with the numbers and where they came from.</p>
+  <p class="lede">Every open-weights model that fits in two Sparks — one row per source, showing the best that source measured.</p>
   <dl class="specs">
     <div><dt>Memory</dt><dd>{{ total_gib|num }} GiB</dd></div>
     <div><dt>Usable</dt><dd>~{{ usable|num }} GiB</dd></div>
@@ -163,7 +163,7 @@
 
 <footer>
   <p>{{ n_models }} models · {{ n_recipes }} recipes · generated {{ generated }}.</p>
-  <p>Every number here is somebody's measurement, linked at the row. Nothing is extrapolated, nothing is rounded up. If a row has no source, it doesn't belong here.</p>
+  <p>One row per source: each is that source's fastest recipe for the model, so a card compares stacks rather than repeating one stack's tuning steps. Every number is somebody's measurement, linked at the row. If a row has no source, it doesn't belong here.</p>
 </footer>
 
 <script>
