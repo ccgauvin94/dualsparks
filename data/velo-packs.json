@@ -43,6 +43,22 @@
             "label": "veloGB10, snapshot 2026-12-01",
             "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"
           }
+        },
+        {
+          "quant": "EXL3 3.05 bpw",
+          "size_gib": 9.6,
+          "bpw": 3.05,
+          "engine": "veloGB10",
+          "split": "TP=2, Velo-Fabric",
+          "units": 2,
+          "max_ctx": 0,
+          "decode": [
+            {"ctx": 0, "tps": 34.8}
+          ],
+          "source": {
+            "label": "veloGB10, snapshot 2026-12-01",
+            "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"
+          }
         }
       ]
     }
