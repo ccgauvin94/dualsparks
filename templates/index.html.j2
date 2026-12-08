@@ -8,21 +8,28 @@
 <meta name="description" content="What actually runs on two DGX Sparks: the best recipe each source measured, with quant, context, prefill and decode.">
 <link rel="stylesheet" href="style.css">
 <style>
-  .stats { display: flex; gap: 26px; text-align: right; flex: 0 0 auto; }
-  .stats .stat { display: flex; flex-direction: column; }
-  .stats .num {
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-    color: var(--fg);
-  }
-  .stats .num.nil { color: var(--faint); }
-  .stats .lbl { margin-top: 4px; font-size: 10px; color: var(--faint); line-height: 1.3; }
-  .quant { width: 30%; }
-  .numcell { width: 14%; }
-  .source { width: 20%; }
+  /* Narrow cards: 3-4 across, so the table keeps only the two numbers as
+     columns and everything else rides in the quant cell. */
+  main.grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+  .model { padding: 14px 14px 12px; }
+  .head { gap: 10px; margin-bottom: 10px; }
+  h2 { font-size: 16px; }
+  .meta { font-size: 11px; gap: 3px 9px; }
+  .stats { gap: 14px; }
+  .stats .num { font-size: 17px; }
+  .stats .lbl { font-size: 9px; margin-top: 3px; }
+  table { font-size: 11px; }
+  thead th { font-size: 9px; padding: 0 3px 4px; }
+  tbody td { padding: 7px 3px; }
+  .quant { width: auto; }
+  .numcell { width: 21%; }
+  .quant .src { display: block; margin-top: 3px; font-size: 9px; color: var(--faint); }
+  .quant .src:hover { color: var(--accent); }
+  .quant .sub { font-size: 9px; }
+  .links { font-size: 9px; }
   @media (max-width: 700px) {
+    main.grid { grid-template-columns: 1fr; }
+    .head { flex-direction: column; }
     .stats { gap: 18px; text-align: left; }
     .stats .num { font-size: 18px; }
   }
@@ -94,21 +101,21 @@
       {% if m.aa.intelligence is not none %}
       <div class="stat">
         <a href="{{ m.aa.url }}" class="num">{{ m.aa.intelligence }}</a>
-        <span class="lbl">AA intelligence<br>{{ m.aa.index_version or '' }}</span>
+        <span class="lbl">AA<br>{{ m.aa.index_version or '' }}</span>
       </div>
       {% else %}
       <div class="stat">
         <span class="num nil">—</span>
-        <span class="lbl">not scored</span>
+        <span class="lbl">not<br>scored</span>
       </div>
       {% endif %}
       <div class="stat">
         <span class="num{% if not m.best_decode %} nil{% endif %}">{{ m.best_decode|num if m.best_decode else '—' }}</span>
-        <span class="lbl">decode t/s</span>
+        <span class="lbl">decode</span>
       </div>
       <div class="stat">
         <span class="num{% if not m.best_prefill %} nil{% endif %}">{{ m.best_prefill|num if m.best_prefill else '—' }}</span>
-        <span class="lbl">prefill t/s</span>
+        <span class="lbl">prefill</span>
       </div>
     </div>
   </div>
@@ -118,12 +125,9 @@
   <table>
     <thead>
       <tr>
-        <th>Quant</th>
-        <th class="r">Size</th>
-        <th class="r">Max ctx</th>
+        <th>Quant · engine · size · ctx</th>
         <th class="r">Prefill</th>
         <th class="r">Decode</th>
-        <th>Source</th>
       </tr>
     </thead>
     <tbody>
@@ -132,12 +136,9 @@
         <td class="quant">
           <code>{{ r.quant }}</code>
           <span class="bpw">{% if r.bpw %}≈{{ r.bpw }} bpw{% else %}bpw ?{% endif %}{% if r.engine %} · {{ r.engine }}{% endif %}</span>
+          <span class="sub">{% if r.size_gib %}{{ r.size_gib }} GiB{% else %}—{% endif %} · {{ r.ctx_label }}{% if r.kv_gib and r.kv_gib >= 0.5 %} +{{ r.kv_gib }} KV{% endif %}</span>
+          <a class="src" href="{{ r.source.url }}" title="{{ r.source.label }}">{{ r.source.label.split(',')[0] }}</a>
         </td>
-        <td class="r">
-          {% if r.size_gib %}{{ r.size_gib }} GiB{% else %}<span class="nil">—</span>{% endif %}
-          {% if r.kv_gib and r.kv_gib >= 0.5 %}<span class="sub">+{{ r.kv_gib }} KV</span>{% endif %}
-        </td>
-        <td class="r">{{ r.ctx_label }}</td>
         <td class="r numcell">
           {% if r.prefill_best %}<span class="main">{{ r.prefill_best|num }}</span>{% else %}<span class="nil">—</span>{% endif %}
         </td>
@@ -147,9 +148,6 @@
           {% else %}<span class="nil">—</span>{% endif %}
           {% if r.prose %}<span class="sub">prose {{ r.prose|num }}</span>{% endif %}
           {% if r.conc_best %}<span class="sub">c={{ r.conc_best.c }}: {{ r.conc_best.tps|num }}</span>{% endif %}
-        </td>
-        <td class="source">
-          <a href="{{ r.source.url }}">{{ r.source.label }}</a>
         </td>
       </tr>
     {% endfor %}
