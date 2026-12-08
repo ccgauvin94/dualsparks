@@ -49,6 +49,105 @@
       ]
     },
     {
+      "id": "minimax-m3",
+      "name": "MiniMax-M3",
+      "family": "MiniMax",
+      "params_total_b": 428,
+      "params_active_b": null,
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": null},
+      "links": {"recipe": "https://github.com/tonyd2wild/MiniMax-M3-2x-DGX-Spark-36-tok-s"},
+      "recipes": [
+        {
+          "quant": "W4A16 GPTQ",
+          "bpw": 4.5,
+          "engine": "vLLM",
+          "split": "TP=2",
+          "units": 2,
+          "max_ctx": 0,
+          "decode": [
+            {"ctx": 0, "tps": 36.6}
+          ],
+          "note": "all 428B params, no pruning or REAP. 36.6 JSON, 35.4 with adaptive thinking. Pack size not published, so the fit badge is unknown",
+          "source": {
+            "label": "tonyd2wild, MiniMax-M3 2x",
+            "url": "https://github.com/tonyd2wild/MiniMax-M3-2x-DGX-Spark-36-tok-s"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mimo-v2-5",
+      "name": "MiMo-V2.5 Omni",
+      "family": "MiMo",
+      "params_total_b": 179,
+      "params_active_b": null,
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": null},
+      "links": {
+        "pack": "https://huggingface.co/lukealonso/MiMo-V2.5-NVFP4",
+        "recipe": "https://github.com/tonyd2wild/MiMo-V2.5-TP2-1M-NVFP4-KV-2xDGX-Spark"
+      },
+      "recipes": [
+        {
+          "quant": "NVFP4 + MTP1",
+          "size_gib": 171.4,
+          "bpw": 4.0,
+          "engine": "vLLM",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [
+            {"ctx": 0, "tps": 31.9}
+          ],
+          "concurrent": [
+            {"c": 8, "ctx": 0, "tps": 184.1}
+          ],
+          "note": "~31.9-32.1 single-stream, 184.1 aggregate at c=8 short requests. NVFP4 4-bit KV, ~1.97M-token pool at 1M. ~92 GB resident per rank; the 184 GB pack is wider than 4 bits because of the Omni tower",
+          "source": {
+            "label": "tonyd2wild, MiMo-V2.5 TP2 1M",
+            "url": "https://github.com/tonyd2wild/MiMo-V2.5-TP2-1M-NVFP4-KV-2xDGX-Spark"
+          }
+        },
+        {
+          "quant": "NVFP4 + DFlash",
+          "size_gib": 171.4,
+          "bpw": 4.0,
+          "engine": "vLLM",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [
+            {"ctx": 0, "tps": 37.8}
+          ],
+          "note": "DFlash drafter; 3.43M-token KV pool. No repetition penalty is what unlocks the structured-output speed",
+          "source": {
+            "label": "tonyd2wild, MiMo-V2.5 DFlash 1M",
+            "url": "https://github.com/tonyd2wild/MiMo-V2.5-DFlash-1M-ctx-NVFP4-KV-2x-DGX-Spark"
+          }
+        },
+        {
+          "quant": "NVFP4 + DFlash + FP8 KV",
+          "size_gib": 171.4,
+          "bpw": 4.0,
+          "engine": "vLLM",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 512000,
+          "decode": [
+            {"ctx": 0, "tps": 62.9}
+          ],
+          "note": "62.9 on structured JSON at 500K ctx; the earlier bench was ~34 before three config unlocks",
+          "source": {
+            "label": "tonyd2wild, MiMo-V2.5 DFlash FP8 KV",
+            "url": "https://github.com/tonyd2wild/MiMo-V2.5-DFlash-FP8-KV-2x-DGX-Spark"
+          }
+        }
+      ]
+    },
+    {
       "id": "tencent-hy3-295b-a21b",
       "recipes": [
         {
@@ -90,6 +189,63 @@
           "source": {
             "label": "tonyd2wild, Qwen3.8-Flash-Next-Fleet-Deploy",
             "url": "https://github.com/tonyd2wild/Qwen3.8-Flash-Next-Fleet-Deploy"
+          }
+        }
+      ]
+    },
+    {
+      "id": "deepseek-v4-flash-0731",
+      "recipes": [
+        {
+          "quant": "official FP8 + MTP n=2",
+          "size_gib": 155.43,
+          "engine": "vLLM",
+          "split": "TP=2, 200GbE RDMA",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 400022, "tps": 924},
+            {"ctx": 800000, "tps": 786}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 45.5}
+          ],
+          "note": "2.84M-token KV pool. Going 500K -> 1M costs nothing (45.3 -> 45.5). A 400K prompt takes 433 s to first token",
+          "source": {
+            "label": "tonyd2wild, DeepSeek-V4-Flash-2x-Spark-1M",
+            "url": "https://github.com/tonyd2wild/DeepSeek-V4-Flash-2x-Spark-1M"
+          }
+        },
+        {
+          "quant": "DSpark + NVFP4 KV",
+          "size_gib": 155.43,
+          "engine": "vLLM",
+          "split": "TP=2",
+          "units": 2,
+          "max_ctx": 921600,
+          "decode": [
+            {"ctx": 0, "tps": 62.48}
+          ],
+          "note": "mean of three runs (66.78 / 62.36 / 58.30); draft acceptance 0.673, 3.36 accepted per draft",
+          "source": {
+            "label": "tonyd2wild, DSpark 60 tok/s @ 900K",
+            "url": "https://github.com/tonyd2wild/DeepSeek-v4-Flash-DSpark-60-tok-s-900K-ctx-2x-DGX-Spark"
+          }
+        },
+        {
+          "quant": "official 0731 + vision shim",
+          "size_gib": 155.43,
+          "engine": "vLLM",
+          "split": "TP=2",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [
+            {"ctx": 0, "tps": 78.4}
+          ],
+          "note": "78.4 at 98.9% draft acceptance, ~55 typical, 56.8 right after a cold start. The vision model is a separate 1 GB VLM shim",
+          "source": {
+            "label": "tonyd2wild, DeepSeek V4 Flash Vision-Exp",
+            "url": "https://github.com/tonyd2wild/DeepSeek-v4-Flash-Vision-Exp-DSpark-1M-NVFP4-KV-2x-DGX-Spark"
           }
         }
       ]
