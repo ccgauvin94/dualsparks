@@ -32,7 +32,20 @@
   .stats .stat { display: flex; flex-direction: column; }
   .stats .num { font-size: 16px; }
   .stats .lbl { font-size: 9px; margin-top: 2px; }
-  .tablewrap { flex: 1 1 auto; }
+  /* About three recipe rows; beyond that the table scrolls inside the card
+     instead of stretching it. */
+  .tablewrap {
+    flex: 1 1 auto;
+    max-height: 236px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .tablewrap thead th {
+    position: sticky;
+    top: 0;
+    background: var(--card);
+    z-index: 1;
+  }
   table { font-size: 11px; }
   thead th { font-size: 9px; padding: 0 3px 4px; }
   tbody td { padding: 7px 3px; }
