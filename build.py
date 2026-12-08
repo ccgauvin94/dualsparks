@@ -110,6 +110,16 @@ def merge_ledgers(data: dict) -> None:
 
     by_id = {m["id"]: m for m in data["models"]}
 
+    def fill(existing: dict, incoming: dict) -> None:
+        for key, value in incoming.items():
+            if key == "recipes":
+                continue
+            # Treat a null as "not stated", so a later file can fill it in.
+            # setdefault() alone would let the first file's null win.
+            if existing.get(key) is None:
+                existing[key] = value
+        existing.setdefault("recipes", []).extend(incoming.get("recipes", []))
+
     # Full definitions first. A file that only adds recipes to an existing
     # model can be merged in any order, but if it landed first it would
     # otherwise create a nameless stub and hide the real card.
@@ -121,10 +131,7 @@ def merge_ledgers(data: dict) -> None:
             data["models"].append(m)
             by_id[m["id"]] = m
             continue
-        for key, value in m.items():
-            if key != "recipes":
-                existing.setdefault(key, value)
-        existing.setdefault("recipes", []).extend(m.get("recipes", []))
+        fill(existing, m)
 
     # Then the recipe-only additions.
     for m in entries:
