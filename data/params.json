@@ -1,0 +1,27 @@
+{
+  "source": {
+    "label": "Hugging Face model API",
+    "url": "https://huggingface.co/api/models"
+  },
+  "models": [
+    {
+      "id": "deepseek-v4-1-flash-1017",
+      "name": "DeepSeek V4.1 Flash-1017",
+      "params_total_b": 763,
+      "params_ngram_b": 190,
+      "params_note": "763B from the HF safetensors total; ~190B of it is the Engram tables (190 GiB of native FP8), which cost memory but not per-token compute"
+    },
+    {
+      "id": "qwen3-8-flash-next",
+      "name": "Qwen3.8-Flash-Next",
+      "params_total_b": 180,
+      "params_note": "180B from the HF safetensors total. Ships an n-gram table, but no parameter count is published for it"
+    },
+    {
+      "id": "inkling-2-mini",
+      "name": "Inkling-2-Mini",
+      "params_total_b": 26.4,
+      "params_note": "26.4B from the HF safetensors total"
+    }
+  ]
+}
