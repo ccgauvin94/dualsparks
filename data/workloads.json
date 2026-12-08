@@ -1,5 +1,6 @@
 {
   "deepseek-v4-1-flash-1017|veloGB10": {"code": 61.6, "prose": 54.1},
+  "deepseek-v4-1-flash-1017|MiaAI-Lab": {"code": 118.1, "prose": 80.7},
   "qwen3-8-flash-next|veloGB10": {"code": 102.4, "prose": 86.7},
   "glm-5-3-flash|MiaAI-Lab": {"code": 54.6, "prose": 36.1},
   "mimo-v2-6-flash|MiaAI-Lab": {"code": 69.8, "prose": 25.8},

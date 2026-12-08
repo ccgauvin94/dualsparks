@@ -1,0 +1,36 @@
+{
+  "source": {
+    "label": "MiaAI-Lab DGX Spark recipes",
+    "url": "https://github.com/MiaAI-Lab"
+  },
+  "models": [
+    {
+      "id": "deepseek-v4-1-flash-1017",
+      "recipes": [
+        {
+          "quant": "EXL3 2.9 bpw + Engram",
+          "size_gib": 196,
+          "bpw": 2.9,
+          "engine": "TensorFold",
+          "split": "TP=2, NFS Engram",
+          "units": 2,
+          "max_ctx": 524288,
+          "prefill": [
+            {"ctx": 16384, "tps": 2154.8}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 118.1}
+          ],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 166.1}
+          ],
+          "note": "code 118.1 / prose 80.7 at one stream, TTFT 213 ms; 171.0 total at three streams, 166.1 at four. Prefill holds ~2,100 tok/s out to 256K. Engram tables read over NFS from local disk, which drops prefill to ~690-890",
+          "source": {
+            "label": "MiaAI-Lab, DeepSeek-v4.1-Flash-1017-2x",
+            "url": "https://github.com/MiaAI-Lab/DeepSeek-v4.1-Flash-1017-2x-DGX-Sparks"
+          }
+        }
+      ]
+    }
+  ]
+}
