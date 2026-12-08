@@ -36,7 +36,7 @@
             {"ctx": 2048, "tps": 16.54},
             {"ctx": 32768, "tps": 15.39}
           ],
-          "note": "no speculative decoding",
+          "note": "no speculative decoding; server launched -c 32768",
           "source": {
             "label": "DevelopersIO, 2026-08-10",
             "url": "https://dev.classmethod.jp/en/articles/dgx-spark-2node-deepseek-v4-flash-0731/"
@@ -56,7 +56,7 @@
             {"ctx": 8192, "tps": 17.8},
             {"ctx": 32768, "tps": 18.19}
           ],
-          "note": "spec acceptance 0.34–0.95, so treat as optimistic",
+          "note": "spec acceptance 0.34–0.95, so treat as optimistic; server launched -c 32768",
           "source": {
             "label": "DevelopersIO, 2026-08-10",
             "url": "https://dev.classmethod.jp/en/articles/dgx-spark-2node-deepseek-v4-flash-0731/"
@@ -92,7 +92,7 @@
             {"c": 6, "ctx": 2048, "tps": 151.6},
             {"c": 6, "ctx": 32768, "tps": 27.6}
           ],
-          "note": "3.8× the llama.cpp row on the same two boxes; decode barely moves to 900k ctx",
+          "note": "3.8× the llama.cpp row on the same two boxes; max_model_len 1,048,576",
           "source": {
             "label": "DevelopersIO, 2026-08-10",
             "url": "https://dev.classmethod.jp/en/articles/dgx-spark-2node-deepseek-v4-flash-0731/"
@@ -104,12 +104,12 @@
           "engine": "llama.cpp",
           "split": "RPC layer split",
           "units": 2,
-          "max_ctx": 2048,
+          "max_ctx": 1048576,
           "prefill": [],
           "decode": [
             {"ctx": 2048, "tps": 17.69}
           ],
-          "note": "single unit: 18.02 t/s — the 1-unit ceiling for this model",
+          "note": "single unit: 18.02 t/s — the 1-unit ceiling for this model; measured at 2,048 only",
           "source": {
             "label": "DevelopersIO, 2026-08-10",
             "url": "https://dev.classmethod.jp/en/articles/dgx-spark-2node-deepseek-v4-flash-0731/"
@@ -121,7 +121,7 @@
           "engine": "llama.cpp",
           "split": "RPC layer split",
           "units": 2,
-          "max_ctx": 2048,
+          "max_ctx": 1048576,
           "prefill": [],
           "decode": [
             {"ctx": 2048, "tps": 19.58}
@@ -152,7 +152,7 @@
           "engine": "llama.cpp",
           "split": "RPC, 1 remote worker",
           "units": 2,
-          "max_ctx": 32768,
+          "max_ctx": 262144,
           "prefill": [
             {"ctx": 2048, "tps": 528.5},
             {"ctx": 4096, "tps": 469.7},
@@ -167,7 +167,7 @@
             {"ctx": 16384, "tps": 9.9},
             {"ctx": 32768, "tps": 8.03}
           ],
-          "note": "prefill drops 57% from 2k to 32k; decode 38%",
+          "note": "256K is the model's limit; measured to 32,768. Prefill drops 57% from 2k to 32k, decode 38%",
           "source": {
             "label": "NVIDIA forum, eugr, 2025-11-21",
             "url": "https://forums.developer.nvidia.com/t/install-and-use-vllm-for-inference-on-two-sparks-does-not-work/349496"
@@ -193,14 +193,14 @@
           "engine": "llama.cpp",
           "split": "RPC layer split",
           "units": 2,
-          "max_ctx": 2048,
+          "max_ctx": 262144,
           "prefill": [
             {"ctx": 2048, "tps": 453.9}
           ],
           "decode": [
             {"ctx": 2048, "tps": 14.57}
           ],
-          "note": "row split 14.12 t/s; single unit 15.51 t/s. MoE barely gains from a second box",
+          "note": "row split 14.12 t/s; single unit 15.51 t/s. MoE barely gains from a second box; measured at 2,048 only",
           "source": {
             "label": "DevelopersIO, 2026-02-13",
             "url": "https://dev.classmethod.jp/en/articles/dgx-spark-two-node-clustering/"
@@ -212,7 +212,7 @@
           "engine": "TRT-LLM",
           "split": "TP=2",
           "units": 2,
-          "max_ctx": 2048,
+          "max_ctx": 262144,
           "prefill": [
             {"ctx": 2048, "tps": 23477}
           ],
@@ -249,14 +249,14 @@
           "engine": "llama.cpp",
           "split": "single unit",
           "units": 1,
-          "max_ctx": 2048,
+          "max_ctx": 131072,
           "prefill": [
             {"ctx": 2048, "tps": 1725}
           ],
           "decode": [
             {"ctx": 2048, "tps": 55.37}
           ],
-          "note": "the reference point: 5B active params is why 55 t/s on one box",
+          "note": "the reference point: 5B active params is why 55 t/s on one box; measured at 2,048 only",
           "source": {
             "label": "NVIDIA blog, 2025-10-24",
             "url": "https://developer.nvidia.com/blog/how-nvidia-dgx-sparks-performance-enables-intensive-ai-tasks/"
@@ -293,7 +293,7 @@
           "concurrent": [
             {"c": 10, "ctx": 2048, "tps": 30.51}
           ],
-          "note": "+63% over one box, and +39% at 10 concurrent",
+          "note": "+63% over one box, and +39% at 10 concurrent; max-model-len 32,768",
           "source": {
             "label": "NVIDIA forum, eugr, 2025-11-24",
             "url": "https://forums.developer.nvidia.com/t/install-and-use-vllm-for-inference-on-two-sparks-does-not-work/349496"
@@ -339,14 +339,14 @@
           "engine": "llama.cpp",
           "split": "single unit",
           "units": 1,
-          "max_ctx": 2048,
+          "max_ctx": 131072,
           "prefill": [
             {"ctx": 2048, "tps": 3670}
           ],
           "decode": [
             {"ctx": 2048, "tps": 82.74}
           ],
-          "note": "the fast end of the range",
+          "note": "the fast end of the range; measured at 2,048 only",
           "source": {
             "label": "NVIDIA blog, 2025-10-24",
             "url": "https://developer.nvidia.com/blog/how-nvidia-dgx-sparks-performance-enables-intensive-ai-tasks/"
