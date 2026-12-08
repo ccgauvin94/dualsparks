@@ -1,0 +1,46 @@
+{
+  "source": {
+    "label": "tonyd2wild DGX Spark recipes",
+    "url": "https://github.com/tonyd2wild"
+  },
+  "models": [
+    {
+      "id": "qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "family": "Qwen4",
+      "params_total_b": 35,
+      "params_ngram_b": 20.5,
+      "params_active_b": 3,
+      "params_note": "the n-gram (Engram) table is 20.5 GB; the SPEED profile keeps it in RAM, the CONTEXT profile puts it on disk",
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"},
+      "links": {
+        "FP8": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+        "recipe": "https://github.com/tonyd2wild/Qwen4-35B-A3B-DGX-Spark"
+      },
+      "recipes": [
+        {
+          "quant": "NVFP4 + MXFP8 dense + DFlash2",
+          "size_gib": 45.7,
+          "bpw": 4.0,
+          "engine": "TensorFold",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 0,
+          "decode": [
+            {"ctx": 0, "tps": 78.2}
+          ],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 166.4}
+          ],
+          "note": "fast-plus profile: 125.5 mean over a 16-prompt suite (code 171.8, math 186.2, JSON 185.5, prose 83.7). The lossless default is 96.7. Pack is 46.9 GB plus a 2.2 GB MXFP8 shard, including the 20.5 GB n-gram table; bpw shown is the weight width, not the pack average",
+          "source": {
+            "label": "tonyd2wild, Qwen4-35B-A3B-DGX-Spark",
+            "url": "https://github.com/tonyd2wild/Qwen4-35B-A3B-DGX-Spark"
+          }
+        }
+      ]
+    }
+  ]
+}
