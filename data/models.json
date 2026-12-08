@@ -1,0 +1,370 @@
+{
+  "generated": "2026-12-08",
+  "hardware": {
+    "units": 2,
+    "name": "DGX Spark (GB10)",
+    "vram_gib_per_unit": 121,
+    "bandwidth_gbs_per_unit": 273,
+    "interconnect_gbs": 25
+  },
+  "models": [
+    {
+      "id": "deepseek-v4-flash-0731",
+      "name": "DeepSeek V4 Flash-0731",
+      "family": "DeepSeek V4",
+      "params_total_b": 284,
+      "params_active_b": 13,
+      "released": "2026-07",
+      "kv_kib_per_token": 7.0,
+      "kv_note": "MLA, nvfp4_ds_mla cache — 12.34 GiB held 1.79M tokens on the vLLM recipe",
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/deepseek-v4-flash-vision"},
+      "links": {
+        "GGUF": "https://huggingface.co/unsloth/DeepSeek-V4-Flash-0731-GGUF",
+        "official": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731",
+        "vLLM recipe": "https://github.com/MiaAI-Lab/DeepSeek-v4-Flash-DSpark-2x-DGX-Spark"
+      },
+      "recipes": [
+        {
+          "quant": "UD-Q4_K_XL",
+          "size_gib": 144.44,
+          "engine": "llama.cpp",
+          "split": "RPC layer split",
+          "units": 2,
+          "max_ctx": 32768,
+          "prefill": [],
+          "decode": [
+            {"ctx": 2048, "tps": 16.54},
+            {"ctx": 32768, "tps": 15.39}
+          ],
+          "note": "no speculative decoding",
+          "source": {
+            "label": "DevelopersIO, 2026-08-10",
+            "url": "https://dev.classmethod.jp/en/articles/dgx-spark-2node-deepseek-v4-flash-0731/"
+          }
+        },
+        {
+          "quant": "UD-Q4_K_XL",
+          "variant": "+ DSpark spec",
+          "size_gib": 144.44,
+          "engine": "llama.cpp",
+          "split": "RPC layer split",
+          "units": 2,
+          "max_ctx": 32768,
+          "prefill": [],
+          "decode": [
+            {"ctx": 2048, "tps": 20.03},
+            {"ctx": 8192, "tps": 17.8},
+            {"ctx": 32768, "tps": 18.19}
+          ],
+          "note": "spec acceptance 0.34–0.95, so treat as optimistic",
+          "source": {
+            "label": "DevelopersIO, 2026-08-10",
+            "url": "https://dev.classmethod.jp/en/articles/dgx-spark-2node-deepseek-v4-flash-0731/"
+          }
+        },
+        {
+          "quant": "official FP8 + FP4 MoE",
+          "size_gib": 155.43,
+          "engine": "vLLM",
+          "split": "TP=2, Ray",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 2048, "tps": 1881},
+            {"ctx": 8192, "tps": 1905},
+            {"ctx": 32768, "tps": 1540},
+            {"ctx": 131072, "tps": 1690},
+            {"ctx": 900020, "tps": 1043}
+          ],
+          "decode": [
+            {"ctx": 2048, "tps": 75.6},
+            {"ctx": 8192, "tps": 76.0},
+            {"ctx": 32768, "tps": 71.1},
+            {"ctx": 131072, "tps": 64.8},
+            {"ctx": 900020, "tps": 69.04}
+          ],
+          "ttft": [
+            {"ctx": 2048, "s": 1.1},
+            {"ctx": 900020, "s": 863}
+          ],
+          "concurrent": [
+            {"c": 6, "ctx": 256, "tps": 210.8},
+            {"c": 6, "ctx": 2048, "tps": 151.6},
+            {"c": 6, "ctx": 32768, "tps": 27.6}
+          ],
+          "note": "3.8× the llama.cpp row on the same two boxes; decode barely moves to 900k ctx",
+          "source": {
+            "label": "DevelopersIO, 2026-08-10",
+            "url": "https://dev.classmethod.jp/en/articles/dgx-spark-2node-deepseek-v4-flash-0731/"
+          }
+        },
+        {
+          "quant": "UD-IQ3_S",
+          "size_gib": 108.1,
+          "engine": "llama.cpp",
+          "split": "RPC layer split",
+          "units": 2,
+          "max_ctx": 2048,
+          "prefill": [],
+          "decode": [
+            {"ctx": 2048, "tps": 17.69}
+          ],
+          "note": "single unit: 18.02 t/s — the 1-unit ceiling for this model",
+          "source": {
+            "label": "DevelopersIO, 2026-08-10",
+            "url": "https://dev.classmethod.jp/en/articles/dgx-spark-2node-deepseek-v4-flash-0731/"
+          }
+        },
+        {
+          "quant": "UD-IQ2_M",
+          "size_gib": 84.68,
+          "engine": "llama.cpp",
+          "split": "RPC layer split",
+          "units": 2,
+          "max_ctx": 2048,
+          "prefill": [],
+          "decode": [
+            {"ctx": 2048, "tps": 19.58}
+          ],
+          "note": "single unit: 20.13 t/s — fastest config measured, and it fits one box",
+          "source": {
+            "label": "DevelopersIO, 2026-08-10",
+            "url": "https://dev.classmethod.jp/en/articles/dgx-spark-2node-deepseek-v4-flash-0731/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3-vl-235b-a22b",
+      "name": "Qwen3-VL 235B A22B Instruct",
+      "family": "Qwen3",
+      "params_total_b": 235,
+      "params_active_b": 22,
+      "released": "2025-09",
+      "kv_kib_per_token": 188,
+      "kv_note": "94 layers, 4 KV heads × 128, fp16",
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/qwen3-vl-235b-a22b-instruct"},
+      "links": {"GGUF": "https://huggingface.co/unsloth/Qwen3-VL-235B-A22B-Instruct-GGUF"},
+      "recipes": [
+        {
+          "quant": "UD-Q4_K_XL",
+          "size_gib": 124.91,
+          "engine": "llama.cpp",
+          "split": "RPC, 1 remote worker",
+          "units": 2,
+          "max_ctx": 32768,
+          "prefill": [
+            {"ctx": 2048, "tps": 528.5},
+            {"ctx": 4096, "tps": 469.7},
+            {"ctx": 8192, "tps": 420.9},
+            {"ctx": 16384, "tps": 340.4},
+            {"ctx": 32768, "tps": 226.7}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 12.98},
+            {"ctx": 4096, "tps": 11.62},
+            {"ctx": 8192, "tps": 11.15},
+            {"ctx": 16384, "tps": 9.9},
+            {"ctx": 32768, "tps": 8.03}
+          ],
+          "note": "prefill drops 57% from 2k to 32k; decode 38%",
+          "source": {
+            "label": "NVIDIA forum, eugr, 2025-11-21",
+            "url": "https://forums.developer.nvidia.com/t/install-and-use-vllm-for-inference-on-two-sparks-does-not-work/349496"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3-235b-a22b-2507",
+      "name": "Qwen3 235B A22B Instruct 2507",
+      "family": "Qwen3",
+      "params_total_b": 235,
+      "params_active_b": 22,
+      "released": "2025-07",
+      "kv_kib_per_token": 188,
+      "kv_note": "94 layers, 4 KV heads × 128, fp16",
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/qwen3-235b-a22b-instruct-2507"},
+      "links": {"GGUF": "https://huggingface.co/unsloth/Qwen3-235B-A22B-Instruct-2507-GGUF"},
+      "recipes": [
+        {
+          "quant": "Q3_K_M",
+          "size_gib": 105,
+          "engine": "llama.cpp",
+          "split": "RPC layer split",
+          "units": 2,
+          "max_ctx": 2048,
+          "prefill": [
+            {"ctx": 2048, "tps": 453.9}
+          ],
+          "decode": [
+            {"ctx": 2048, "tps": 14.57}
+          ],
+          "note": "row split 14.12 t/s; single unit 15.51 t/s. MoE barely gains from a second box",
+          "source": {
+            "label": "DevelopersIO, 2026-02-13",
+            "url": "https://dev.classmethod.jp/en/articles/dgx-spark-two-node-clustering/"
+          }
+        },
+        {
+          "quant": "NVFP4",
+          "size_gib": 111.8,
+          "engine": "TRT-LLM",
+          "split": "TP=2",
+          "units": 2,
+          "max_ctx": 2048,
+          "prefill": [
+            {"ctx": 2048, "tps": 23477}
+          ],
+          "decode": [
+            {"ctx": 2048, "tps": 11.73}
+          ],
+          "note": "size is NVIDIA's 'over 120 GB including overhead'. 44× the llama.cpp prefill",
+          "source": {
+            "label": "NVIDIA blog, 2025-10-24",
+            "url": "https://developer.nvidia.com/blog/how-nvidia-dgx-sparks-performance-enables-intensive-ai-tasks/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-oss-120b",
+      "name": "gpt-oss-120b",
+      "family": "gpt-oss",
+      "params_total_b": 117,
+      "params_active_b": 5.1,
+      "released": "2025-08",
+      "kv_kib_per_token": 72,
+      "kv_note": "36 layers, 8 KV heads × 64",
+      "aa": {
+        "intelligence": 4,
+        "index_version": "v5.0.2",
+        "url": "https://artificialanalysis.ai/models/gpt-oss-120b"
+      },
+      "links": {"model": "https://huggingface.co/openai/gpt-oss-120b"},
+      "recipes": [
+        {
+          "quant": "MXFP4",
+          "size_gib": 63,
+          "engine": "llama.cpp",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 2048,
+          "prefill": [
+            {"ctx": 2048, "tps": 1725}
+          ],
+          "decode": [
+            {"ctx": 2048, "tps": 55.37}
+          ],
+          "note": "the reference point: 5B active params is why 55 t/s on one box",
+          "source": {
+            "label": "NVIDIA blog, 2025-10-24",
+            "url": "https://developer.nvidia.com/blog/how-nvidia-dgx-sparks-performance-enables-intensive-ai-tasks/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3-vl-32b",
+      "name": "Qwen3-VL 32B Instruct",
+      "family": "Qwen3",
+      "params_total_b": 32,
+      "params_active_b": null,
+      "released": "2025-09",
+      "kv_kib_per_token": 256,
+      "kv_note": "64 layers, 8 KV heads × 128",
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/qwen3-vl-32b-instruct"},
+      "links": {"model": "https://huggingface.co/Qwen/Qwen3-VL-32B-Instruct-FP8"},
+      "recipes": [
+        {
+          "quant": "FP8",
+          "size_gib": 32,
+          "engine": "vLLM",
+          "split": "TP=2, Ray",
+          "units": 2,
+          "max_ctx": 32768,
+          "prefill": [],
+          "decode": [
+            {"ctx": 2048, "tps": 10.37}
+          ],
+          "ttft": [
+            {"ctx": 2048, "s": 0.136}
+          ],
+          "concurrent": [
+            {"c": 10, "ctx": 2048, "tps": 30.51}
+          ],
+          "note": "+63% over one box, and +39% at 10 concurrent",
+          "source": {
+            "label": "NVIDIA forum, eugr, 2025-11-24",
+            "url": "https://forums.developer.nvidia.com/t/install-and-use-vllm-for-inference-on-two-sparks-does-not-work/349496"
+          }
+        },
+        {
+          "quant": "FP8",
+          "size_gib": 32,
+          "engine": "vLLM",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 32768,
+          "prefill": [],
+          "decode": [
+            {"ctx": 2048, "tps": 6.35}
+          ],
+          "ttft": [
+            {"ctx": 2048, "s": 0.172}
+          ],
+          "note": "same model, same flags, one box",
+          "source": {
+            "label": "NVIDIA forum, eugr, 2025-11-24",
+            "url": "https://forums.developer.nvidia.com/t/install-and-use-vllm-for-inference-on-two-sparks-does-not-work/349496"
+          }
+        }
+      ]
+    },
+    {
+      "id": "gpt-oss-20b",
+      "name": "gpt-oss-20b",
+      "family": "gpt-oss",
+      "params_total_b": 21,
+      "params_active_b": 3.6,
+      "released": "2025-08",
+      "kv_kib_per_token": 48,
+      "kv_note": "24 layers, 8 KV heads × 64",
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/gpt-oss-20b"},
+      "links": {"model": "https://huggingface.co/openai/gpt-oss-20b"},
+      "recipes": [
+        {
+          "quant": "MXFP4",
+          "size_gib": 12,
+          "engine": "llama.cpp",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 2048,
+          "prefill": [
+            {"ctx": 2048, "tps": 3670}
+          ],
+          "decode": [
+            {"ctx": 2048, "tps": 82.74}
+          ],
+          "note": "the fast end of the range",
+          "source": {
+            "label": "NVIDIA blog, 2025-10-24",
+            "url": "https://developer.nvidia.com/blog/how-nvidia-dgx-sparks-performance-enables-intensive-ai-tasks/"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3-5-122b-a10b",
+      "name": "Qwen3.5 122B A10B",
+      "family": "Qwen3.5",
+      "params_total_b": 122,
+      "params_active_b": 10,
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/qwen3-5-122b-a10b"},
+      "links": {},
+      "recipes": []
+    }
+  ]
+}
