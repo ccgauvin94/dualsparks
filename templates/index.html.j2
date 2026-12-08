@@ -87,7 +87,7 @@
 <p class="howto">
   Decode is tokens/s for one request — <strong>code</strong> first, prose underneath.
   Prefill is prompt tokens/s. <strong>c=</strong> is the highest concurrency measured.
-  <strong>Total − n-gram</strong> is the parameters that cost per-token compute.
+  <strong>Compute</strong> is total minus the n-gram tables: the parameters that cost per-token work.
   Rows dimmed grey are below {{ low_threshold|int }} bits per weight.
 </p>
 
@@ -105,8 +105,10 @@
         <span class="family">{{ m.family }}</span>
         {% if m.params_total_b %}
         <span>{{ m.params_total_b }}B total</span>
-        <span>{{ m.params_ngram_b|num if m.params_ngram_b else '—' }}B n-gram</span>
-        <span>{{ m.params_core_b|num if m.params_core_b else '—' }}B total − n-gram</span>
+        {% if m.params_ngram_b %}
+        <span>{{ m.params_ngram_b|num }}B n-gram</span>
+        <span>{{ m.params_core_b|num }}B compute</span>
+        {% endif %}
         {% if m.params_active_b %}<span>{{ m.params_active_b }}B active</span>{% endif %}
         {% endif %}
         {% if m.one_unit %}<span class="pill">fits on 1</span>{% endif %}
@@ -195,7 +197,7 @@
 
 <footer>
   <p>{{ n_models }} models · {{ n_recipes }} recipes · generated {{ generated }}.</p>
-  <p>One row per source: each is that source's fastest recipe for the model. Every number is somebody's measurement, linked at the row. If a row has no source, it doesn't belong here.</p>
+  <p>One row per source per weight pack: repeated runs of the same pack collapse. Every number is somebody's measurement, linked at the row. If a row has no source, it doesn't belong here.</p>
 </footer>
 
 <script>
