@@ -1,4 +1,6 @@
 {
+  "step-5-preview": {"intelligence": 40, "index_version": "v5.0.2"},
+  "glm-5-3": {"intelligence": 32, "index_version": "v5.0.2"},
   "ernie-5-5-flash-preview": {"intelligence": 31, "index_version": "v5.0.2"},
   "tencent-hy4-flash": {"intelligence": 24, "index_version": "v5.0.2"},
   "qwen3-8-flash-next": {"intelligence": 28, "index_version": "v5.0.2"},

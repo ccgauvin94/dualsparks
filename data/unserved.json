@@ -1,0 +1,37 @@
+{
+  "source": {
+    "label": "Models with no two-Spark recipe yet",
+    "url": "https://artificialanalysis.ai"
+  },
+  "models": [
+    {
+      "id": "step-5-preview",
+      "name": "Step 5 Preview",
+      "family": "StepFun",
+      "params_total_b": 600,
+      "params_active_b": 27,
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/step-5-preview"},
+      "links": {
+        "4-Spark recipe": "https://github.com/0xSero/Step-5-Preview-Four-Sparks"
+      },
+      "recipes": []
+    },
+    {
+      "id": "glm-5-3",
+      "name": "GLM-5.3",
+      "family": "GLM",
+      "params_total_b": 753,
+      "params_active_b": 40,
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/glm-5-3"},
+      "links": {
+        "3-Spark recipe": "https://github.com/MiaAI-Lab/GLM-5.3-EXL3-3x-DGX-Sparks-TensorFold",
+        "4-Spark recipe": "https://github.com/tonyd2wild/GLM-5.3-Int4-Int8Mix-TP4-4x-DGX-Spark"
+      },
+      "recipes": []
+    }
+  ]
+}
