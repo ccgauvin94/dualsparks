@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>2× DGX Spark — model reference</title>
+<meta name="description" content="What actually runs on two DGX Sparks: quants, context, prefill and decode, one row per recipe, with sources.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>2× DGX Spark</h1>
+  <p class="lede">Every open-weights model that fits in two Sparks — one row per recipe, with the numbers and where they came from.</p>
+  <dl class="specs">
+    <div><dt>Memory</dt><dd>{{ total_gib|num }} GiB</dd></div>
+    <div><dt>Usable</dt><dd>~{{ usable|num }} GiB</dd></div>
+    <div><dt>Bandwidth</dt><dd>{{ hardware.bandwidth_gbs_per_unit }} GB/s per unit</dd></div>
+    <div><dt>Link</dt><dd>200 Gb/s (~25 GB/s)</dd></div>
+  </dl>
+</header>
+
+<div class="controls">
+  <input id="q" type="search" placeholder="Filter models…" autocomplete="off" spellcheck="false">
+  <label class="toggle">
+    <input type="checkbox" id="low">
+    Show &lt;{{ low_threshold|int }}-bit quants
+    <span class="dim-note">({{ n_low }} dimmed)</span>
+  </label>
+  <span id="count" class="count"></span>
+</div>
+
+<p class="howto">
+  <strong>Decode</strong> is tokens/s for a single request; <strong>prefill</strong> is prompt tokens/s.
+  Both collapse as context grows, so the small numbers under each cell are deeper contexts.
+  Rows dimmed grey are below {{ low_threshold|int }} bits per weight.
+  Sorted by AA intelligence index; a blank means AA hasn't scored the model on the current index, not that it's bad.
+</p>
+
+{% macro card(m) %}
+<article class="model" data-name="{{ m.search_key }}">
+  <div class="head">
+    <div class="ident">
+      <h2>{{ m.name }}</h2>
+      <p class="meta">
+        <span class="family">{{ m.family }}</span>
+        <span>{{ m.params_total_b }}B total{% if m.params_active_b %} · {{ m.params_active_b }}B active{% endif %}</span>
+        {% if m.released %}<span>{{ m.released }}</span>{% endif %}
+        {% if m.one_unit %}<span class="pill">fits on 1</span>{% endif %}
+      </p>
+    </div>
+    <div class="score">
+      {% if m.aa.intelligence is not none %}
+        <a href="{{ m.aa.url }}" class="num">{{ m.aa.intelligence }}</a>
+        <span class="lbl">AA intelligence<br>{{ m.aa.index_version or '' }}</span>
+      {% else %}
+        <span class="num nil">—</span>
+        <span class="lbl">not scored</span>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if m.recipes %}
+  <div class="tablewrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Quant</th>
+        <th class="r">Size</th>
+        <th>Fit</th>
+        <th class="r">Ctx</th>
+        <th>Engine</th>
+        <th class="r">Prefill t/s</th>
+        <th class="r">Decode t/s</th>
+        <th class="r">TTFT</th>
+        <th>Source</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for r in m.recipes %}
+      <tr{% if r.low %} class="low"{% endif %}>
+        <td class="quant">
+          <code>{{ r.quant }}</code>
+          {% if r.variant %}<span class="variant">{{ r.variant }}</span>{% endif %}
+          <span class="bpw">{% if r.bpw %}≈{{ r.bpw }} bpw{% else %}bpw ?{% endif %}</span>
+          {% if r.note %}<span class="note">{{ r.note }}</span>{% endif %}
+        </td>
+        <td class="r">
+          {% if r.size_gib %}{{ r.size_gib }} GiB{% else %}<span class="nil">—</span>{% endif %}
+          {% if r.kv_gib and r.kv_gib >= 0.5 %}<span class="sub">+{{ r.kv_gib }} KV</span>{% endif %}
+        </td>
+        <td>
+          <span class="fit {{ r.verdict }}">{{ r.verdict_label }}</span>
+          <span class="sub">{{ r.units }} unit{{ 's' if r.units > 1 }}</span>
+        </td>
+        <td class="r">{{ r.ctx_label }}</td>
+        <td class="engine">
+          {{ r.engine }}
+          {% if r.split %}<span class="sub">{{ r.split }}</span>{% endif %}
+        </td>
+        <td class="r numcell">
+          {% if r.prefill %}
+            <span class="main">{{ r.prefill[0].tps|num }}</span>
+            {% for p in r.prefill[1:] %}<span class="sub">{{ p.ctx|ctx }}: {{ p.tps|num }}</span>{% endfor %}
+          {% else %}<span class="nil">—</span>{% endif %}
+        </td>
+        <td class="r numcell">
+          {% if r.decode %}
+            <span class="main">{{ r.decode[0].tps|num }}</span>
+            {% for p in r.decode[1:] %}<span class="sub">{{ p.ctx|ctx }}: {{ p.tps|num }}</span>{% endfor %}
+          {% else %}<span class="nil">—</span>{% endif %}
+          {% for c in r.concurrent %}<span class="sub">{{ c.c }} users: {{ c.tps|num }}</span>{% endfor %}
+        </td>
+        <td class="r">
+          {% if r.ttft %}
+            {% for t in r.ttft[:2] %}<span class="main">{{ t.s }}s</span>{% if r.ttft|length > 1 %}<span class="sub">{{ t.ctx|ctx }}</span>{% endif %}{% endfor %}
+          {% else %}<span class="nil">—</span>{% endif %}
+        </td>
+        <td class="source">
+          <a href="{{ r.source.url }}">{{ r.source.label }}</a>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+  <p class="empty">No measurements yet. If you've run this on two Sparks, the recipe row goes here — one JSON object.</p>
+  {% endif %}
+
+  {% if m.links %}
+  <p class="links">
+    {% for label, url in m.links.items() %}<a href="{{ url }}">{{ label }}</a>{% endfor %}
+  </p>
+  {% endif %}
+</article>
+{% endmacro %}
+
+<main>
+{% for m in scored %}{{ card(m) }}{% endfor %}
+
+{% if unscored %}
+<h2 class="section">Not scored on the current AA index</h2>
+<p class="section-note">AA re-scores models against a new index every so often and marks older ones N/A. These are ordered by best measured decode instead.</p>
+{% for m in unscored %}{{ card(m) }}{% endfor %}
+{% endif %}
+</main>
+
+<footer>
+  <p>{{ n_models }} models · {{ n_recipes }} recipes · generated {{ generated }}.</p>
+  <p>Every number here is somebody's measurement, linked at the row. Nothing is extrapolated, nothing is rounded up. If a row has no source, it doesn't belong here.</p>
+</footer>
+
+<script>
+(function () {
+  var q = document.getElementById('q');
+  var low = document.getElementById('low');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.model'));
+  var count = document.getElementById('count');
+
+  function apply() {
+    var term = q.value.trim().toLowerCase();
+    var shown = 0;
+    cards.forEach(function (c) {
+      var hit = !term || c.dataset.name.indexOf(term) !== -1;
+      c.hidden = !hit;
+      if (hit) shown++;
+    });
+    count.textContent = shown + ' / ' + cards.length;
+  }
+
+  q.addEventListener('input', apply);
+  low.addEventListener('change', function () {
+    document.body.classList.toggle('show-low', low.checked);
+  });
+  apply();
+})();
+</script>
+
+</body>
+</html>
