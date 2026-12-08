@@ -58,10 +58,8 @@
   .quant .src { display: block; margin-top: 3px; font-size: 9px; color: var(--faint); }
   .quant .src:hover { color: var(--accent); }
   .quant .sub { font-size: 9px; }
-  /* Dimmed is a hint, not a hiding: 0.35 read as an empty table on dark. */
-  tr.low { opacity: 0.6; }
-  tr.low:hover { opacity: 0.9; }
-  .all-low { margin: 6px 0 0; font-size: 10px; color: var(--faint); }
+  /* Sub-4-bit lanes are visible by default now; the toggle hides them. */
+  tr.low, tr.low:hover { opacity: 1; }
   .links { margin-top: auto; padding-top: 10px; font-size: 9px; }
   @media (max-width: 700px) {
     main.grid { grid-template-columns: 1fr; }
@@ -102,9 +100,9 @@
     NVFP4 only
   </label>
   <label class="toggle">
-    <input type="checkbox" id="low" autocomplete="off">
-    Show &lt;{{ low_threshold|int }}-bit quants
-    <span class="dim-note">({{ n_low }} dimmed)</span>
+    <input type="checkbox" id="hideLow" autocomplete="off">
+    Hide &lt;{{ low_threshold|int }}-bit quants
+    <span class="dim-note">({{ n_low }} below)</span>
   </label>
   <span id="count" class="count"></span>
 </div>
@@ -114,7 +112,7 @@
   Prefill is prompt tokens/s. <strong>c=</strong> is the highest concurrency measured.
   Context is the window the recipe is set up for, not the depth it was benchmarked at.
   <strong>Compute</strong> is total minus the n-gram tables: the parameters that cost per-token work.
-  Rows dimmed grey are below {{ low_threshold|int }} bits per weight.
+  Everything is shown by default; tick a box to filter down.
 </p>
 
 {% macro card(m) %}
@@ -200,10 +198,6 @@
     </tbody>
   </table>
   </div>
-  {% set lows = m.recipes|selectattr('low')|list %}
-  {% if lows|length == m.recipes|length %}
-  <p class="all-low">All {{ m.recipes|length }} recipe{{ 's' if m.recipes|length > 1 }} here are below {{ low_threshold|int }} bits per weight — tick “Show &lt;{{ low_threshold|int }}-bit quants” above to un-dim them.</p>
-  {% endif %}
   {% else %}
   <p class="empty">No measurements yet. If you've run this on two Sparks, the recipe row goes here — one JSON object.</p>
   {% endif %}
@@ -238,16 +232,16 @@
   var grid = document.querySelector('main.grid');
   var divider = document.querySelector('[data-divider]');
   var q = document.getElementById('q');
-  var low = document.getElementById('low');
+  var hideLowBox = document.getElementById('hideLow');
   var fp4 = document.getElementById('fp4');
   var sortSel = document.getElementById('sort');
   var count = document.getElementById('count');
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.model'));
 
-  // Browsers restore form state on reload; force the documented default.
+  // Browsers restore form state on reload; force the documented default:
+  // everything visible.
   fp4.checked = false;
-  low.checked = false;
-  document.body.classList.remove('show-low');
+  hideLowBox.checked = false;
 
   function value(el, key) {
     var v = el.dataset[key];
@@ -257,16 +251,23 @@
   function apply() {
     var term = q.value.trim().toLowerCase();
     var onlyFp4 = fp4.checked;
+    var hideLow = hideLowBox.checked;
     var shown = 0;
+
     cards.forEach(function (c) {
       var rows = c.querySelectorAll('tbody tr');
-      var anyFp4 = false;
+      var visibleRows = 0;
       for (var i = 0; i < rows.length; i++) {
-        var isFp4 = rows[i].dataset.fp4 === '1';
-        if (isFp4) anyFp4 = true;
-        rows[i].hidden = onlyFp4 && !isFp4;
+        var row = rows[i];
+        var keep = (!onlyFp4 || row.dataset.fp4 === '1') &&
+                   (!hideLow || !row.classList.contains('low'));
+        row.hidden = !keep;
+        if (keep) visibleRows++;
       }
-      var hit = (!term || c.dataset.name.indexOf(term) !== -1) && (!onlyFp4 || anyFp4);
+      var nameHit = !term || c.dataset.name.indexOf(term) !== -1;
+      // A card with no rows survives only when no row filter is active.
+      var rowHit = rows.length ? visibleRows > 0 : (!onlyFp4 && !hideLow);
+      var hit = nameHit && rowHit;
       c.hidden = !hit;
       if (hit) shown++;
     });
@@ -313,9 +314,7 @@
 
   q.addEventListener('input', apply);
   fp4.addEventListener('change', apply);
-  low.addEventListener('change', function () {
-    document.body.classList.toggle('show-low', low.checked);
-  });
+  hideLowBox.addEventListener('change', apply);
   sortSel.addEventListener('change', function () {
     sortCards();
     apply();
