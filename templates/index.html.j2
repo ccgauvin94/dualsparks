@@ -33,7 +33,8 @@
 
 <p class="howto">
   <strong>Decode</strong> is tokens/s for a single request; <strong>prefill</strong> is prompt tokens/s.
-  Both collapse as context grows, so the small numbers under each cell are deeper contexts.
+  <strong>Max ctx</strong> is the context the recipe is set up for, not the depth the benchmark ran at —
+  the small numbers under each cell are the depths actually measured.
   Rows dimmed grey are below {{ low_threshold|int }} bits per weight.
   Sorted by AA intelligence index; a blank means AA hasn't scored the model on the current index, not that it's bad.
 </p>
@@ -69,7 +70,7 @@
         <th>Quant</th>
         <th class="r">Size</th>
         <th>Fit</th>
-        <th class="r">Ctx</th>
+        <th class="r">Max ctx</th>
         <th>Engine</th>
         <th class="r">Prefill t/s</th>
         <th class="r">Decode t/s</th>
