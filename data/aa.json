@@ -4,6 +4,7 @@
   "inkling-2-small": {"intelligence": 31, "index_version": "v5.0.2"},
   "glm-5-3-flash": {"intelligence": 28, "index_version": "v5.0.2"},
   "mimo-v2-6-flash": {"intelligence": 27, "index_version": "v5.0.2"},
+  "minimax-m3-1-flash": {"intelligence": 29, "index_version": "v5.0.2"},
   "deepseek-v4-1-flash-1017": {"intelligence": 32, "index_version": "v5.0.2"},
   "gpt-oss-120b": {"intelligence": 4, "index_version": "v5.0.2"}
 }
