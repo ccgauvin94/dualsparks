@@ -8,16 +8,31 @@
 <meta name="description" content="What actually runs on two DGX Sparks: the best recipe each source measured, with quant, context, prefill and decode.">
 <link rel="stylesheet" href="style.css">
 <style>
-  /* Narrow cards: 3-4 across, so the table keeps only the two numbers as
-     columns and everything else rides in the quant cell. */
-  main.grid { grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-  .model { padding: 14px 14px 12px; }
+  /* Narrow cards: 3-4 across, equal heights per row, table keeps only the two
+     numbers as columns and everything else rides in the quant cell. */
+  main.grid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+    align-items: stretch;
+  }
+  .model {
+    padding: 14px 14px 12px;
+    display: flex;
+    flex-direction: column;
+  }
   .head { gap: 10px; margin-bottom: 10px; }
-  h2 { font-size: 16px; }
-  .meta { font-size: 11px; gap: 3px 9px; }
-  .stats { gap: 14px; }
-  .stats .num { font-size: 17px; }
-  .stats .lbl { font-size: 9px; margin-top: 3px; }
+  h2 { font-size: 15px; }
+  .meta { font-size: 11px; gap: 3px 8px; }
+  .stats {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 12px;
+    text-align: right;
+  }
+  .stats .stat { display: flex; flex-direction: column; }
+  .stats .num { font-size: 16px; }
+  .stats .lbl { font-size: 9px; margin-top: 2px; }
+  .tablewrap { flex: 1 1 auto; }
   table { font-size: 11px; }
   thead th { font-size: 9px; padding: 0 3px 4px; }
   tbody td { padding: 7px 3px; }
@@ -26,7 +41,7 @@
   .quant .src { display: block; margin-top: 3px; font-size: 9px; color: var(--faint); }
   .quant .src:hover { color: var(--accent); }
   .quant .sub { font-size: 9px; }
-  .links { font-size: 9px; }
+  .links { margin-top: auto; padding-top: 10px; font-size: 9px; }
   @media (max-width: 700px) {
     main.grid { grid-template-columns: 1fr; }
     .head { flex-direction: column; }
