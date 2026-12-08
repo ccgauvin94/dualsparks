@@ -85,11 +85,11 @@
     <option value="name-asc">Name A–Z</option>
   </select>
   <label class="toggle">
-    <input type="checkbox" id="fp4">
+    <input type="checkbox" id="fp4" autocomplete="off">
     NVFP4 only
   </label>
   <label class="toggle">
-    <input type="checkbox" id="low">
+    <input type="checkbox" id="low" autocomplete="off">
     Show &lt;{{ low_threshold|int }}-bit quants
     <span class="dim-note">({{ n_low }} dimmed)</span>
   </label>
@@ -230,6 +230,11 @@
   var sortSel = document.getElementById('sort');
   var count = document.getElementById('count');
   var cards = Array.prototype.slice.call(grid.querySelectorAll('.model'));
+
+  // Browsers restore form state on reload; force the documented default.
+  fp4.checked = false;
+  low.checked = false;
+  document.body.classList.remove('show-low');
 
   function value(el, key) {
     var v = el.dataset[key];
