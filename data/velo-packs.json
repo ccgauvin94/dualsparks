@@ -1,0 +1,50 @@
+{
+  "source": {
+    "label": "veloGB10 extra packs",
+    "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"
+  },
+  "models": [
+    {
+      "id": "qwen3-6-35b-a3b",
+      "recipes": [
+        {
+          "quant": "NVFP4-MIXED + DFlash",
+          "size_gib": 18.3,
+          "bpw": 4.5,
+          "engine": "veloGB10",
+          "split": "TP=2, Velo-Fabric",
+          "units": 2,
+          "max_ctx": 0,
+          "decode": [
+            {"ctx": 0, "tps": 98.3}
+          ],
+          "source": {
+            "label": "veloGB10, snapshot 2026-12-01",
+            "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8-27b",
+      "recipes": [
+        {
+          "quant": "EXL3 3.5 bpw",
+          "size_gib": 11.0,
+          "bpw": 3.5,
+          "engine": "veloGB10",
+          "split": "TP=2, Velo-Fabric",
+          "units": 2,
+          "max_ctx": 0,
+          "decode": [
+            {"ctx": 0, "tps": 60.3}
+          ],
+          "source": {
+            "label": "veloGB10, snapshot 2026-12-01",
+            "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"
+          }
+        }
+      ]
+    }
+  ]
+}
