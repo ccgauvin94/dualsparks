@@ -77,16 +77,16 @@ def source_key(recipe: dict) -> str:
 
 
 def best_per_source(recipes: list[dict]) -> list[dict]:
-    """One row per source: the fastest recipe that source published.
+    """One row per source per quant: the fastest run of that configuration.
 
-    A card is a comparison of stacks, not a dump of every run. Keeping each
-    source's best preserves that comparison without repeating one source's
-    incremental tuning steps (tonyd2wild has eight DeepSeek V4 Flash repos
-    covering about four configurations).
+    A quant is a configuration; repeated tuning runs of the same quant from
+    the same source collapse into one. Different quants stay separate, which
+    is the whole point for a model like Qwen3.8-Flash-Next where velo ships
+    an EXL3 pack and an FP4-Local pack at very different speeds.
     """
     best: dict[str, tuple[float, dict]] = {}
     for r in recipes:
-        key = source_key(r)
+        key = f'{source_key(r)}|{r.get("quant", "")}'
         score = peak_decode(r)
         if key not in best or score > best[key][0]:
             best[key] = (score, r)
