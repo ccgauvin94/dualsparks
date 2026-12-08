@@ -67,11 +67,11 @@
           "engine": "veloGB10",
           "split": "TP=2, Velo-Fabric",
           "units": 2,
-          "max_ctx": 0,
+          "max_ctx": 262144,
           "decode": [
             {"ctx": 0, "tps": 80.6}
           ],
-          "note": "size derived from 3.5 bpw x 35B; sampled 124.7 t/s. Context and KV not stated in the ledger",
+          "note": "size derived from 3.5 bpw x 35B; sampled 124.7 t/s. 256K is AA's published context, KV not stated",
           "source": {
             "label": "veloGB10, snapshot 2026-12-01",
             "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"
@@ -88,14 +88,14 @@
           "engine": "veloGB10",
           "split": "TP=2, Velo-Fabric",
           "units": 2,
-          "max_ctx": 0,
+          "max_ctx": 262144,
           "prefill": [
             {"ctx": 2048, "tps": 504}
           ],
           "decode": [
             {"ctx": 0, "tps": 46.1}
           ],
-          "note": "Oct 2026 baseline: code 46.1, prose 32.6, c=4 14.5-15.0 per lane. Size derived from 4 bpw x 122B; the pack is NVFP4-MIXED so some layers are wider",
+          "note": "Oct 2026 baseline: code 46.1, prose 32.6, c=4 14.5-15.0 per lane. Size derived from 4 bpw x 122B (NVFP4-MIXED, so some layers are wider); 256K is AA's published context",
           "source": {
             "label": "veloGB10, snapshot 2026-12-01",
             "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"

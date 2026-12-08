@@ -131,6 +131,9 @@ def prepare(model: dict) -> dict:
             bpw = bits_per_weight(size, params)
         else:
             bpw = None
+        # Round before deciding whether to dim, so the badge and the row
+        # agree: 3.9992 is displayed as 4.0 and should not be dimmed.
+        bpw = round(bpw, 1) if bpw else None
 
         recipes.append({
             **r,
@@ -139,7 +142,7 @@ def prepare(model: dict) -> dict:
             "total_gib": round(total, 1),
             "verdict": verdict,
             "verdict_label": VERDICT_LABEL[verdict],
-            "bpw": round(bpw, 1) if bpw else None,
+            "bpw": bpw,
             "low": bool(bpw and bpw < LOW_QUANT_BPW),
             "ctx_label": fmt_ctx(ctx) if ctx else "—",
             "prefill": sorted(r.get("prefill") or [], key=lambda p: p["ctx"]),
