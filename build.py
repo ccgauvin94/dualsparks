@@ -79,22 +79,44 @@ def ledger_paths() -> list[Path]:
 
 
 def merge_ledgers(data: dict) -> None:
+    entries = []
     for path in ledger_paths():
-        ledger = json.loads(path.read_text())
-        by_id = {m["id"]: m for m in data["models"]}
-        for m in ledger["models"]:
-            existing = by_id.get(m["id"])
-            if existing is not None:
-                existing.setdefault("recipes", []).extend(m.get("recipes", []))
-            else:
-                data["models"].append(m)
-                by_id[m["id"]] = m
+        entries.extend(json.loads(path.read_text())["models"])
+
+    by_id = {m["id"]: m for m in data["models"]}
+
+    # Full definitions first. A file that only adds recipes to an existing
+    # model can be merged in any order, but if it landed first it would
+    # otherwise create a nameless stub and hide the real card.
+    for m in entries:
+        if not m.get("name"):
+            continue
+        existing = by_id.get(m["id"])
+        if existing is None:
+            data["models"].append(m)
+            by_id[m["id"]] = m
+            continue
+        for key, value in m.items():
+            if key != "recipes":
+                existing.setdefault(key, value)
+        existing.setdefault("recipes", []).extend(m.get("recipes", []))
+
+    # Then the recipe-only additions.
+    for m in entries:
+        if m.get("name"):
+            continue
+        existing = by_id.get(m["id"])
+        if existing is not None:
+            existing.setdefault("recipes", []).extend(m.get("recipes", []))
 
 
 def validate(data: dict) -> None:
     """A row without a source doesn't belong on the site, so it fails the build."""
     problems = []
     for m in data["models"]:
+        if not m.get("name"):
+            problems.append(f'{m["id"]}: model has no name (recipe-only entry with no matching model)')
+            continue
         for r in m.get("recipes", []):
             src = r.get("source") or {}
             quant = r.get("quant", "?")
@@ -103,7 +125,7 @@ def validate(data: dict) -> None:
             if r.get("size_gib") is None and not r.get("bpw"):
                 problems.append(f'{m["id"]}: "{quant}" has neither size_gib nor bpw')
     if problems:
-        sys.exit("data/models.json is invalid:\n  " + "\n  ".join(problems))
+        sys.exit("data is invalid:\n  " + "\n  ".join(problems))
 
 
 def prepare(model: dict) -> dict:
