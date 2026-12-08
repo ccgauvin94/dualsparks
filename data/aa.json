@@ -1,4 +1,6 @@
 {
+  "ernie-5-5-flash-preview": {"intelligence": 31, "index_version": "v5.0.2"},
+  "tencent-hy4-flash": {"intelligence": 24, "index_version": "v5.0.2"},
   "qwen3-8-flash-next": {"intelligence": 28, "index_version": "v5.0.2"},
   "inkling-2-mini": {"intelligence": 20, "index_version": "v5.0.2"},
   "inkling-2-small": {"intelligence": 31, "index_version": "v5.0.2"},

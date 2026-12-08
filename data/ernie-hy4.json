@@ -1,0 +1,82 @@
+{
+  "source": {
+    "label": "Community DGX Spark recipes",
+    "url": "https://github.com/search?q=dgx+spark"
+  },
+  "models": [
+    {
+      "id": "ernie-5-5-flash-preview",
+      "name": "ERNIE 5.5 Flash Preview",
+      "family": "ERNIE",
+      "params_total_b": 280,
+      "params_active_b": 9,
+      "params_note": "~280B total, ~9B active per token, plus a ~6.4B DSpark drafter",
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/ernie-5-5-flash"},
+      "links": {
+        "checkpoint": "https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview",
+        "recipe": "https://github.com/tedngai/ernie55-2x-dgx-spark",
+        "alt recipe": "https://github.com/Xdd-xund/ERNIE-5.5-Flash-2x-DGX-Spark"
+      },
+      "recipes": [
+        {
+          "quant": "MXFP4 + FP8 projections",
+          "size_gib": 155,
+          "bpw": 4.4,
+          "engine": "vLLM",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 400000,
+          "decode": [
+            {"ctx": 0, "tps": 49.0}
+          ],
+          "concurrent": [
+            {"c": 3, "ctx": 0, "tps": 99.0}
+          ],
+          "source": {
+            "label": "tedngai, ernie55-2x-dgx-spark",
+            "url": "https://github.com/tedngai/ernie55-2x-dgx-spark"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tencent-hy4-flash",
+      "name": "Tencent Hy4 Flash",
+      "family": "Tencent Hy4",
+      "params_total_b": 224,
+      "params_active_b": 12,
+      "params_note": "224B total / 12B active, natively multimodal",
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/tencent-hy4-flash"},
+      "links": {
+        "checkpoint": "https://huggingface.co/tencent/Hy4-flash",
+        "recipe": "https://github.com/andreasknopke/hy4-flash-on-spark"
+      },
+      "recipes": [
+        {
+          "quant": "NVFP4",
+          "size_gib": 147.8,
+          "bpw": 4.5,
+          "engine": "vLLM",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 262144,
+          "prefill": [
+            {"ctx": 16500, "tps": 822},
+            {"ctx": 262144, "tps": 791}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 22}
+          ],
+          "source": {
+            "label": "andreasknopke, hy4-flash-on-spark",
+            "url": "https://github.com/andreasknopke/hy4-flash-on-spark"
+          }
+        }
+      ]
+    }
+  ]
+}
