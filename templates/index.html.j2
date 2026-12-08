@@ -45,7 +45,7 @@
       <h2>{{ m.name }}</h2>
       <p class="meta">
         <span class="family">{{ m.family }}</span>
-        <span>{{ m.params_total_b }}B total{% if m.params_active_b %} · {{ m.params_active_b }}B active{% endif %}</span>
+        {% if m.params_total_b %}<span>{{ m.params_total_b }}B total{% if m.params_active_b %} · {{ m.params_active_b }}B active{% endif %}</span>{% endif %}
         {% if m.released %}<span>{{ m.released }}</span>{% endif %}
         {% if m.one_unit %}<span class="pill">fits on 1</span>{% endif %}
       </p>
