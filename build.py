@@ -76,6 +76,10 @@ def source_key(recipe: dict) -> str:
     return label.split(",")[0].strip() or "unknown"
 
 
+def recipe_key(model_id: str, recipe: dict) -> str:
+    return f'{model_id}|{source_key(recipe)}|{recipe.get("quant", "")}'
+
+
 def best_per_source(recipes: list[dict]) -> list[dict]:
     """One row per source per quant: the fastest run of that configuration.
 
@@ -188,7 +192,7 @@ def prepare(model: dict) -> dict:
         prefill = sorted(r.get("prefill") or [], key=lambda p: p["ctx"])
         decode = sorted(r.get("decode") or [], key=lambda p: p["ctx"])
         conc = sorted(r.get("concurrent") or [], key=lambda p: p["ctx"])
-        workload = workloads.get(f'{model["id"]}|{source_key(r)}') or {}
+        workload = workloads.get(recipe_key(model["id"], r)) or {}
 
         recipes.append({
             **r,
