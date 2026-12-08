@@ -6,6 +6,7 @@
   "mimo-v2-6-flash": {"intelligence": 27, "index_version": "v5.0.2"},
   "minimax-m3-1-flash": {"intelligence": 29, "index_version": "v5.0.2"},
   "minimax-m3": {"intelligence": 19, "index_version": "v5.0.2"},
+  "ling-3-2-air": {"intelligence": 23, "index_version": "v5.0.2"},
   "qwen4-35b-a3b": {"intelligence": 25, "index_version": "v5.0.2"},
   "qwen3-8-27b": {"intelligence": 20, "index_version": "v5.0.2"},
   "deepseek-v4-1-flash-1017": {"intelligence": 32, "index_version": "v5.0.2"},

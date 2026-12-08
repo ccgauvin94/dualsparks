@@ -1,0 +1,62 @@
+{
+  "source": {
+    "label": "Ling-3.2-Air one-Spark recipes",
+    "url": "https://github.com/tonyd2wild/Ling-3.2-air-NVFP4-DGX-Spark"
+  },
+  "models": [
+    {
+      "id": "ling-3-2-air",
+      "name": "Ling-3.2-Air",
+      "family": "Ling",
+      "params_total_b": 124,
+      "params_active_b": 5.5,
+      "params_note": "124B MoE / 5.5B active per AA; 512 experts, 8 routed plus 1 shared per token, first 2 of 42 layers dense",
+      "released": "2026",
+      "kv_kib_per_token": 6.6,
+      "kv_note": "FP8 KV, ~6.6 KiB per token (13.67 GiB held 262K)",
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/ling-3-2-air"},
+      "links": {
+        "velo pack": "https://huggingface.co/timbuksu/Ling-3.2-Air-NVFP4",
+        "tony pack": "https://huggingface.co/primitive-ai/Ling-3.2-air-NVFP4",
+        "velo guide": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"
+      },
+      "recipes": [
+        {
+          "quant": "NVFP4 + MXFP8",
+          "size_gib": 70.1,
+          "bpw": 4.5,
+          "engine": "veloGB10",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [
+            {"ctx": 0, "tps": 57.3}
+          ],
+          "source": {
+            "label": "veloGB10, snapshot 2026-12-01",
+            "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/PERFORMANCE.md"
+          }
+        },
+        {
+          "quant": "NVFP4 + MTP",
+          "size_gib": 72.79,
+          "bpw": 4.5,
+          "engine": "vLLM",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 262144,
+          "prefill": [
+            {"ctx": 32768, "tps": 2500}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 35.8}
+          ],
+          "source": {
+            "label": "tonyd2wild, Ling-3.2-air-NVFP4",
+            "url": "https://github.com/tonyd2wild/Ling-3.2-air-NVFP4-DGX-Spark"
+          }
+        }
+      ]
+    }
+  ]
+}
