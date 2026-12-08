@@ -13,6 +13,14 @@
       "params_note": "552B backbone plus 196B of Engram conditional memory (sparsely looked up, so memory not compute). 16B active in decode, 8B during prefill because of the causal encoder/decoder split"
     },
     {
+      "id": "qwen3-8-flash-next",
+      "name": "Qwen3.8-Flash-Next",
+      "params_total_b": 180,
+      "params_ngram_b": 51,
+      "params_active_b": 6,
+      "params_note": "180B total including a ~51 GB FP8 PLE n-gram table, which can be offloaded to CPU RAM; 6.0B active with all 10 routed experts a token"
+    },
+    {
       "id": "naive-n0-5-flash",
       "name": "Naive-N0.5-Flash",
       "params_total_b": 309,
@@ -39,13 +47,6 @@
       "params_total_b": 428,
       "params_active_b": 23,
       "params_note": "~428B total / ~23B activated, per the model card"
-    },
-    {
-      "id": "qwen3-8-flash-next",
-      "name": "Qwen3.8-Flash-Next",
-      "params_total_b": 180,
-      "params_active_b": 6,
-      "params_note": "180B from HF; 6.0B active with all 10 routed experts a token"
     },
     {
       "id": "glm-5-3-flash",
