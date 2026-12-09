@@ -13,5 +13,6 @@
   "naive-n0-5-flash|veloGB10|EXL3 3.5 bpw": {"code": 51.9},
   "qwen3-8-27b|veloGB10|NVFP4-FULL + DFlash2": {"code": 39.1},
   "qwen4-35b-a3b|veloGB10|Asym-TFQ5 3.00 bpw + DFlash2": {"code": 172},
-  "qwen4-35b-a3b|tonyd2wild|NVFP4 + MXFP8 dense + DFlash2": {"code": 171.8, "prose": 83.7}
+  "qwen4-35b-a3b|tonyd2wild|NVFP4 + MXFP8 dense + DFlash2": {"code": 171.8, "prose": 83.7},
+  "tencent-hy4-flash|tedngai|NVFP4 + FP8 Engram": {"code": 45.6, "prose": 16.9}
 }

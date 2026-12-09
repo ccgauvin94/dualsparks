@@ -1,0 +1,127 @@
+{
+  "source": {
+    "label": "Community DGX Spark recipes, second pass",
+    "url": "https://github.com/search?q=dgx+spark"
+  },
+  "models": [
+    {
+      "id": "qwen4-35b-a3b",
+      "recipes": [
+        {
+          "quant": "NVFP4 + DFlash2",
+          "size_gib": 43.7,
+          "bpw": 4.0,
+          "engine": "vLLM",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [
+            {"ctx": 0, "tps": 244.2}
+          ],
+          "concurrent": [
+            {"c": 2, "ctx": 0, "tps": 425.1},
+            {"c": 4, "ctx": 0, "tps": 653}
+          ],
+          "source": {
+            "label": "sojufx, Qwen4-35B-A3B-NVFP4",
+            "url": "https://github.com/sojufx/Qwen4-35B-A3B-NVFP4-DGX-Spark-Recipe"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8-27b",
+      "recipes": [
+        {
+          "quant": "4-bit",
+          "size_gib": 15.2,
+          "bpw": 4.0,
+          "engine": "vLLM",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 0,
+          "decode": [
+            {"ctx": 0, "tps": 75}
+          ],
+          "concurrent": [
+            {"c": 8, "ctx": 0, "tps": 246}
+          ],
+          "source": {
+            "label": "0xBakeer, Qwen3.8-27B-4-bit",
+            "url": "https://github.com/0xBakeer/Qwen3.8-27B-4-bit-on-a-single-DGX-Spark"
+          }
+        }
+      ]
+    },
+    {
+      "id": "inkling-2-small",
+      "recipes": [
+        {
+          "quant": "NVFP4 + MTP",
+          "bpw": 4.0,
+          "engine": "vLLM",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 262144,
+          "decode": [
+            {"ctx": 0, "tps": 64.01}
+          ],
+          "concurrent": [
+            {"c": 48, "ctx": 0, "tps": 367.4}
+          ],
+          "source": {
+            "label": "0xSero, Inkling-Small-2-Sparks",
+            "url": "https://github.com/0xSero/Inkling-Small-2-Sparks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tencent-hy4-flash",
+      "recipes": [
+        {
+          "quant": "NVFP4 + FP8 Engram",
+          "bpw": 4.5,
+          "engine": "vLLM",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 262144,
+          "decode": [
+            {"ctx": 0, "tps": 55}
+          ],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 136}
+          ],
+          "source": {
+            "label": "tedngai, hy4-flash-2x",
+            "url": "https://github.com/tedngai/hy4-flash-2x-dgx-spark"
+          }
+        }
+      ]
+    },
+    {
+      "id": "tencent-hy3-295b-a21b",
+      "recipes": [
+        {
+          "quant": "NVFP4 + TurboQuant KV",
+          "size_gib": 168.6,
+          "bpw": 4.5,
+          "engine": "vLLM",
+          "split": "TP=2, Ray",
+          "units": 2,
+          "max_ctx": 262144,
+          "decode": [
+            {"ctx": 0, "tps": 26}
+          ],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 60}
+          ],
+          "source": {
+            "label": "joeynyc, Hy3-295B-NVFP4-2x",
+            "url": "https://github.com/joeynyc/Hy3-295B-NVFP4-2x-DGX-Spark"
+          }
+        }
+      ]
+    }
+  ]
+}
