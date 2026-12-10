@@ -1,0 +1,45 @@
+{
+  "source": {
+    "label": "dgpp support matrix, 2-node configs without published throughput",
+    "url": "https://github.com/HawkBearPig/dgpp"
+  },
+  "models": [
+    {
+      "id": "qwen3-8-flash-next",
+      "recipes": [
+        {"quant": "FP8", "bpw": 8.0, "engine": "dgpp", "split": "2 nodes", "units": 2, "max_ctx": 262144, "source": {"label": "dgpp, master 2026-12-09", "url": "https://github.com/HawkBearPig/dgpp"}},
+        {"quant": "NVFP4 Swift 1.5", "bpw": 4.0, "engine": "dgpp", "split": "2 nodes", "units": 2, "max_ctx": 262144, "source": {"label": "dgpp, master 2026-12-09", "url": "https://github.com/HawkBearPig/dgpp"}}
+      ]
+    },
+    {
+      "id": "qwen3-8-27b",
+      "recipes": [
+        {"quant": "FP8", "bpw": 8.0, "engine": "dgpp", "split": "2 nodes", "units": 2, "max_ctx": 262144, "source": {"label": "dgpp, master 2026-12-09", "url": "https://github.com/HawkBearPig/dgpp"}}
+      ]
+    },
+    {
+      "id": "qwen3-5-122b-a10b",
+      "recipes": [
+        {"quant": "NVFP4", "bpw": 4.0, "engine": "dgpp", "split": "2 nodes", "units": 2, "max_ctx": 262144, "source": {"label": "dgpp, master 2026-12-09", "url": "https://github.com/HawkBearPig/dgpp"}}
+      ]
+    },
+    {
+      "id": "deepseek-v4-flash-0731",
+      "recipes": [
+        {"quant": "MXFP4 + FP8 dense", "bpw": 4.5, "engine": "dgpp", "split": "2 nodes", "units": 2, "max_ctx": 1048576, "source": {"label": "dgpp, master 2026-12-09", "url": "https://github.com/HawkBearPig/dgpp"}}
+      ]
+    },
+    {
+      "id": "mimo-v2-6-flash",
+      "recipes": [
+        {"quant": "MXFP4 + FP8 dense", "bpw": 4.5, "engine": "dgpp", "split": "2 nodes", "units": 2, "max_ctx": 262144, "source": {"label": "dgpp, master 2026-12-09", "url": "https://github.com/HawkBearPig/dgpp"}}
+      ]
+    },
+    {
+      "id": "flint-v1-1",
+      "recipes": [
+        {"quant": "FP8 + NVFP4 experts", "bpw": 6.0, "engine": "dgpp", "split": "2 nodes", "units": 2, "max_ctx": 262144, "source": {"label": "dgpp, master 2026-12-09", "url": "https://github.com/HawkBearPig/dgpp"}}
+      ]
+    }
+  ]
+}
