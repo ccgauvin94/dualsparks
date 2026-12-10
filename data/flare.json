@@ -1,0 +1,37 @@
+{
+  "source": {
+    "label": "NVIDIA Flare / Hyperflare recipes",
+    "url": "https://github.com/NVIDIA/hyperflare-inference"
+  },
+  "models": [
+    {
+      "id": "glm-5-3-flash",
+      "recipes": [
+        {
+          "quant": "FP4-Local NVFP4",
+          "size_gib": 177,
+          "bpw": 4.5,
+          "engine": "Flare",
+          "split": "TP=2, MTP-3",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 8192, "tps": 2538},
+            {"ctx": 131072, "tps": 2353}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 44.3}
+          ],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 162.1},
+            {"c": 8, "ctx": 0, "tps": 160.2}
+          ],
+          "source": {
+            "label": "Reederey87, glm53-flash-fp4-b12x-2x",
+            "url": "https://github.com/Reederey87/glm53-flash-fp4-b12x-2x-dgx-spark"
+          }
+        }
+      ]
+    }
+  ]
+}
