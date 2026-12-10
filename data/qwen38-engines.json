@@ -1,0 +1,37 @@
+{
+  "source": {
+    "label": "Flare and Infernix, one-Spark Qwen3.8-Flash-Next",
+    "url": "https://github.com/NVIDIA/hyperflare-inference"
+  },
+  "models": [
+    {
+      "id": "qwen3-8-flash-next",
+      "recipes": [
+        {
+          "quant": "FastQ-RHT16 NVFP4",
+          "size_gib": 68.8,
+          "bpw": 4.0,
+          "engine": "Infernix",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 122.5}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 220.0}],
+          "source": {"label": "eugene-kamenev, Infernix-dgx-spark-gb10", "url": "https://github.com/eugene-kamenev/Infernix-dgx-spark-gb10"}
+        },
+        {
+          "quant": "NVFP4 + DFlash2",
+          "size_gib": 68.8,
+          "bpw": 4.0,
+          "engine": "Flare",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 68.66}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 96.4}],
+          "source": {"label": "sxuff, qwen38-flash-next-flare", "url": "https://github.com/sxuff/qwen38-flash-next-flare"}
+        }
+      ]
+    }
+  ]
+}
