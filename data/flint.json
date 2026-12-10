@@ -1,0 +1,45 @@
+{
+  "source": {
+    "label": "veloGB10 Flint 1.1 setup guide",
+    "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/usage-guides/FLINT_V11_SETUP.md"
+  },
+  "models": [
+    {
+      "id": "flint-v1-1",
+      "name": "Flint 1.1",
+      "family": "RecursiveSI",
+      "params_total_b": 39.8,
+      "params_active_b": 2.5,
+      "params_note": "39.8B total / 2.5B active MoE coding-agent model, 49 hybrid layers (35 SWA-513 + 14 NoPE full attention)",
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": null},
+      "links": {
+        "TFQ5 pack": "https://huggingface.co/doth4580/Flint-v1.1-Asym-TFQ5-3.0bpw",
+        "NVFP4 pack": "https://huggingface.co/RecursiveSI/flint-v1.1-nvfp4",
+        "guide": "https://github.com/sf-stav/veloGB10/blob/main/docs/usage-guides/FLINT_V11_SETUP.md"
+      },
+      "recipes": [
+        {
+          "quant": "Asym-TFQ5 3.0 bpw + NVFP4 trunk",
+          "size_gib": 14.9,
+          "bpw": 3.0,
+          "engine": "veloGB10",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 0,
+          "decode": [
+            {"ctx": 0, "tps": 160.8}
+          ],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 255.8}
+          ],
+          "source": {
+            "label": "veloGB10, snapshot 2026-12-01",
+            "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/usage-guides/FLINT_V11_SETUP.md"
+          }
+        }
+      ]
+    }
+  ]
+}
