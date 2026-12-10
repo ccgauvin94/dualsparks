@@ -1,0 +1,49 @@
+{
+  "source": {
+    "label": "ERNIE 5.5 Flash two-Spark recipes",
+    "url": "https://github.com/search?q=ernie+5.5+dgx+spark"
+  },
+  "models": [
+    {
+      "id": "ernie-5-5-flash-preview",
+      "recipes": [
+        {
+          "quant": "MXFP4 W4A8",
+          "bpw": 4.0,
+          "engine": "vLLM",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 262144,
+          "prefill": [{"ctx": 8192, "tps": 4046}],
+          "decode": [{"ctx": 0, "tps": 99.78}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 142.02}, {"c": 8, "ctx": 0, "tps": 224.01}],
+          "source": {"label": "lastingchild, spark-ernie55", "url": "https://github.com/lastingchild/spark-ernie55"}
+        },
+        {
+          "quant": "MXFP4 + FP8 attention",
+          "size_gib": 155,
+          "bpw": 4.5,
+          "engine": "vLLM",
+          "split": "TP=2 + EP=2",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [{"ctx": 8192, "tps": 1900}],
+          "decode": [{"ctx": 0, "tps": 92.8}],
+          "source": {"label": "jjang-ai, ernie-5.5-dgx-spark", "url": "https://github.com/jjang-ai/ernie-5.5-dgx-spark"}
+        },
+        {
+          "quant": "FP8 + MXFP4",
+          "bpw": 4.5,
+          "engine": "PlusTen",
+          "split": "TP=2, dual-rail RDMA",
+          "units": 2,
+          "max_ctx": 0,
+          "prefill": [{"ctx": 131072, "tps": 3259}],
+          "decode": [{"ctx": 0, "tps": 58.6}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 87.7}, {"c": 16, "ctx": 0, "tps": 124.2}],
+          "source": {"label": "PlusTen-AI, Ernie-5.5-Flash-Tp2", "url": "https://github.com/PlusTen-AI/Ernie-5.5-Flash-Tp2"}
+        }
+      ]
+    }
+  ]
+}

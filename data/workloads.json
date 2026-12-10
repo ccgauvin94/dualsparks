@@ -2,6 +2,7 @@
   "deepseek-v4-1-flash-1017|veloGB10|EXL3 2.9 bpw + Engram": {"code": 61.6, "prose": 54.1},
   "deepseek-v4-1-flash-1017|MiaAI-Lab|EXL3 2.9 bpw + Engram": {"code": 118.1, "prose": 80.7},
   "ernie-5-5-flash-preview|tedngai|MXFP4 + FP8 projections": {"code": 49.0, "prose": 38.7},
+  "ernie-5-5-flash-preview|lastingchild|MXFP4 W4A8": {"code": 99.78, "prose": 47.27},
   "qwen3-8-flash-next|veloGB10|EXL3 3.05 bpw": {"code": 102.4, "prose": 86.7},
   "glm-5-3-flash|MiaAI-Lab|EXL3 4 bpw": {"code": 54.6, "prose": 36.1},
   "mimo-v2-6-flash|MiaAI-Lab|MXFP4 + DFlash": {"code": 69.8, "prose": 25.8},
