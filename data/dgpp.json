@@ -1,0 +1,79 @@
+{
+  "source": {
+    "label": "dgpp, master 2026-12-09",
+    "url": "https://github.com/HawkBearPig/dgpp"
+  },
+  "models": [
+    {
+      "id": "glm-5-3-flash",
+      "recipes": [
+        {
+          "quant": "NVFP4 / FP8",
+          "size_gib": 177,
+          "bpw": 4.5,
+          "engine": "dgpp",
+          "split": "2 nodes",
+          "units": 2,
+          "max_ctx": 0,
+          "prefill": [{"ctx": 8192, "tps": 1147}],
+          "decode": [{"ctx": 0, "tps": 37}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 62}],
+          "source": {"label": "dgpp, master 2026-12-09", "url": "https://github.com/HawkBearPig/dgpp"}
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8-flash-next",
+      "recipes": [
+        {
+          "quant": "NVFP4",
+          "size_gib": 83.8,
+          "bpw": 4.0,
+          "engine": "dgpp",
+          "split": "2 nodes",
+          "units": 2,
+          "max_ctx": 0,
+          "prefill": [{"ctx": 32768, "tps": 1138}],
+          "decode": [{"ctx": 0, "tps": 75}],
+          "source": {"label": "dgpp, master 2026-12-09", "url": "https://github.com/HawkBearPig/dgpp"}
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8-27b",
+      "recipes": [
+        {
+          "quant": "NVFP4",
+          "size_gib": 15.2,
+          "bpw": 4.0,
+          "engine": "dgpp",
+          "split": "2 nodes",
+          "units": 2,
+          "max_ctx": 0,
+          "prefill": [{"ctx": 8192, "tps": 1937}],
+          "decode": [{"ctx": 0, "tps": 105}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 369}],
+          "source": {"label": "dgpp, master 2026-12-09", "url": "https://github.com/HawkBearPig/dgpp"}
+        }
+      ]
+    },
+    {
+      "id": "inkling-2-mini",
+      "recipes": [
+        {
+          "quant": "NVFP4 / MXFP8",
+          "size_gib": 17.7,
+          "bpw": 4.0,
+          "engine": "dgpp",
+          "split": "2 nodes",
+          "units": 2,
+          "max_ctx": 0,
+          "prefill": [{"ctx": 8192, "tps": 3920}],
+          "decode": [{"ctx": 0, "tps": 154}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 420}],
+          "source": {"label": "dgpp, master 2026-12-09", "url": "https://github.com/HawkBearPig/dgpp"}
+        }
+      ]
+    }
+  ]
+}
