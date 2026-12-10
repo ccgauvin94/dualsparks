@@ -1,0 +1,36 @@
+{
+  "source": {
+    "label": "veloGB10 MiniCPM5 setup guide",
+    "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/usage-guides/MINICPM5_SETUP.md"
+  },
+  "models": [
+    {
+      "id": "minicpm5-15b-a2-5b",
+      "name": "MiniCPM5 15B A2.5B",
+      "family": "MiniCPM",
+      "params_total_b": 15,
+      "params_active_b": 2.5,
+      "params_note": "15B total / 2.5B active MoE, 28 layers: L00 dense SwiGLU + 27 routed",
+      "released": "2026",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/minicpm5-15b-a2-5b"},
+      "links": {
+        "pack": "https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B",
+        "guide": "https://github.com/sf-stav/veloGB10/blob/main/docs/usage-guides/MINICPM5_SETUP.md"
+      },
+      "recipes": [
+        {
+          "quant": "Asym-TFQ5 3.00 bpw + DWarp",
+          "bpw": 3.0,
+          "engine": "veloGB10",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 524288,
+          "decode": [{"ctx": 0, "tps": 357.2}],
+          "concurrent": [{"c": 32, "ctx": 0, "tps": 775.4}],
+          "source": {"label": "veloGB10, snapshot 2026-12-01", "url": "https://github.com/sf-stav/veloGB10/blob/main/docs/usage-guides/MINICPM5_SETUP.md"}
+        }
+      ]
+    }
+  ]
+}
