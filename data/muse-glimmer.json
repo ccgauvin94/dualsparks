@@ -1,0 +1,127 @@
+{
+  "source": {
+    "label": "Muse Glimmer 1.5 30B, DGX Spark recipes",
+    "url": "https://github.com/search?q=Muse+Glimmer+DGX+Spark"
+  },
+  "models": [
+    {
+      "id": "muse-glimmer-1-5-30b",
+      "name": "Muse Glimmer 1.5 30B",
+      "family": "Muse Glimmer",
+      "params_total_b": 29.8,
+      "params_active_b": null,
+      "params_note": "30B dense multimodal (Meta), 52 layers: 39 local sliding-window + 13 global; 1M context",
+      "released": "2026-12-18",
+      "kv_kib_per_token": null,
+      "aa": {
+        "intelligence": null,
+        "url": "https://artificialanalysis.ai/models/muse-glimmer-1-5"
+      },
+      "links": {
+        "weights": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4"
+      },
+      "recipes": [
+        {
+          "quant": "NVFP4 + DFlash-2",
+          "size_gib": 16.2,
+          "engine": "vLLM",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 54.5}],
+          "concurrent": [{"c": 32, "ctx": 0, "tps": 1128.1}, {"c": 64, "ctx": 0, "tps": 762.9}],
+          "prefill": [{"ctx": 102400, "tps": 1961}],
+          "source": {
+            "label": "tonyd2wild, Muse-Glimmer-1.5-30B-NVFP4-DGX-Spark",
+            "url": "https://github.com/tonyd2wild/Muse-Glimmer-1.5-30B-NVFP4-DGX-Spark"
+          }
+        },
+        {
+          "quant": "NVFP4 + DFlash-2",
+          "size_gib": 16.2,
+          "engine": "SGLang",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 39.4}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 130}],
+          "prefill": [{"ctx": 7000, "tps": 2671}],
+          "source": {
+            "label": "dedene, Muse-Glimmer-1.5-30B-DGX-Spark",
+            "url": "https://github.com/dedene/Muse-Glimmer-1.5-30B-DGX-Spark"
+          }
+        },
+        {
+          "quant": "NVFP4 + DFlash-2 (BARE)",
+          "size_gib": 16.2,
+          "engine": "BARE",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 52.5}],
+          "prefill": [{"ctx": 2048, "tps": 2839}, {"ctx": 8192, "tps": 2611}, {"ctx": 32768, "tps": 2165}],
+          "source": {
+            "label": "thefullctx, muse-glimmer-1.5-30b-bare-dgx-spark",
+            "url": "https://github.com/thefullctx/muse-glimmer-1.5-30b-bare-dgx-spark"
+          }
+        },
+        {
+          "quant": "NVFP4 + DFlash-2 (15 draft)",
+          "size_gib": 16.2,
+          "engine": "vLLM",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 131072,
+          "decode": [{"ctx": 0, "tps": 45.4}],
+          "source": {
+            "label": "abhishek085, Muse-Glimmer-1.5-30B-DGX-Spark",
+            "url": "https://github.com/abhishek085/Muse-Glimmer-1.5-30B-DGX-Spark"
+          }
+        },
+        {
+          "quant": "NVFP4 + DFlash-2 (TensorFold)",
+          "size_gib": 16.2,
+          "engine": "TensorFold",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 32.5}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 117.2}],
+          "source": {
+            "label": "shoestringlab, Muse-Glimmer-1.5-30B-DGX-Spark-TensorFold",
+            "url": "https://github.com/shoestringlab/Muse-Glimmer-1.5-30B-DGX-Spark-TensorFold"
+          }
+        },
+        {
+          "quant": "NVFP4 + DFlash-2, TP=2",
+          "size_gib": 16.2,
+          "engine": "TensorFold",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 131072,
+          "decode": [{"ctx": 0, "tps": 38.1}],
+          "concurrent": [{"c": 2, "ctx": 0, "tps": 61.0}, {"c": 4, "ctx": 0, "tps": 86.2}],
+          "prefill": [{"ctx": 8192, "tps": 1956}],
+          "source": {
+            "label": "floriandewes, Muse-Glimmer-1.5-30B-2DGX-Sparks",
+            "url": "https://github.com/floriandewes/Muse-Glimmer-1.5-30B-2DGX-Sparks"
+          }
+        },
+        {
+          "quant": "SAGE REXL3 4.38 bpw + DFlash-2",
+          "size_gib": 16.31,
+          "engine": "REXL3",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 66.64}],
+          "prefill": [{"ctx": 2048, "tps": 1081}, {"ctx": 8192, "tps": 1366}, {"ctx": 32768, "tps": 1227}],
+          "source": {
+            "label": "vcruz305, Meta-Muse-Glimmer-1.5-SAGE-REXL3-recipe",
+            "url": "https://github.com/vcruz305/Meta-Muse-Glimmer-1.5-SAGE-REXL3-recipe"
+          }
+        }
+      ]
+    }
+  ]
+}

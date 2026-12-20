@@ -1,0 +1,178 @@
+{
+  "source": {
+    "label": "DeepSeek V4.1 Flash-1214, 2x DGX Spark recipes",
+    "url": "https://github.com/search?q=DeepSeek-V4.1-Flash-1214+DGX+Spark"
+  },
+  "models": [
+    {
+      "id": "deepseek-v4-1-flash-1214",
+      "name": "DeepSeek V4.1 Flash-1214",
+      "family": "DeepSeek V4.1",
+      "params_total_b": 763,
+      "params_ngram_b": 196,
+      "params_active_b": 16,
+      "params_note": "Same architecture as 1017: 552B backbone + 196B Engram n-gram memory; 16B active in decode (8B during prefill)",
+      "released": "2026-12-14",
+      "kv_kib_per_token": null,
+      "aa": {
+        "intelligence": null,
+        "url": "https://artificialanalysis.ai/models/deepseek-v4-1-flash"
+      },
+      "links": {
+        "official": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214"
+      },
+      "recipes": [
+        {
+          "quant": "2.56 bpw Direct-FP8",
+          "size_gib": 169.0,
+          "bpw": 2.56,
+          "engine": "TensorFold",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 115.4}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 142.2}],
+          "prefill": [{"ctx": 46500, "tps": 3604}, {"ctx": 131072, "tps": 3842}],
+          "source": {
+            "label": "mordor-forge, DeepSeek-v4.1-Flash-1214-2x-DGX-Sparks",
+            "url": "https://github.com/mordor-forge/DeepSeek-v4.1-Flash-1214-2x-DGX-Sparks"
+          }
+        },
+        {
+          "quant": "EXL3 2.78 bpw + DSpark",
+          "bpw": 2.78,
+          "engine": "vLLM",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 500000,
+          "decode": [{"ctx": 0, "tps": 49.28}],
+          "prefill": [{"ctx": 4096, "tps": 2711}, {"ctx": 16384, "tps": 3721}, {"ctx": 65536, "tps": 4407}],
+          "source": {
+            "label": "sfxnz, DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark",
+            "url": "https://github.com/sfxnz/DeepSeek-V4.1-Flash-1214-EXL3-2.78bpw-vLLM-2x-DGX-Spark"
+          }
+        },
+        {
+          "quant": "EXL3 3.02 bpw",
+          "bpw": 3.02,
+          "engine": "TensorFold",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 524288,
+          "decode": [{"ctx": 0, "tps": 64.9}],
+          "concurrent": [{"c": 16, "ctx": 0, "tps": 222.0}],
+          "source": {
+            "label": "cyberash-dev, DeepSeek-V4.1-Flash-1214-EXL3-2x-DGX-Spark",
+            "url": "https://github.com/cyberash-dev/DeepSeek-V4.1-Flash-1214-EXL3-2x-DGX-Spark"
+          }
+        },
+        {
+          "quant": "EXL3 2.8 bpw + Engram on NVMe",
+          "bpw": 2.8,
+          "engine": "Plus 1.0.8",
+          "split": "TP=2, dual-rail RDMA",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 84.8}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 154.2}],
+          "prefill": [{"ctx": 131072, "tps": 3577}],
+          "source": {
+            "label": "PlusTen-AI, Deepseek-V4.1-1214-TP2",
+            "url": "https://github.com/PlusTen-AI/Deepseek-V4.1-1214-TP2"
+          }
+        },
+        {
+          "quant": "EXL3 2.92 bpw (mul1)",
+          "size_gib": 198,
+          "bpw": 2.92,
+          "engine": "TensorFold",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 66.2}],
+          "concurrent": [{"c": 2, "ctx": 0, "tps": 93.3}, {"c": 3, "ctx": 0, "tps": 114.2}, {"c": 4, "ctx": 0, "tps": 129.6}],
+          "prefill": [{"ctx": 2069, "tps": 2985.4}, {"ctx": 8209, "tps": 2944.8}, {"ctx": 16402, "tps": 3003.5}, {"ctx": 32787, "tps": 3005.7}, {"ctx": 65552, "tps": 2906.7}, {"ctx": 131090, "tps": 2656.0}, {"ctx": 262164, "tps": 2327.9}],
+          "source": {
+            "label": "MiaAI-Lab, DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks",
+            "url": "https://github.com/MiaAI-Lab/DeepSeek-V4.1-Flash-1214-2x-DGX-Sparks"
+          }
+        },
+        {
+          "quant": "EXL3 Smart-YAQA 2.86 bpw",
+          "size_gib": 193.98,
+          "bpw": 2.86,
+          "engine": "TensorFold",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 524288,
+          "decode": [{"ctx": 0, "tps": 74.8}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 154.85}],
+          "prefill": [{"ctx": 4096, "tps": 2314}, {"ctx": 16384, "tps": 2549}, {"ctx": 32768, "tps": 2603}, {"ctx": 65536, "tps": 2729}, {"ctx": 131072, "tps": 2677}, {"ctx": 524056, "tps": 2267}],
+          "source": {
+            "label": "74k1, DeepSeek-V4.1-Flash-1214-EXL3-YAQA",
+            "url": "https://github.com/74k1/DeepSeek-V4.1-Flash-1214-EXL3-YAQA"
+          }
+        },
+        {
+          "quant": "EXL3 2.80 bpw (micachi flash17)",
+          "bpw": 2.8,
+          "engine": "TensorFold (Mia fork)",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 74.6}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 102.8}],
+          "prefill": [{"ctx": 8192, "tps": 2347.6}],
+          "source": {
+            "label": "0rand, micachi 2.80 bpw TensorFold",
+            "url": "https://github.com/0rand/deepseek-v41f-1214-tensorfoldzig-2xSparks-MiaAI-Micachi"
+          }
+        },
+        {
+          "quant": "EXL3 2.9 bpw + patches 0111–0120",
+          "size_gib": 199,
+          "bpw": 2.9,
+          "engine": "TensorFold",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 62.71}],
+          "prefill": [{"ctx": 50500, "tps": 3636}, {"ctx": 122400, "tps": 3334}],
+          "source": {
+            "label": "npushkarev, dsv41-1214-dgx-spark-toolkit",
+            "url": "https://github.com/npushkarev/dsv41-1214-dgx-spark-toolkit"
+          }
+        },
+        {
+          "quant": "EXL3 2.92 bpw, TP=1 NVMe",
+          "size_gib": 199,
+          "bpw": 2.92,
+          "engine": "TensorFold",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 17.4}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 35.4}],
+          "prefill": [{"ctx": 58875, "tps": 1269}],
+          "source": {
+            "label": "awlx, dsv41-single-spark",
+            "url": "https://github.com/awlx/dsv41-single-spark"
+          }
+        },
+        {
+          "quant": "SAGE REXL3 1.55 bpw",
+          "bpw": 1.55,
+          "engine": "REXL3",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 56.23}],
+          "source": {
+            "label": "minus40ju, dsv41-flash-1214-rexl3-spark-recipe",
+            "url": "https://github.com/minus40ju/dsv41-flash-1214-rexl3-spark-recipe"
+          }
+        }
+      ]
+    }
+  ]
+}

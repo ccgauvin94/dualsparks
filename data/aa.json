@@ -1,16 +1,74 @@
 {
-  "ernie-5-5-flash-preview": {"intelligence": 31, "index_version": "v5.0.2"},
-  "tencent-hy4-flash": {"intelligence": 24, "index_version": "v5.0.2"},
-  "qwen3-8-flash-next": {"intelligence": 28, "index_version": "v5.0.2"},
-  "inkling-2-mini": {"intelligence": 20, "index_version": "v5.0.2"},
-  "inkling-2-small": {"intelligence": 31, "index_version": "v5.0.2"},
-  "glm-5-3-flash": {"intelligence": 28, "index_version": "v5.0.2"},
-  "mimo-v2-6-flash": {"intelligence": 27, "index_version": "v5.0.2"},
-  "minimax-m3-1-flash": {"intelligence": 29, "index_version": "v5.0.2"},
-  "minimax-m3": {"intelligence": 19, "index_version": "v5.0.2"},
-  "ling-3-2-air": {"intelligence": 23, "index_version": "v5.0.2"},
-  "qwen4-35b-a3b": {"intelligence": 25, "index_version": "v5.0.2"},
-  "qwen3-8-27b": {"intelligence": 20, "index_version": "v5.0.2"},
-  "deepseek-v4-1-flash-1017": {"intelligence": 32, "index_version": "v5.0.2"},
-  "gpt-oss-120b": {"intelligence": 4, "index_version": "v5.0.2"}
+  "latest": "v5.1",
+  "versions": [
+    "v5.1",
+    "v5.0.2"
+  ],
+  "urls": {
+    "minimax-m3": "https://artificialanalysis.ai/models/minimax-m3",
+    "qwen3-8-27b": "https://artificialanalysis.ai/models/qwen3-8-27b"
+  },
+  "scores": {
+    "ernie-5-5-flash-preview": {
+      "v5.0.2": 31,
+      "v5.1": 29
+    },
+    "tencent-hy4-flash": {
+      "v5.0.2": 24,
+      "v5.1": 22
+    },
+    "qwen3-8-flash-next": {
+      "v5.0.2": 28
+    },
+    "inkling-2-mini": {
+      "v5.0.2": 20,
+      "v5.1": 19
+    },
+    "inkling-2-small": {
+      "v5.0.2": 31,
+      "v5.1": 28
+    },
+    "glm-5-3-flash": {
+      "v5.0.2": 28,
+      "v5.1": 26
+    },
+    "mimo-v2-6-flash": {
+      "v5.0.2": 27
+    },
+    "minimax-m3-1-flash": {
+      "v5.0.2": 29
+    },
+    "minimax-m3": {
+      "v5.0.2": 19
+    },
+    "ling-3-2-air": {
+      "v5.0.2": 23
+    },
+    "qwen4-35b-a3b": {
+      "v5.0.2": 25,
+      "v5.1": 24
+    },
+    "qwen3-8-27b": {
+      "v5.0.2": 20
+    },
+    "deepseek-v4-1-flash-1017": {
+      "v5.0.2": 32,
+      "v5.1": 31
+    },
+    "gpt-oss-120b": {
+      "v5.0.2": 4
+    },
+    "deepseek-v4-1-flash-1214": {
+      "v5.1": 38
+    },
+    "mistral-5-nano": {
+      "v5.1": 33
+    },
+    "mistral-5-flash": {
+      "v5.1": 37
+    },
+    "muse-glimmer-1-5-30b": {
+      "v5.1": 31
+    }
+  }
 }

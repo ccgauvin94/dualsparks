@@ -15,5 +15,16 @@
   "qwen3-8-27b|veloGB10|NVFP4-FULL + DFlash2": {"code": 39.1},
   "qwen4-35b-a3b|veloGB10|Asym-TFQ5 3.00 bpw + DFlash2": {"code": 172},
   "qwen4-35b-a3b|tonyd2wild|NVFP4 + MXFP8 dense + DFlash2": {"code": 171.8, "prose": 83.7},
-  "tencent-hy4-flash|tedngai|NVFP4 + FP8 Engram": {"code": 45.6, "prose": 16.9}
+  "tencent-hy4-flash|tedngai|NVFP4 + FP8 Engram": {"code": 45.6, "prose": 16.9},
+  "deepseek-v4-1-flash-1214|sfxnz|EXL3 2.78 bpw + DSpark": {"code": 67.19, "prose": 49.28},
+  "deepseek-v4-1-flash-1214|cyberash-dev|EXL3 3.02 bpw": {"code": 115.5, "prose": 64.9},
+  "deepseek-v4-1-flash-1214|MiaAI-Lab|EXL3 2.92 bpw (mul1)": {"code": 93, "prose": 66.2},
+  "deepseek-v4-1-flash-1214|npushkarev|EXL3 2.9 bpw + patches 0111–0120": {"code": 118.1, "prose": 62.7},
+  "deepseek-v4-1-flash-1214|awlx|EXL3 2.92 bpw, TP=1 NVMe": {"code": 27.7, "prose": 17.4},
+  "mistral-5-nano|Enntity|MXFP4 experts + BF16 KV": {"code": 75.5, "prose": 72.7},
+  "mistral-5-nano|awlx|MXFP4 (original)": {"code": 66.17, "prose": 51.08},
+  "mistral-5-nano|jaylate|UD-Q8_K_XL (MXFP4 experts) + MTP": {"code": 32.19, "prose": 27.92},
+  "muse-glimmer-1-5-30b|tonyd2wild|NVFP4 + DFlash-2": {"code": 76.7, "prose": 54.5},
+  "muse-glimmer-1-5-30b|thefullctx|NVFP4 + DFlash-2 (BARE)": {"code": 57.9, "prose": 52.5},
+  "muse-glimmer-1-5-30b|shoestringlab|NVFP4 + DFlash-2 (TensorFold)": {"code": 44.6, "prose": 32.5}
 }

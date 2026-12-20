@@ -44,8 +44,8 @@ Derived at build time, never hand-written:
 - KV cache — `kv_kib_per_token × ctx`, with `kv_kib_per_token` on the model.
 - Fit — weights + KV + 4 GiB overhead against 2 × 121 GiB. `fits` / `tight`
   (>90% of the budget) / `over`.
-- Dimming — anything under 4.0 bpw starts at 35% opacity, un-dimmed by the
-  toggle in the header.
+- <4-bit flag — anything under 4.0 bpw is marked `low`; the header toggle
+  hides those rows instead of dimming them.
 
 ## Hosting
 
@@ -72,10 +72,13 @@ visibility requirement.
 
 ## What's missing
 
-- **AA scores** are hand-filled where known and null otherwise; the site sorts
-  scored models first and labels the rest "not scored" rather than guessing.
-  Wiring this to the AA API needs a key (`AA_API_KEY`) and a `fetch_aa.py`
-  that joins on model slug.
+- **AA scores** live in `data/aa.json` keyed by model id, one score per
+  Intelligence Index version (`scores[id][version]`). AA re-scores its index
+  occasionally and the numbers are not comparable across versions, so the page
+  carries every version and the header selector picks one (default: `latest`).
+  A model with no score on the chosen version moves to the "not scored"
+  section. Wiring the refresh to the AA API needs a key (`AA_API_KEY`) and a
+  `fetch_aa.py` that joins on model slug.
 - **Model sizes** come from GGUF repos, so they need re-checking per quant.
   `huggingface_hub`'s file listing is the cheap way to do that.
 - **Coverage** is the real gap. There are ~15 models in the 100–300B band that

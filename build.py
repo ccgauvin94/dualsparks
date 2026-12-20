@@ -254,15 +254,36 @@ def build() -> Path:
     merge_ledgers(data)
 
     # Optional join: scores scraped from Artificial Analysis live in
-    # data/aa.json, keyed by model id, so they can be refreshed without
-    # touching the recipe files. Runs after the ledgers so their models get
-    # scores too.
+    # data/aa.json, keyed by model id, with one score per Intelligence Index
+    # version (AA re-scores the models when the index changes, and the scores
+    # are not comparable across versions). Runs after the ledgers so their
+    # models get scores too.
     aa_path = ROOT / "data" / "aa.json"
+    aa_versions: list[str] = []
+    aa_latest: str | None = None
     if aa_path.exists():
-        fetched = json.loads(aa_path.read_text())
+        raw = json.loads(aa_path.read_text())
+        aa_versions = list(raw.get("versions") or [])
+        aa_latest = raw.get("latest") or (aa_versions[0] if aa_versions else None)
+        scores_by_model = raw.get("scores") or {}
+        urls = raw.get("urls") or {}
         for m in data["models"]:
-            if m["id"] in fetched:
-                m.setdefault("aa", {}).update(fetched[m["id"]])
+            aa = m.setdefault("aa", {})
+            if not aa.get("url") and urls.get(m["id"]):
+                aa["url"] = urls[m["id"]]
+            scores = dict(scores_by_model.get(m["id"], {}))
+            # Older ledgers carried one score + index_version inline; fold it
+            # into the per-version map rather than dropping it.
+            legacy = aa.get("intelligence")
+            if legacy is not None:
+                ver = aa.get("index_version") or "v5.0.2"
+                scores.setdefault(ver, legacy)
+                if ver not in aa_versions:
+                    aa_versions.append(ver)
+            aa["scores"] = scores
+            # The headline score is whatever the latest index says, even when
+            # the model has not been re-scored on it (None -> unscored section).
+            aa["intelligence"] = scores.get(aa_latest) if aa_latest else None
 
     validate(data)
 
@@ -301,6 +322,8 @@ def build() -> Path:
         n_models=len(models),
         n_recipes=n_recipes,
         n_low=n_low,
+        aa_versions=aa_versions,
+        aa_latest=aa_latest,
     )
     (OUT / "index.html").write_text(html)
     shutil.copy(ROOT / "static" / "style.css", OUT / "style.css")

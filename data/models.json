@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-20",
   "hardware": {
     "units": 2,
     "name": "DGX Spark (GB10)",
@@ -237,8 +237,6 @@
       "kv_kib_per_token": 72,
       "kv_note": "36 layers, 8 KV heads × 64",
       "aa": {
-        "intelligence": 4,
-        "index_version": "v5.0.2",
         "url": "https://artificialanalysis.ai/models/gpt-oss-120b"
       },
       "links": {"model": "https://huggingface.co/openai/gpt-oss-120b"},

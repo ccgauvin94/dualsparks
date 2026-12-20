@@ -1,0 +1,177 @@
+{
+  "source": {
+    "label": "Mistral 5 Nano and Flash, DGX Spark recipes",
+    "url": "https://github.com/search?q=NemoChonk+DGX+Spark"
+  },
+  "models": [
+    {
+      "id": "mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "family": "Mistral 5",
+      "params_total_b": 95.2,
+      "params_active_b": 6.7,
+      "params_note": "95.2B MoE / 6.7B active (NemoChonk-Nano-95B-A7B-Preview), plus a 1.6B vision encoder; 1M context",
+      "released": "2026-12-17",
+      "kv_kib_per_token": null,
+      "aa": {
+        "intelligence": null,
+        "url": "https://artificialanalysis.ai/models/mistral-5-0-nano"
+      },
+      "links": {
+        "weights": "https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview"
+      },
+      "recipes": [
+        {
+          "quant": "NVFP4 (MSE-clipped) + Q6 trunk",
+          "size_gib": 59.0,
+          "engine": "ChonkEngine",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 141.4}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 248.2}, {"c": 8, "ctx": 0, "tps": 344.1}, {"c": 16, "ctx": 0, "tps": 469.7}, {"c": 32, "ctx": 0, "tps": 651.7}],
+          "prefill": [{"ctx": 4400, "tps": 5107}, {"ctx": 17400, "tps": 6088}, {"ctx": 34700, "tps": 6145}, {"ctx": 69200, "tps": 5781}],
+          "source": {
+            "label": "claidler, nemochonk-nano-95b-dgx-spark",
+            "url": "https://github.com/claidler/nemochonk-nano-95b-dgx-spark"
+          }
+        },
+        {
+          "quant": "MXFP4 experts + BF16 KV",
+          "size_gib": 59.0,
+          "engine": "Atlas",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 72.7}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 285.5}],
+          "prefill": [{"ctx": 32768, "tps": 6513}],
+          "source": {
+            "label": "Enntity, sparkchonk",
+            "url": "https://github.com/Enntity/sparkchonk"
+          }
+        },
+        {
+          "quant": "MXFP4 + MTP",
+          "size_gib": 59.0,
+          "engine": "TensorFold",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 51.4}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 190.2}, {"c": 16, "ctx": 0, "tps": 258.8}],
+          "prefill": [{"ctx": 38000, "tps": 5554}],
+          "source": {
+            "label": "Loke-60000, Mistral-5-NemoChonk-Nano-Single-DGX-Spark",
+            "url": "https://github.com/Loke-60000/Mistral-5-NemoChonk-Nano-Single-DGX-Spark"
+          }
+        },
+        {
+          "quant": "MXFP4 (original)",
+          "size_gib": 59.0,
+          "engine": "TensorFold",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 51.08}],
+          "prefill": [{"ctx": 8192, "tps": 2906.04}, {"ctx": 131072, "tps": 2567.21}],
+          "source": {
+            "label": "awlx, dsv41-single-spark",
+            "url": "https://github.com/awlx/dsv41-single-spark"
+          }
+        },
+        {
+          "quant": "UD-Q8_K_XL (MXFP4 experts) + MTP",
+          "size_gib": 58.0,
+          "engine": "llama.cpp",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 0,
+          "decode": [{"ctx": 0, "tps": 27.92}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 66.02}],
+          "source": {
+            "label": "jaylate, spark-experiments",
+            "url": "https://github.com/jaylate/spark-experiments"
+          }
+        }
+      ]
+    },
+    {
+      "id": "mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "family": "Mistral 5",
+      "params_total_b": 422.1,
+      "params_active_b": 24.1,
+      "params_note": "422.1B MoE / 24.1B active (NemoChonk-Flash-422B-A24B-Preview); 1M context",
+      "released": "2026-12-17",
+      "kv_kib_per_token": null,
+      "aa": {
+        "intelligence": null,
+        "url": "https://artificialanalysis.ai/models/mistral-5-0-flash"
+      },
+      "links": {
+        "weights": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+      },
+      "recipes": [
+        {
+          "quant": "EXL3 3.0 bpw + native MTP",
+          "bpw": 3.0,
+          "engine": "TensorFold",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 44.72}],
+          "prefill": [{"ctx": 12237, "tps": 2535}],
+          "source": {
+            "label": "Alexbob0, mistral-5-flash-nemochonk-422b-2x-spark",
+            "url": "https://github.com/Alexbob0/mistral-5-flash-nemochonk-422b-2x-spark"
+          }
+        },
+        {
+          "quant": "EXL3 3.0 bpw + native MTP (P25)",
+          "bpw": 3.0,
+          "engine": "TensorFold",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 31.68}],
+          "concurrent": [{"c": 2, "ctx": 0, "tps": 54.26}, {"c": 4, "ctx": 0, "tps": 78.15}],
+          "source": {
+            "label": "palmsnipe, NemoChonk-Flash-422B-2x-DGX-Sparks",
+            "url": "https://github.com/palmsnipe/NemoChonk-Flash-422B-2x-DGX-Sparks"
+          }
+        },
+        {
+          "quant": "REXL3 4-bit trunk + 6-bit LM head + MTP",
+          "size_gib": 160.5,
+          "bpw": 3.3,
+          "engine": "REXL3",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 131072,
+          "decode": [{"ctx": 0, "tps": 45.8}],
+          "source": {
+            "label": "Weschera, Mistral-5-Flash-422B-EXL3-2x-DGX-Spark",
+            "url": "https://github.com/Weschera/Mistral-5-Flash-422B-EXL3-2x-DGX-Spark"
+          }
+        },
+        {
+          "quant": "EXL3 1.90 bpw + NVFP4",
+          "size_gib": 104.96,
+          "bpw": 1.9,
+          "engine": "HyperFlare",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 352256,
+          "decode": [{"ctx": 0, "tps": 30.95}],
+          "concurrent": [{"c": 2, "ctx": 0, "tps": 46.56}],
+          "prefill": [{"ctx": 32768, "tps": 1749}],
+          "source": {
+            "label": "sxuff, mistral5-flash-single-spark",
+            "url": "https://github.com/sxuff/mistral5-flash-single-spark"
+          }
+        }
+      ]
+    }
+  ]
+}
