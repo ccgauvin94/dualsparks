@@ -9,26 +9,27 @@
 <link rel="stylesheet" href="style.css">
 <style>
   main.grid {
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 16px;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 18px;
     align-items: stretch;
   }
   .model {
-    padding: 14px 14px 12px;
+    padding: 16px 17px 13px;
     display: flex;
     flex-direction: column;
   }
-  .head { gap: 10px; margin-bottom: 10px; }
-  h2 { font-size: 15px; }
-  .meta { font-size: 11px; gap: 3px 8px; }
-  .stats { display: flex; flex: 0 0 auto; gap: 14px; text-align: right; }
-  .stats .stat { display: flex; flex-direction: column; }
-  .stats .num { font-size: 16px; }
-  .stats .lbl { font-size: 9px; margin-top: 2px; }
+  .head { gap: 12px; margin-bottom: 10px; }
+  h2 { font-size: 15px; line-height: 1.25; }
+  .meta { font-size: 11px; gap: 2px 10px; }
+  .stats { display: flex; flex: 0 0 auto; gap: 20px; text-align: right; align-items: flex-start; }
+  .stats .stat { display: flex; flex-direction: column; align-items: flex-end; }
+  .stats .num { font-size: 20px; font-weight: 600; line-height: 1; }
+  .stats .stat:first-child .num { font-size: 26px; letter-spacing: -0.01em; }
+  .stats .lbl { font-size: 9px; margin-top: 4px; text-transform: uppercase; letter-spacing: 0.07em; }
   /* Roughly three or four rows; beyond that the table scrolls in place. */
   .tablewrap {
     flex: 1 1 auto;
-    max-height: 180px;
+    max-height: 182px;
     overflow-y: auto;
     scrollbar-width: thin;
   }
@@ -38,24 +39,29 @@
     background: var(--card);
     z-index: 1;
   }
-  table { font-size: 11px; }
-  thead th { font-size: 9px; padding: 0 3px 4px; }
-  tbody td { padding: 6px 3px; vertical-align: top; }
-  .quant { width: 44%; }
-  .engine { width: 17%; }
-  .ctx, .prefill, .decode { width: 13%; white-space: nowrap; }
-  .quant code { font-size: 10px; }
+  table { font-size: 11.5px; }
+  thead th { font-size: 9px; letter-spacing: 0.06em; padding: 0 4px 5px; }
+  tbody td { padding: 6px 4px; vertical-align: top; }
+  tbody tr:hover { background: var(--code-bg); }
+  .quant { width: 42%; }
+  .engine { width: 16%; }
+  .ctx, .prefill, .decode { width: 14%; white-space: nowrap; }
+  .quant code { font-size: 10.5px; }
   .quant a { color: inherit; }
   .quant a:hover code { color: var(--accent); }
-  .engine { font-size: 10px; color: var(--muted); }
+  .engine { font-size: 10.5px; color: var(--muted); }
+  .ctx { color: var(--muted); font-size: 11px; }
+  .prefill .main, .decode .main { font-weight: 600; font-size: 12px; }
   .main { font-size: 12px; }
   tr.low, tr.low:hover { opacity: 1; }
   .links { margin-top: auto; padding-top: 8px; font-size: 9px; }
   @media (max-width: 700px) {
     main.grid { grid-template-columns: 1fr; }
     .head { flex-direction: column; }
-    .stats { gap: 18px; text-align: left; }
-    .stats .num { font-size: 18px; }
+    .stats { gap: 20px; text-align: left; }
+    .stats .stat { align-items: flex-start; }
+    .stats .num { font-size: 20px; }
+    .stats .stat:first-child .num { font-size: 26px; }
   }
 </style>
 </head>
