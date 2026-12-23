@@ -171,6 +171,77 @@
             "label": "minus40ju, dsv41-flash-1214-rexl3-spark-recipe",
             "url": "https://github.com/minus40ju/dsv41-flash-1214-rexl3-spark-recipe"
           }
+        },
+        {
+          "quant": "EXL3 2.92 bpw (DERISKED)",
+          "size_gib": 198,
+          "bpw": 2.92,
+          "engine": "TensorFold",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 61.2}],
+          "concurrent": [{"c": 2, "ctx": 0, "tps": 89.4}, {"c": 4, "ctx": 0, "tps": 131.0}],
+          "prefill": [{"ctx": 2048, "tps": 2365.5}, {"ctx": 8192, "tps": 2834.5}, {"ctx": 32768, "tps": 2987.1}],
+          "source": {
+            "label": "JesstLe, dsv41-flash-1214-dgx-spark-recipe",
+            "url": "https://github.com/JesstLe/dsv41-flash-1214-dgx-spark-recipe"
+          }
+        },
+        {
+          "quant": "EXL3 2.80 bpw (Obliterated)",
+          "bpw": 2.8,
+          "engine": "TensorFold",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 0,
+          "decode": [{"ctx": 0, "tps": 62.77}],
+          "source": {
+            "label": "joneswatw46, deepseek-v4.1-flash-tensorfold-spark",
+            "url": "https://github.com/joneswatw46/deepseek-v4.1-flash-tensorfold-spark"
+          }
+        },
+        {
+          "quant": "EXL3 2.0 bpw (im21)",
+          "bpw": 2.0,
+          "engine": "vLLM",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 0,
+          "decode": [{"ctx": 0, "tps": 49}],
+          "source": {
+            "label": "eemaan0x, deepseek-v4.1-flash-1214-2x-dgx-spark",
+            "url": "https://github.com/eemaan0x/deepseek-v4.1-flash-1214-2x-dgx-spark"
+          }
+        },
+        {
+          "quant": "EXL3 2.92 bpw + steering",
+          "bpw": 2.92,
+          "engine": "TensorFold",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 83.6}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 139.9}],
+          "source": {
+            "label": "abliter8-ai, DeepSeek-v4.1-TensorWeightless",
+            "url": "https://github.com/abliter8-ai/DeepSeek-v4.1-TensorWeightless"
+          }
+        },
+        {
+          "quant": "TrellisMX 3.04 bpw (b12x)",
+          "bpw": 3.04,
+          "engine": "TensorFold (b12x)",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 524288,
+          "decode": [{"ctx": 0, "tps": 68.3}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 123.2}, {"c": 10, "ctx": 0, "tps": 200.2}],
+          "prefill": [{"ctx": 5300, "tps": 3225}],
+          "source": {
+            "label": "PenK1nG, DeepSeek-V4.1-Flash-1214-2x-DGX-Spark",
+            "url": "https://github.com/PenK1nG/DeepSeek-V4.1-Flash-1214-2x-DGX-Spark"
+          }
         }
       ]
     }

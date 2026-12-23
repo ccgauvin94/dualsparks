@@ -26,5 +26,14 @@
   "mistral-5-nano|jaylate|UD-Q8_K_XL (MXFP4 experts) + MTP": {"code": 32.19, "prose": 27.92},
   "muse-glimmer-1-5-30b|tonyd2wild|NVFP4 + DFlash-2": {"code": 76.7, "prose": 54.5},
   "muse-glimmer-1-5-30b|thefullctx|NVFP4 + DFlash-2 (BARE)": {"code": 57.9, "prose": 52.5},
-  "muse-glimmer-1-5-30b|shoestringlab|NVFP4 + DFlash-2 (TensorFold)": {"code": 44.6, "prose": 32.5}
+  "muse-glimmer-1-5-30b|shoestringlab|NVFP4 + DFlash-2 (TensorFold)": {"code": 44.6, "prose": 32.5},
+  "deepseek-v4-1-flash-1214|JesstLe|EXL3 2.92 bpw (DERISKED)": {"code": 104.6, "prose": 65.9},
+  "mistral-5-nano|PlusTen-AI|MXFP4 + MTP (TP=2)": {"code": 90.0, "prose": 70.2},
+  "mistral-5-nano|PlusTen-AI|MXFP4 + MTP (TP=1)": {"code": 50.9, "prose": 46.6},
+  "mistral-5-nano|prestonlogan|MXFP4 (published) + drafter": {"code": 68.1, "prose": 63.8},
+  "mistral-5-nano|tempeste|LBF11 BF16 + MXFP4": {"code": 49.6, "prose": 39.1},
+  "mistral-5-nano|AlexanderYW|LBF11 BF16 + MXFP4 (Tree-MTP)": {"code": 39.4, "prose": 37.9},
+  "mistral-5-flash|cantkow|EXL3 3.0 bpw pruned + MTP": {"code": 54.7, "prose": 36.7},
+  "mistral-5-flash|cantkow|EXL3 4.0 bpw pruned + MTP": {"code": 52.5, "prose": 37.9},
+  "mistral-5-flash|nepenth|Pruned MXFP4+MXFP8 (Hyperflare V3.3)": {"code": 40.18, "prose": 28.15}
 }

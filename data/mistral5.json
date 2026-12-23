@@ -93,6 +93,125 @@
             "label": "jaylate, spark-experiments",
             "url": "https://github.com/jaylate/spark-experiments"
           }
+        },
+        {
+          "quant": "MXFP4 + MTP (TP=2)",
+          "size_gib": 59.0,
+          "engine": "Plus 1.1.5",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 90.0}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 233.6}],
+          "prefill": [{"ctx": 16384, "tps": 7608}, {"ctx": 32768, "tps": 7929}, {"ctx": 65536, "tps": 8070}, {"ctx": 131072, "tps": 7932}],
+          "source": {
+            "label": "PlusTen-AI, Mistral-5-Nano-TP1-2",
+            "url": "https://github.com/PlusTen-AI/Mistral-5-Nano-TP1-2"
+          }
+        },
+        {
+          "quant": "MXFP4 + MTP (TP=1)",
+          "size_gib": 59.0,
+          "engine": "Plus 1.1.5",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 50.9}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 140.5}],
+          "prefill": [{"ctx": 16384, "tps": 5100}, {"ctx": 32768, "tps": 5203}, {"ctx": 65536, "tps": 5234}, {"ctx": 131072, "tps": 5084}],
+          "source": {
+            "label": "PlusTen-AI, Mistral-5-Nano-TP1-2",
+            "url": "https://github.com/PlusTen-AI/Mistral-5-Nano-TP1-2"
+          }
+        },
+        {
+          "quant": "MXFP4 (published) + drafter",
+          "size_gib": 59.0,
+          "engine": "Hibana",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 81.7}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 134.8}, {"c": 12, "ctx": 0, "tps": 203.0}],
+          "prefill": [{"ctx": 27000, "tps": 4207}],
+          "source": {
+            "label": "prestonlogan, Mistral5-NemoChonk-Nano-Single-DGX-Spark",
+            "url": "https://github.com/prestonlogan/Mistral5-NemoChonk-Nano-Single-DGX-Spark"
+          }
+        },
+        {
+          "quant": "MXFP4 (EAGLE-3 k=10)",
+          "bpw": 4.0,
+          "engine": "spark.cu",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 116.8}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 179.9}, {"c": 16, "ctx": 0, "tps": 276.0}, {"c": 32, "ctx": 0, "tps": 351.7}],
+          "prefill": [{"ctx": 4096, "tps": 7605}, {"ctx": 8192, "tps": 8045}],
+          "source": {
+            "label": "andginja, spark.cu",
+            "url": "https://github.com/andginja/spark.cu"
+          }
+        },
+        {
+          "quant": "LBF11 BF16 + MXFP4",
+          "bpw": 4.0,
+          "engine": "TensorFold",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 49.6}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 175.4}],
+          "prefill": [{"ctx": 8192, "tps": 3010}],
+          "source": {
+            "label": "tempeste, Mistral-5-Nano-Single-DGX-Spark-TensorFold",
+            "url": "https://github.com/tempeste/Mistral-5-Nano-Single-DGX-Spark-TensorFold"
+          }
+        },
+        {
+          "quant": "LBF11 BF16 + MXFP4 (Tree-MTP)",
+          "bpw": 4.0,
+          "engine": "TensorFold",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 131072,
+          "decode": [{"ctx": 0, "tps": 39.4}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 117.4}],
+          "prefill": [{"ctx": 9019, "tps": 2222}],
+          "source": {
+            "label": "AlexanderYW, NemoChonk-Nano-95B-A7B-Single-DGX-Spark-TensorFold",
+            "url": "https://github.com/AlexanderYW/NemoChonk-Nano-95B-A7B-Single-DGX-Spark-TensorFold"
+          }
+        },
+        {
+          "quant": "MXFP8 GDP/trunk/lm_head (Obliterated v4)",
+          "size_gib": 82.1,
+          "engine": "nemochonk-engine",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 77.03}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 146.68}, {"c": 8, "ctx": 0, "tps": 224.46}, {"c": 32, "ctx": 0, "tps": 346.86}],
+          "prefill": [{"ctx": 131072, "tps": 4551}],
+          "source": {
+            "label": "therealDDA, NemoChonk-Nano-Obliterated-Mia-DGX-Spark",
+            "url": "https://github.com/therealDDA/NemoChonk-Nano-Obliterated-Mia-DGX-Spark"
+          }
+        },
+        {
+          "quant": "MXFP8 GDP + lm_head (Heretic)",
+          "bpw": 4.0,
+          "engine": "Hyperflare",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 62.3}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 94.3}, {"c": 16, "ctx": 0, "tps": 153.4}],
+          "source": {
+            "label": "Actu4l-Human, NemoChonk_Nano-hyperflare",
+            "url": "https://github.com/Actu4l-Human/NemoChonk_Nano-hyperflare"
+          }
         }
       ]
     },
@@ -169,6 +288,80 @@
           "source": {
             "label": "sxuff, mistral5-flash-single-spark",
             "url": "https://github.com/sxuff/mistral5-flash-single-spark"
+          }
+        },
+        {
+          "quant": "EXL3 3.0 bpw pruned + MTP",
+          "size_gib": 138.2,
+          "bpw": 3.0,
+          "engine": "TensorFold",
+          "split": "TP=2 + EP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 48.9}],
+          "prefill": [{"ctx": 30800, "tps": 1466}, {"ctx": 61600, "tps": 1362}],
+          "source": {
+            "label": "cantkow, nemochonk-flash-422b-exl3-3bpw-2x-dgx-sparks",
+            "url": "https://github.com/cantkow/nemochonk-flash-422b-exl3-3bpw-2x-dgx-sparks"
+          }
+        },
+        {
+          "quant": "EXL3 4.0 bpw pruned + MTP",
+          "size_gib": 180.51,
+          "bpw": 4.0,
+          "engine": "TensorFold",
+          "split": "TP=2 + EP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 44.3}],
+          "prefill": [{"ctx": 16384, "tps": 1394}],
+          "source": {
+            "label": "cantkow, nemochonk-flash-422b-exl3-2x-dgx-sparks",
+            "url": "https://github.com/cantkow/nemochonk-flash-422b-exl3-2x-dgx-sparks"
+          }
+        },
+        {
+          "quant": "Pruned MXFP4+MXFP8 (Hyperflare V3.3)",
+          "bpw": 4.0,
+          "engine": "Hyperflare",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "decode": [{"ctx": 0, "tps": 40.18}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 100.72}],
+          "prefill": [{"ctx": 65536, "tps": 1816}],
+          "source": {
+            "label": "nepenth, mistral-5-flash-dgx-spark",
+            "url": "https://github.com/nepenth/mistral-5-flash-dgx-spark"
+          }
+        },
+        {
+          "quant": "MXFP4 + Flare (TP=2)",
+          "bpw": 4.0,
+          "engine": "Hyperflare",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 65536,
+          "decode": [{"ctx": 0, "tps": 39.34}, {"ctx": 8192, "tps": 38.32}, {"ctx": 64998, "tps": 40.78}],
+          "prefill": [{"ctx": 8192, "tps": 2643}, {"ctx": 64998, "tps": 2821}],
+          "source": {
+            "label": "avifenesh, mistral5-flash-spark-recipe",
+            "url": "https://github.com/avifenesh/mistral5-flash-spark-recipe"
+          }
+        },
+        {
+          "quant": "EXLR8 2-bit (Kindling)",
+          "size_gib": 113,
+          "engine": "Tessera",
+          "split": "single unit",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 22.4}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 52.9}],
+          "prefill": [{"ctx": 8192, "tps": 1092}, {"ctx": 32768, "tps": 1169}],
+          "source": {
+            "label": "dedene, Mistral-5-Flash-422B-DGX-Spark",
+            "url": "https://github.com/dedene/Mistral-5-Flash-422B-DGX-Spark"
           }
         }
       ]

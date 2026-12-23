@@ -224,6 +224,9 @@ def prepare(model: dict) -> dict:
         })
 
     recipes = best_per_source(recipes)
+    # Order rows by the number shown in the Decode column (code when known),
+    # so the list reads high-to-low.
+    recipes.sort(key=lambda r: -((r["code"] or r["decode_best"]) or 0))
     decodes = [r["code"] or r["decode_best"] for r in recipes if (r["code"] or r["decode_best"])]
     prefills = [r["prefill_best"] for r in recipes if r["prefill_best"]]
     ctxs = [r["max_ctx"] for r in recipes if r.get("max_ctx")]
