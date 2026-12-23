@@ -55,20 +55,7 @@ GitHub repo (public) + GitHub Pages, built by `.github/workflows/pages.yml`.
 1. Repo settings → Pages → Source: **GitHub Actions**.
 2. Repo settings → Pages → Custom domain: `dualsparks.com` (with Actions
    publishing no `CNAME` file is needed; the setting is authoritative).
-3. DNS at the registrar:
-
-   | Type | Name | Value |
-   |------|------|-------|
-   | A | @ | 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 |
-   | AAAA | @ | 2606:50c0:8000::153, 2606:50c0:8001::153, 2606:50c0:8002::153, 2606:50c0:8003::153 |
-   | CNAME | www | `<user>.github.io` |
-
-4. Tick **Enforce HTTPS** once the cert provisions (up to 24h).
-
-If the DNS is on Cloudflare, set the apex records to **DNS only** (grey cloud);
-proxying them breaks GitHub's certificate issuance. Cloudflare Pages is the
-drop-in alternative — same `out/` folder, per-PR preview deploys, no repo
-visibility requirement.
+3. Tick **Enforce HTTPS** once the cert provisions (up to 24h).
 
 ## What's missing
 
