@@ -1,0 +1,50 @@
+{
+  "source": {
+    "label": "Tencent Hy4.1 Flash release and community DGX Spark recipes",
+    "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+  },
+  "models": [
+    {
+      "id": "tencent-hy4-1-flash",
+      "name": "Tencent Hy4.1 Flash",
+      "family": "Tencent Hy4",
+      "params_total_b": 220,
+      "params_ngram_b": 63.5,
+      "params_active_b": 12,
+      "params_note": "220B total including ~63.5B Engram, ~0.43B ViT and ~0.85B DFly2.1; 11.3B text + 0.43B vision active per token",
+      "released": "2026-12-24",
+      "kv_kib_per_token": null,
+      "kv_note": "Hybrid sparse/SWA attention; KV footprint is not estimated. The tested recipe uses 262,144 context; 1M is the model ceiling, not a verified fit.",
+      "aa": {"intelligence": null, "url": null},
+      "links": {
+        "checkpoint": "https://huggingface.co/tencent/Hy4.1-flash",
+        "INT4": "https://huggingface.co/tencent/Hy4.1-flash-INT4",
+        "official repo": "https://github.com/Tencent-Hunyuan/Hy4.1-flash",
+        "recipe": "https://forums.developer.nvidia.com/t/let-s-optimize-hy4-1-flash-int4-for-dgx-spark-with-vllm/393485"
+      },
+      "recipes": [
+        {
+          "quant": "INT4 (official)",
+          "size_gib": 200.6,
+          "engine": "vLLM",
+          "split": "TP=2, DFly K5",
+          "units": 2,
+          "max_ctx": 262144,
+          "prefill": [
+            {"ctx": 2048, "tps": 2329.58},
+            {"ctx": 131072, "tps": 2471.63}
+          ],
+          "decode": [
+            {"ctx": 2048, "tps": 45.49},
+            {"ctx": 131072, "tps": 46.21}
+          ],
+          "note": "Official INT4; DFly K5, concurrency 1, thinking enabled. Standard = 2,048 input tokens; hard = 131,072. Two Sparks keep the Engram tables resident; 262K is the tested default, not a verified 1M fit.",
+          "source": {
+            "label": "PILCOTHINK, NVIDIA forum 2026-12-24",
+            "url": "https://forums.developer.nvidia.com/t/let-s-optimize-hy4-1-flash-int4-for-dgx-spark-with-vllm/393485"
+          }
+        }
+      ]
+    }
+  ]
+}
