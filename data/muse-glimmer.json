@@ -17,7 +17,6 @@
         "intelligence": null,
         "url": "https://artificialanalysis.ai/models/muse-glimmer-1-5"
       },
-      "opus_equivalence": "~Opus 4.8",
       "links": {
         "weights": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B-NVFP4"
       },

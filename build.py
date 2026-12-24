@@ -99,7 +99,7 @@ def best_per_source(recipes: list[dict]) -> list[dict]:
 
 def ledger_paths() -> list[Path]:
     """Every data/*.json except the curated file and the join tables."""
-    skip = {"models.json", "aa.json", "workloads.json"}
+    skip = {"models.json", "aa.json", "workloads.json", "opus.json"}
     return sorted(p for p in (ROOT / "data").glob("*.json") if p.name not in skip)
 
 
@@ -287,6 +287,12 @@ def build() -> Path:
             # The headline score is whatever the latest index says, even when
             # the model has not been re-scored on it (None -> unscored section).
             aa["intelligence"] = scores.get(aa_latest) if aa_latest else None
+
+    opus_path = ROOT / "data" / "opus.json"
+    if opus_path.exists():
+        opus_labels = json.loads(opus_path.read_text()).get("labels") or {}
+        for m in data["models"]:
+            m["opus_equivalence"] = opus_labels.get(m["id"])
 
     validate(data)
 
