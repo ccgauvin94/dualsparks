@@ -66,10 +66,6 @@ GitHub repo (public) + GitHub Pages, built by `.github/workflows/pages.yml`.
   A model with no score on the chosen version moves to the "not scored"
   section. Wiring the refresh to the AA API needs a key (`AA_API_KEY`) and a
   `fetch_aa.py` that joins on model slug.
-- **Opus equivalence** is an optional, hand-written `opus_equivalence` string on a model.
-  It is a rough, workload-specific label, not an AA score or a cross-version
-  conversion, and it does not affect sorting. Blank means there is no defensible
-  comparison yet; Muse Glimmer 1.5 currently has the agentic/coding label.
 - **Model sizes** come from GGUF repos, so they need re-checking per quant.
   `huggingface_hub`'s file listing is the cheap way to do that.
 - **Coverage** is the real gap. There are ~15 models in the 100–300B band that
