@@ -3,11 +3,18 @@
   "versions": [
     "v5.1.1",
     "v5.1",
-    "v5.0.2"
+    "v5.0.2",
+    "v5",
+    "v4.3.2"
   ],
   "urls": {
     "minimax-m3": "https://artificialanalysis.ai/models/minimax-m3",
-    "qwen3-8-27b": "https://artificialanalysis.ai/models/qwen3-8-27b"
+    "qwen3-8-27b": "https://artificialanalysis.ai/models/qwen3-8-27b",
+    "glm-5-3": "https://artificialanalysis.ai/models/glm-5-3",
+    "glm-5-4": "https://artificialanalysis.ai/models/glm-5-4",
+    "step-5-preview": "https://artificialanalysis.ai/models/step-5-preview",
+    "ling-3-2-flash": "https://artificialanalysis.ai/models/ling-3-2-flash",
+    "ling-3-1-flash-1019": "https://artificialanalysis.ai/models/ling-3-1-flash"
   },
   "scores": {
     "ernie-5-5-flash-preview": {
@@ -85,6 +92,25 @@
       "v5.0.2": 34,
       "v5.1": 31,
       "v5.1.1": 31
+    },
+    "glm-5-3": {
+      "v5.0.2": 31.6
+    },
+    "glm-5-4": {
+      "v5.1.1": 37
+    },
+    "step-5-preview": {
+      "v4.3.2": 44,
+      "v5": 29,
+      "v5.0.2": 28.516
+    },
+    "ling-3-2-flash": {
+      "v5.0.2": 33,
+      "v5.1.1": 30
+    },
+    "ling-3-1-flash-1019": {
+      "v4.3.2": 44,
+      "v5": 30
     }
   }
 }

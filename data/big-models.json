@@ -1,0 +1,201 @@
+{
+  "source": {
+    "label": "Large-model DGX Spark recipe research, 2026-12-24",
+    "url": "https://github.com/ccgauvin94/dualsparks"
+  },
+  "models": [
+    {
+      "id": "glm-5-3",
+      "name": "GLM-5.3",
+      "family": "Z.ai GLM",
+      "params_total_b": 753.3,
+      "params_active_b": 40,
+      "params_note": "Full non-Flash model; official HF metadata has 753.33B total parameters, AA reports 40B active",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/glm-5-3"},
+      "links": {
+        "checkpoint": "https://huggingface.co/zai-org/GLM-5.3",
+        "weights": "https://huggingface.co/Krishando/GLM-5.3-mixed-K-EXL3"
+      },
+      "recipes": [
+        {
+          "quant": "EXL3 mixed-K ~2.0 bpw",
+          "size_gib": 189.34,
+          "bpw": 2.0,
+          "engine": "TensorFold",
+          "split": "TP=2 over 200GbE",
+          "units": 2,
+          "max_ctx": 262144,
+          "prefill": [
+            {"ctx": 2048, "tps": 629},
+            {"ctx": 16384, "tps": 539},
+            {"ctx": 92160, "tps": 480},
+            {"ctx": 134217, "tps": 452},
+            {"ctx": 205520, "tps": 411}
+          ],
+          "decode": [{"ctx": 0, "tps": 24.2}],
+          "note": "203.3 GB on disk (converted to GiB for the fit calculation). Prose 22.9, new code 23.1, code edits 24.2 tok/s; 92K agent turns 17.6–18.9. Updated engine benchmark reports 1,046 tok/s prefill at 16K.",
+          "source": {
+            "label": "Kristianaaron, GLM-5.3-Mixed-K-EXL3-2x-DGX-Sparks",
+            "url": "https://github.com/Kristianaaron/GLM-5.3-Mixed-K-EXL3-2x-DGX-Sparks"
+          }
+        }
+      ]
+    },
+    {
+      "id": "glm-5-4",
+      "name": "GLM-5.4",
+      "family": "Z.ai GLM",
+      "params_total_b": 754,
+      "params_active_b": 40,
+      "params_note": "Full non-Flash model; AA reports 754B total / 40B active. Expanded-loop physical and compute-active definitions differ.",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/glm-5-4"},
+      "links": {
+        "checkpoint": "https://huggingface.co/zai-org/GLM-5.4",
+        "weights": "https://huggingface.co/cfkydev/GLM-5.4-EXL3-2.25bpw-DGX-Spark"
+      },
+      "recipes": [
+        {
+          "quant": "Loop-weighted EXL3 2.22 bpw",
+          "size_gib": 198.78,
+          "bpw": 2.22,
+          "engine": "ExpertAtlas + Inferact/GLM-5.4-DFlash2",
+          "split": "TP=2 over RoCE v2",
+          "units": 2,
+          "max_ctx": 5017,
+          "decode": [
+            {"ctx": 0, "tps": 36.7},
+            {"ctx": 5017, "tps": 44.0}
+          ],
+          "concurrent": [{"c": 32, "ctx": 0, "tps": 60.4}],
+          "note": "198.78 GiB. Single-stream average 36.7 tok/s; peak 41.1–44.0 with DFlash2; C=32 wall 60.4 / GPU 65.9 tok/s. 5,017 prompt tokens tested; maximum Spark context not stated.",
+          "source": {
+            "label": "cfkydev, GLM-5.4-EXL3-2.25bpw-DGX-Spark",
+            "url": "https://huggingface.co/cfkydev/GLM-5.4-EXL3-2.25bpw-DGX-Spark"
+          }
+        }
+      ]
+    },
+    {
+      "id": "step-5-preview",
+      "name": "Step 5 Preview",
+      "family": "StepFun",
+      "params_total_b": 600,
+      "params_active_b": 27,
+      "params_note": "Official model card: 600B total / 27B active; Hub metadata reports 604.34B total",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/step-5-preview"},
+      "links": {
+        "checkpoint": "https://huggingface.co/stepfun-ai/Step-5-Preview",
+        "weights": "https://huggingface.co/kefallrain/Step-5-Preview-EXL3-2.4bpw-2xSpark"
+      },
+      "recipes": [
+        {
+          "quant": "EXL3 trellis 2.4 bpw (patched)",
+          "size_gib": 185.6,
+          "bpw": 2.4,
+          "engine": "vLLM TP2 + TensorFold patches",
+          "split": "TP=2 over RoCE",
+          "units": 2,
+          "max_ctx": 131072,
+          "prefill": [
+            {"ctx": 8192, "tps": 1073},
+            {"ctx": 32768, "tps": 1013},
+            {"ctx": 131072, "tps": 662}
+          ],
+          "decode": [{"ctx": 0, "tps": 41.1}],
+          "concurrent": [
+            {"c": 2, "ctx": 0, "tps": 53.2},
+            {"c": 4, "ctx": 0, "tps": 73.8}
+          ],
+          "note": "198 GB checkpoint on disk per node; 92.8 GiB loaded per node (185.6 GiB across two). Patched single-stream 41.1 tok/s; baseline 24.9. Two/four-stream aggregate 53.2/73.8; baseline 34.0/50.7. Baseline prefill 989/907 at 8K/32K; patched values shown.",
+          "source": {
+            "label": "kefallrain, Step-5-Preview-EXL3-2.4bpw-2xSpark",
+            "url": "https://huggingface.co/kefallrain/Step-5-Preview-EXL3-2.4bpw-2xSpark"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ling-3-2-flash",
+      "name": "Ling-3.2-flash",
+      "family": "InclusionAI Ling",
+      "params_total_b": 560,
+      "params_active_b": 25,
+      "params_note": "Official card: 560B total / 25B active; Hub metadata and quantized pack include MTP/vision and report about 572.6B",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/ling-3-2-flash"},
+      "links": {
+        "checkpoint": "https://huggingface.co/inclusionAI/Ling-3.2-flash",
+        "weights": "https://huggingface.co/ajensenwaud/Ling-3.2-flash-TFQ6-2.61bpw"
+      },
+      "recipes": [
+        {
+          "quant": "TFQ6 2.61 bpw + MTP",
+          "size_gib": 174.16,
+          "bpw": 2.61,
+          "engine": "TensorFold + LingSpark patches-zig",
+          "split": "TP=2 over CX7/RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 131072, "tps": 412},
+            {"ctx": 524288, "tps": 258}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 43.2},
+            {"ctx": 131072, "tps": 33.3},
+            {"ctx": 921600, "tps": 15.9}
+          ],
+          "concurrent": [{"c": 8, "ctx": 131072, "tps": 62.6}],
+          "note": "187 GB source pack (converted to GiB for the fit calculation). Short prompt plain/MTP 25.9/43.2 tok/s; greedy unless noted. Native context 262,144; 1M uses YaRN. Eight-conversation aggregate with MTP: 62.6 tok/s.",
+          "source": {
+            "label": "ajensenwaud, lingspark-3.2-flash-2dgx",
+            "url": "https://github.com/ajensenwaud/lingspark-3.2-flash-2dgx"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ling-3-1-flash-1019",
+      "name": "Ling-3.1-flash-1019",
+      "family": "InclusionAI Ling",
+      "params_total_b": 560,
+      "params_active_b": 25,
+      "params_note": "Official card: 560B total / 25B active; Hub metadata reports about 572.1B",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/ling-3-1-flash"},
+      "links": {
+        "checkpoint": "https://huggingface.co/inclusionAI/Ling-3.1-flash-1019",
+        "weights": "https://huggingface.co/ajensenwaud/Ling-3.1-flash-1019-exl3-2.71bpw"
+      },
+      "recipes": [
+        {
+          "quant": "EXL3 2.71 bpw + MTP",
+          "size_gib": 183.47,
+          "bpw": 2.71,
+          "engine": "TensorFold v1.2.2 + LingSpark patches-zig",
+          "split": "TP=2 over CX7/RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 4096, "tps": 639},
+            {"ctx": 16384, "tps": 622},
+            {"ctx": 65536, "tps": 552},
+            {"ctx": 131072, "tps": 479}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 32.2},
+            {"ctx": 131072, "tps": 25.9}
+          ],
+          "note": "197 GB source pack (converted to GiB for the fit calculation). Greedy chat/code/agent/report 32.2/33.6/35.2/33.1 tok/s; sampled 31.0/35.2/33.6/31.7. Native context 262,144; 1M uses YaRN.",
+          "source": {
+            "label": "ajensenwaud, lingspark-2dgx",
+            "url": "https://github.com/ajensenwaud/lingspark-2dgx"
+          }
+        }
+      ]
+    }
+  ]
+}
