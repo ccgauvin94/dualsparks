@@ -14,7 +14,8 @@
     "glm-5-4": "https://artificialanalysis.ai/models/glm-5-4",
     "step-5-preview": "https://artificialanalysis.ai/models/step-5-preview",
     "ling-3-2-flash": "https://artificialanalysis.ai/models/ling-3-2-flash",
-    "ling-3-1-flash-1019": "https://artificialanalysis.ai/models/ling-3-1-flash"
+    "ling-3-1-flash-1019": "https://artificialanalysis.ai/models/ling-3-1-flash",
+    "tencent-hy4": "https://artificialanalysis.ai/models/tencent-hy4"
   },
   "scores": {
     "ernie-5-5-flash-preview": {
@@ -111,6 +112,9 @@
     "ling-3-1-flash-1019": {
       "v4.3.2": 44,
       "v5": 30
+    },
+    "tencent-hy4": {
+      "v5.1.1": 32
     }
   }
 }

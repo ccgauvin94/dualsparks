@@ -196,6 +196,36 @@
           }
         }
       ]
+    },
+    {
+      "id": "tencent-hy4",
+      "name": "Tencent Hy4",
+      "family": "Tencent Hy4",
+      "params_total_b": 774.4,
+      "params_active_b": 50.2,
+      "params_note": "774B total including ViT/adapter/DFly2; official text backbone 770B / 49B active text plus 1.23B vision; AA reports 50.2B active",
+      "kv_kib_per_token": null,
+      "aa": {"intelligence": null, "url": "https://artificialanalysis.ai/models/tencent-hy4"},
+      "links": {
+        "checkpoint": "https://huggingface.co/tencent/Hy4",
+        "weights": "https://huggingface.co/AngelSlim/Hy4-GGUF"
+      },
+      "recipes": [
+        {
+          "quant": "MIX-STQ1_0 + BF16 vision projector (candidate)",
+          "size_gib": 217.14,
+          "bpw": 2.39,
+          "engine": "llama.cpp STQ1_0 patch (candidate)",
+          "split": "TP=2 candidate",
+          "units": 2,
+          "max_ctx": 0,
+          "note": "214.65 GiB STQ1_0 + 2.49 GiB vision projector = 217.14 GiB. No measured final-Hy4 two-Spark recipe found; earlier preview STQ1_0 was reported on two Sparks. Related final-Hy4 recipes are 4x/8x and are not included here. Fit is a weights-only estimate excluding KV cache.",
+          "source": {
+            "label": "AngelSlim, Hy4-GGUF",
+            "url": "https://huggingface.co/AngelSlim/Hy4-GGUF"
+          }
+        }
+      ]
     }
   ]
 }
