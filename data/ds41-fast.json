@@ -1,0 +1,57 @@
+{
+  "source": {
+    "label": "knapcio/ds41-fast v0.19.0",
+    "url": "https://github.com/knapcio/ds41-fast"
+  },
+  "models": [
+    {
+      "id": "deepseek-v4-1-flash-1214",
+      "recipes": [
+        {
+          "quant": "Lossless original weights + NVMe offload (TP=2)",
+          "bpw": 5.35,
+          "engine": "ds41-fast v0.19.0",
+          "split": "TP=2, 200G RoCE + NVMe offload",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 8192, "tps": 6341},
+            {"ctx": 32768, "tps": 8586},
+            {"ctx": 65536, "tps": 9064},
+            {"ctx": 131072, "tps": 9256},
+            {"ctx": 262144, "tps": 9194}
+          ],
+          "decode": [{"ctx": 0, "tps": 51.8}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 110.1}],
+          "note": "Qualified two-Spark recipe with original lossless weights; most experts stay in RAM and others stream from each Spark's SSD. Original checkpoint is about 510 GB; bpw is an estimate and resident fit is not claimed. Decode: code 55.8, prose 46.5, structured 58.0, agentic 57.0, long context 54.6, multilingual 43.9 tok/s; eight-stream aggregate 110.1. Supports 1M tokens per request and 16 slots.",
+          "source": {
+            "label": "knapcio, ds41-fast v0.19.0 TP=2",
+            "url": "https://github.com/knapcio/ds41-fast/blob/main/docs/tp2.md"
+          }
+        },
+        {
+          "quant": "Lossless original weights + NVMe offload (TP=1)",
+          "bpw": 5.35,
+          "engine": "ds41-fast v0.19.0",
+          "split": "single Spark + NVMe offload",
+          "units": 1,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 8192, "tps": 3358},
+            {"ctx": 32768, "tps": 4732},
+            {"ctx": 65536, "tps": 5088},
+            {"ctx": 131072, "tps": 5279},
+            {"ctx": 262144, "tps": 5122}
+          ],
+          "decode": [{"ctx": 0, "tps": 19.4}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 30.4}],
+          "note": "Qualified single-Spark recipe with original lossless weights and NVMe offload. Decode: code 19.8, prose 19.2, structured 21.4, agentic 19.5, long context 18.5, multilingual 18.5 tok/s; eight-stream aggregate 30.4. Supports 1M tokens per request and 16 slots; resident fit is not claimed.",
+          "source": {
+            "label": "knapcio, ds41-fast v0.19.0 TP=1",
+            "url": "https://github.com/knapcio/ds41-fast/blob/main/docs/tp1.md"
+          }
+        }
+      ]
+    }
+  ]
+}
