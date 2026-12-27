@@ -37,5 +37,7 @@
   "mistral-5-flash|cantkow|EXL3 4.0 bpw pruned + MTP": {"code": 52.5, "prose": 37.9},
   "mistral-5-flash|nepenth|Pruned MXFP4+MXFP8 (Hyperflare V3.3)": {"code": 40.18, "prose": 28.15},
   "deepseek-v4-1-flash-1214|knapcio|Lossless original weights + NVMe offload (TP=2)": {"code": 55.8, "prose": 46.5},
-  "deepseek-v4-1-flash-1214|knapcio|Lossless original weights + NVMe offload (TP=1)": {"code": 19.8, "prose": 19.2}
+  "deepseek-v4-1-flash-1214|knapcio|Lossless original weights + NVMe offload (TP=1)": {"code": 19.8, "prose": 19.2},
+  "deepseek-v4-1-flash-1214|wojo|EXL3 2.8 bpw + FP8 KV (Plus-Ten; Turbo; expert top-p 0.85)": {"code": 102.1, "prose": 65.1},
+  "deepseek-v4-1-flash-1214|wojo|EXL3 2.8 bpw + FP8 KV (Plus-Ten; Sprint; expert top-p 0.85)": {"code": 103.3, "prose": 66.1}
 }

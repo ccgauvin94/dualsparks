@@ -1,0 +1,51 @@
+{
+  "source": {
+    "label": "wojo/ArcFlash-DSV41-1214-4M-2x-Spark v1.4.0",
+    "url": "https://github.com/wojo/ArcFlash-DSV41-1214-4M-2x-Spark"
+  },
+  "models": [
+    {
+      "id": "deepseek-v4-1-flash-1214",
+      "recipes": [
+        {
+          "quant": "EXL3 2.8 bpw + FP8 KV (Plus-Ten; Turbo; expert top-p 0.85)",
+          "bpw": 2.8,
+          "engine": "ArcFlash v1.4.0 / TensorFold",
+          "split": "TP=2, RoCEv2",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 131072, "tps": 6345},
+            {"ctx": 262144, "tps": 6171}
+          ],
+          "decode": [{"ctx": 0, "tps": 102.1}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 193.5}],
+          "note": "Publisher-reported SparkModelBench v2 Protocol 5 results. C1: code 102.1, prose 65.1, structured JSON 134.7 tok/s. C8 is aggregate code throughput (193.5), not a per-request rate. Plus-Ten 2.8 bpw with expert top-p 0.85 pruning; 4.0M-token FP8 KV pool with async NVMe sessions and 1M per-request context. Cold prefill: 128K 6,345 and 256K 6,171 tok/s. Staggered C4 wall time 24.54 s. The source chart hatches this preset because it uses expert pruning/QAD; no resident-size fit is inferred from the shared/offloaded KV pool.",
+          "source": {
+            "label": "wojo, ArcFlash v1.4.0 Turbo",
+            "url": "https://github.com/wojo/ArcFlash-DSV41-1214-4M-2x-Spark"
+          }
+        },
+        {
+          "quant": "EXL3 2.8 bpw + FP8 KV (Plus-Ten; Sprint; expert top-p 0.85)",
+          "bpw": 2.8,
+          "engine": "ArcFlash v1.4.0 / TensorFold",
+          "split": "TP=2, RoCEv2",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 131072, "tps": 6446},
+            {"ctx": 262144, "tps": 6300}
+          ],
+          "decode": [{"ctx": 0, "tps": 103.3}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 197.2}],
+          "note": "Publisher-reported SparkModelBench v2 Protocol 5 results. C1: code 103.3, prose 66.1, structured JSON 134.8 tok/s. C8 is aggregate code throughput (197.2), not a per-request rate. Plus-Ten 2.8 bpw with expert top-p 0.85 pruning; 1.89M-token FP8 KV pool with PF_16K=1 and PF_QK=2, and 1M per-request context. Cold prefill: 128K 6,446 and 256K 6,300 tok/s. Staggered C4 wall time 23.81 s. The source chart hatches this preset because it uses expert pruning/QAD; no resident-size fit is inferred from the shared/offloaded KV pool.",
+          "source": {
+            "label": "wojo, ArcFlash v1.4.0 Sprint",
+            "url": "https://github.com/wojo/ArcFlash-DSV41-1214-4M-2x-Spark"
+          }
+        }
+      ]
+    }
+  ]
+}
