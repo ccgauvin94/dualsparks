@@ -1,0 +1,284 @@
+{
+  "source": {
+    "label": "Flare / Hyperflare NemoChonk Nano public recipe review, 2026-12-27",
+    "url": "https://github.com/NVIDIA/hyperflare-inference"
+  },
+  "models": [
+    {
+      "id": "mistral-5-nano",
+      "recipes": [
+        {
+          "quant": "MXFP4 + MXFP8 GDP/MTP-7 + BF12 head (TP=2 + DCP=2)",
+          "size_gib": 56.4,
+          "engine": "Hyperflare (Flare v0.7.10+)",
+          "split": "TP=2 + DCP=2, RoCEv2",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 19000, "tps": 6735},
+            {"ctx": 76000, "tps": 6709},
+            {"ctx": 303000, "tps": 6278},
+            {"ctx": 631000, "tps": 5981}
+          ],
+          "decode": [{"ctx": 0, "tps": 98.1}],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 181.7},
+            {"c": 8, "ctx": 0, "tps": 266.7},
+            {"c": 16, "ctx": 0, "tps": 418.2},
+            {"c": 32, "ctx": 0, "tps": 578.5}
+          ],
+          "note": "Publisher's five-workload C1 mean at T=1; T=0 mean is 97.8 and C32 is 643.3. C1 Python is 90.0 and Rust 89.3, prose 74.6 at T=1. Prompt lengths are rounded from published ranges. 56.4 GiB resident weights total (28.4 GiB/node); the unified repo is 57.82 GiB. KV is not included in the site's automatic fit estimate.",
+          "source": {
+            "label": "aliasocracy, unified GB10 v4 TP=2",
+            "url": "https://huggingface.co/aliasocracy/NemoChonk-Nano-95B-A7B-Preview-Flare-GB10"
+          }
+        },
+        {
+          "quant": "MXFP4 + MXFP8 GDP/MTP-7 + BF12 head (TP=1)",
+          "size_gib": 56.5,
+          "engine": "Hyperflare (Flare v0.7.10+)",
+          "split": "single Spark, TP=1",
+          "units": 1,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 19000, "tps": 5504},
+            {"ctx": 76000, "tps": 5434},
+            {"ctx": 157000, "tps": 5250},
+            {"ctx": 303000, "tps": 5004}
+          ],
+          "decode": [{"ctx": 0, "tps": 55.7}],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 115.4},
+            {"c": 8, "ctx": 0, "tps": 166.0},
+            {"c": 16, "ctx": 0, "tps": 243.3}
+          ],
+          "note": "Publisher's five-workload C1 mean at T=1; T=0 mean is 58.7 and C16 is 241.7. C1 Python is 52.4 and Rust 47.8, prose 44.1 at T=1. Prompt lengths are rounded from published ranges. 56.5 GiB resident weights; the unified repo is 57.82 GiB. KV is not included in the site's automatic fit estimate.",
+          "source": {
+            "label": "aliasocracy, unified GB10 v4 TP=1",
+            "url": "https://huggingface.co/aliasocracy/NemoChonk-Nano-95B-A7B-Preview-Flare-GB10"
+          }
+        },
+        {
+          "quant": "Stock MXFP4/MXFP8 + BF12 head + MXFP8 MTP-7 (Recipe v3.4; TP=2 + DCP=2)",
+          "size_gib": 68.46,
+          "engine": "Hyperflare (flare-nano-v34)",
+          "split": "TP=2 + DCP=2, RoCEv2",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 32768, "tps": 6603},
+            {"ctx": 65536, "tps": 6684}
+          ],
+          "decode": [{"ctx": 0, "tps": 107.12}],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 239.99}
+          ],
+          "note": "C1 coding is 101.09 at 1K and 107.12 at 8K; prose is 79.93/80.21 at those prompt lengths. C4 coding aggregate is 239.99/236.05. The publisher reports 34.23 GiB model + 13.1 GiB DCP KV per node; size_gib here is the two-node aggregate weight footprint (68.46 GiB), with KV excluded from the automatic fit estimate. Custom binary and several upstream PRs remain open; numbers are publisher-reported.",
+          "source": {
+            "label": "nepenth, Recipe v3.4 TP=2",
+            "url": "https://github.com/nepenth/mistral-5-nano-dgx-spark"
+          }
+        },
+        {
+          "quant": "MXFP4 experts + BF16 GDP + BF12 head + NVFP4 MTP-7 (TP=2 + DCP=2)",
+          "size_gib": 59.75,
+          "engine": "Flare v0.7.6+ (gb10 v3)",
+          "split": "TP=2 + DCP=2, RoCEv2",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 8192, "tps": 6061.6},
+            {"ctx": 32768, "tps": 6420.9},
+            {"ctx": 61440, "tps": 6401.4}
+          ],
+          "decode": [{"ctx": 0, "tps": 69.88}],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 177.71},
+            {"c": 8, "ctx": 0, "tps": 262.98},
+            {"c": 16, "ctx": 0, "tps": 366.25},
+            {"c": 32, "ctx": 0, "tps": 532.87}
+          ],
+          "note": "Standard C1 at T=0; realistic coding C1 is 73.36 and no-MTP C1 is 52.08. The publisher calls the target precision 100% lossless; that is the publisher's claim, not an independent fidelity audit. The shared pack is 59.75 GiB and fixed device footprint is 33.58 GiB/rank. KV is not included in the automatic fit estimate.",
+          "source": {
+            "label": "eidonix, unified FLARE gb10 v3 TP=2",
+            "url": "https://huggingface.co/eidonix/NemoChonk-Nano-95B-A7B-Preview-FLARE"
+          }
+        },
+        {
+          "quant": "MXFP4 experts + BF16 GDP + BF12 head + NVFP4 MTP-7 (TP=1)",
+          "size_gib": 59.75,
+          "engine": "Flare v0.7.6+ (gb10 v3)",
+          "split": "single Spark, TP=1",
+          "units": 1,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 8192, "tps": 4603.9},
+            {"ctx": 32768, "tps": 5031.1},
+            {"ctx": 61440, "tps": 4919.0}
+          ],
+          "decode": [{"ctx": 0, "tps": 39.71}],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 96.84},
+            {"c": 8, "ctx": 0, "tps": 154.31},
+            {"c": 16, "ctx": 0, "tps": 214.34}
+          ],
+          "note": "Standard C1 at T=0; realistic coding C1 is 38.97 and no-MTP C1 is 28.82. The publisher calls the target precision 100% lossless; that is the publisher's claim, not an independent fidelity audit. The shared pack is 59.75 GiB and fixed device footprint is 62.23 GiB. KV is not included in the automatic fit estimate.",
+          "source": {
+            "label": "eidonix, unified FLARE gb10 v3 TP=1",
+            "url": "https://huggingface.co/eidonix/NemoChonk-Nano-95B-A7B-Preview-FLARE"
+          }
+        },
+        {
+          "quant": "Native MXFP4/MXFP8 + MXFP8 head + NVFP4 draft (FastHead k=3)",
+          "size_gib": 57.0,
+          "engine": "HyperFlare FastHead v1.0",
+          "split": "single Spark, TP=1",
+          "units": 1,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 4096, "tps": 5442},
+            {"ctx": 16384, "tps": 5555},
+            {"ctx": 32768, "tps": 5521}
+          ],
+          "decode": [{"ctx": 0, "tps": 65.56}],
+          "concurrent": [
+            {"c": 2, "ctx": 0, "tps": 87.2},
+            {"c": 4, "ctx": 0, "tps": 144.0}
+          ],
+          "note": "Four-domain C1 mean; code 64.80, math 72.80, prose 60.25, JSON 64.40. C4 aggregate is 144.0. Measured on derivative OpenUncensored weights; exported core is about 57 GiB. These are FastHead numbers, not the faster Sparkles W21A rows in the same README.",
+          "source": {
+            "label": "gercollo, HyperFlare FastHead (derivative weights)",
+            "url": "https://github.com/gercollo/mistral5-nano-spark"
+          }
+        },
+        {
+          "quant": "Native MXFP4 experts + MXFP8 GDP + NVFP4 draft (OPT3, MTP k=7)",
+          "size_gib": 56.5,
+          "engine": "HyperFlare (OPT3)",
+          "split": "single Spark, TP=1",
+          "units": 1,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 4096, "tps": 5253},
+            {"ctx": 16384, "tps": 5396},
+            {"ctx": 32768, "tps": 5362}
+          ],
+          "decode": [{"ctx": 0, "tps": 52.55}],
+          "concurrent": [
+            {"c": 2, "ctx": 0, "tps": 81.09},
+            {"c": 4, "ctx": 0, "tps": 120.93}
+          ],
+          "note": "Four-domain C1 mean; code 60.98, math 58.00, prose 42.03, JSON 49.19. C4 aggregate is 120.93 (34.10 per stream); C2 is 81.09 (43.04 per stream). The live code stream's 61.8 average/78.3 peak is a different measurement. OPT3 uses dynamic MXFP8 GDP, so this is not a lossless-target-weights row.",
+          "source": {
+            "label": "sxuff, single-Spark HyperFlare OPT3",
+            "url": "https://github.com/sxuff/mistral5-nano-single-spark"
+          }
+        },
+        {
+          "quant": "EXL3 2.18 bpw (TP=2; experimental PR596)",
+          "bpw": 2.18,
+          "engine": "Hyperflare + b12x EXL3 (PR596)",
+          "split": "TP=2, RoCEv2",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [{"ctx": 32768, "tps": 5622}],
+          "decode": [{"ctx": 0, "tps": 104.06}],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 251.55},
+            {"c": 8, "ctx": 0, "tps": 328.65},
+            {"c": 16, "ctx": 0, "tps": 457.48}
+          ],
+          "note": "Experimental, unmerged PR596; depends on open FlashInfer#644 and NVIDIA/hyperflare-inference#1302. C1 is the reported P1-P6 result; C16 is 457.48 sustained (582.5 peak). Not a merged production recipe.",
+          "source": {
+            "label": "local-inference-lab, PR596 experimental TP=2 2.18 bpw",
+            "url": "https://github.com/local-inference-lab/hyperflare-blackwell-recipes/pull/596"
+          }
+        },
+        {
+          "quant": "EXL3 3.16 bpw (TP=2; experimental PR596)",
+          "bpw": 3.16,
+          "engine": "Hyperflare + b12x EXL3 (PR596)",
+          "split": "TP=2, RoCEv2",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [{"ctx": 32768, "tps": 5565}],
+          "decode": [{"ctx": 0, "tps": 97.7}],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 210.26},
+            {"c": 8, "ctx": 0, "tps": 290.87},
+            {"c": 16, "ctx": 0, "tps": 406.06}
+          ],
+          "note": "Experimental, unmerged PR596; depends on open FlashInfer#644 and NVIDIA/hyperflare-inference#1302. C1 is the reported P1-P6 result; C16 is 406.06 sustained (520.5 peak). Not a merged production recipe.",
+          "source": {
+            "label": "local-inference-lab, PR596 experimental TP=2 3.16 bpw",
+            "url": "https://github.com/local-inference-lab/hyperflare-blackwell-recipes/pull/596"
+          }
+        },
+        {
+          "quant": "EXL3 2.18 bpw (TP=1; experimental PR596)",
+          "bpw": 2.18,
+          "engine": "Hyperflare + b12x EXL3 (PR596)",
+          "split": "single Spark, TP=1",
+          "units": 1,
+          "max_ctx": 1048576,
+          "prefill": [{"ctx": 32768, "tps": 4340}],
+          "decode": [{"ctx": 0, "tps": 60.79}],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 150.87},
+            {"c": 8, "ctx": 0, "tps": 208.49},
+            {"c": 16, "ctx": 0, "tps": 272.24}
+          ],
+          "note": "Experimental, unmerged PR596; depends on open FlashInfer#644 and NVIDIA/hyperflare-inference#1302. C1 is the reported P1-P6 result; C16 is 272.24 sustained (340.5 peak). Not a merged production recipe.",
+          "source": {
+            "label": "local-inference-lab, PR596 experimental TP=1 2.18 bpw",
+            "url": "https://github.com/local-inference-lab/hyperflare-blackwell-recipes/pull/596"
+          }
+        },
+        {
+          "quant": "EXL3 3.16 bpw (TP=1; experimental PR596)",
+          "bpw": 3.16,
+          "engine": "Hyperflare + b12x EXL3 (PR596)",
+          "split": "single Spark, TP=1",
+          "units": 1,
+          "max_ctx": 1048576,
+          "prefill": [{"ctx": 32768, "tps": 4190}],
+          "decode": [{"ctx": 0, "tps": 55.15}],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 123.81},
+            {"c": 8, "ctx": 0, "tps": 173.54},
+            {"c": 16, "ctx": 0, "tps": 234.83}
+          ],
+          "note": "Experimental, unmerged PR596; depends on open FlashInfer#644 and NVIDIA/hyperflare-inference#1302. C1 is the reported P1-P6 result; C16 is 234.83 sustained (303.5 peak). Not a merged production recipe.",
+          "source": {
+            "label": "local-inference-lab, PR596 experimental TP=1 3.16 bpw",
+            "url": "https://github.com/local-inference-lab/hyperflare-blackwell-recipes/pull/596"
+          }
+        },
+        {
+          "quant": "NVFP4-Spark dense decode + MXFP8 prefill + NVFP4 head/draft (TP=2)",
+          "size_gib": 53.26,
+          "engine": "Hyperflare (pinned fork)",
+          "split": "TP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 31200, "tps": 7152},
+            {"ctx": 952385, "tps": 4672}
+          ],
+          "decode": [{"ctx": 0, "tps": 118.3}],
+          "concurrent": [
+            {"c": 2, "ctx": 0, "tps": 194.7},
+            {"c": 4, "ctx": 0, "tps": 286.4},
+            {"c": 8, "ctx": 0, "tps": 400.7},
+            {"c": 16, "ctx": 0, "tps": 558.6}
+          ],
+          "note": "C1 is the 10-run mean; the fresh run was 122.9. C2-C16 are fresh-run wall values. Prefill 7,152 is the peak at 31.2K; the source recommends medians/series (1K median 5,497, first cold 4,323), and the 952,385-token run is 4,672. Checkpoint is 53.26 GiB; validated core is 36.39 GiB on rank 0 and 31 GiB on rank 1. Derivative repack has PPL/KL differences, temperature is clamped to 1.0, and dual decode weights are a second quantization; not lossless/native weights.",
+          "source": {
+            "label": "mrdevlorx, derivative NVFP4-Spark TP=2 (quality caveats)",
+            "url": "https://github.com/mrdevlorx/nemochonk-fast-inference"
+          }
+        }
+      ]
+    }
+  ]
+}
