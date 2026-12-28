@@ -80,6 +80,30 @@
           }
         },
         {
+          "quant": "Stock MXFP4/MXFP8 + BF12 head + MXFP8 MTP-7 (Recipe v3.6; TP=2 + DCP=2)",
+          "size_gib": 68.46,
+          "engine": "Hyperflare (flare-nano-v36)",
+          "split": "TP=2 + DCP=2, RoCEv2",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 32768, "tps": 6817.2},
+            {"ctx": 65536, "tps": 6668.1}
+          ],
+          "decode": [
+            {"ctx": 1024, "tps": 98.55},
+            {"ctx": 8192, "tps": 94.12}
+          ],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 242.13}
+          ],
+          "note": "Publisher-reported v3.6 on two GB10 Sparks with stock MXFP4/MXFP8 weights, BF12 head and MXFP8 MTP-7. C1 coding is 98.55 at 1K and 94.12 at 8K; prose is 78.10/73.68. C4 coding aggregate is 242.13/233.78; C4 prose is 215.88/208.25. Cold prefill is 6,817.2 at 32K and 6,668.1 at 64K (alternate bench 6,561/6,592). Footprint is 34.23 GiB model + 13.1 GiB DCP KV per node; size_gib is the two-node aggregate weight footprint with KV excluded from the automatic fit estimate. Uses the proven Dec-24 core rather than the slower Dec-27 non-CSF export; custom binary and several upstream PRs remain open. Publisher-reported quality composite is 0.9350 and tool-eval is 94/100.",
+          "source": {
+            "label": "nepenth, Recipe v3.6 TP=2",
+            "url": "https://github.com/nepenth/mistral-5-nano-dgx-spark"
+          }
+        },
+        {
           "quant": "MXFP4 experts + BF16 GDP + BF12 head + NVFP4 MTP-7 (TP=2 + DCP=2)",
           "size_gib": 59.75,
           "engine": "Flare v0.7.6+ (gb10 v3)",
