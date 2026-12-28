@@ -47,5 +47,8 @@
   "deepseek-v4-1-flash-1214|fly9i|Official MXFP4/FP8 + S2 NVMe expert cache (TP=2; v0.4.0)": {"code": 78.7, "prose": 52.3},
   "qwen4-35b-a3b|fly9i|Official FP8 (spark-engine TP=1)": {"code": 85.7, "prose": 60.3},
   "qwen4-35b-a3b|fly9i|EXL3 6-bit trunk + 6-bit experts (E6AH-X6; TP=1)": {"code": 119.1, "prose": 95.7},
-  "qwen4-35b-a3b|fly9i|EXL3 4-bit trunk + 6-bit experts (E4AH-X6; TP=1)": {"code": 127.6, "prose": 103.9}
+  "qwen4-35b-a3b|fly9i|EXL3 4-bit trunk + 6-bit experts (E4AH-X6; TP=1)": {"code": 127.6, "prose": 103.9},
+  "mistral-5-flash|ericlewis|Online NVFP4 trunk + 3-bit MoE (Q2 champion; TP=2)": {"code": 60.3, "prose": 53.8},
+  "mistral-5-flash|eidonix|BVT v3.1 2.50 bpw + MXFP8 GDP + NVFP4 MTP-5 (TP=2)": {"code": 30.1, "prose": 25.0},
+  "mistral-5-flash|rafaelcaricio|EXL3 mul1 3.0 bpw + native MTP-3 + FP8 Sparse-DSA KV (DGPP TP=2)": {"code": 37.13, "prose": 41.48}
 }

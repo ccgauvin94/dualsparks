@@ -1,0 +1,114 @@
+{
+  "source": {
+    "label": "Additional Mistral 5 Flash GB10 recipes reviewed 2026-12-27",
+    "url": "https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview"
+  },
+  "models": [
+    {
+      "id": "mistral-5-flash",
+      "recipes": [
+        {
+          "quant": "Online NVFP4 trunk + 3-bit MoE (Q2 champion; TP=2)",
+          "size_gib": 176.06,
+          "engine": "Mistral vLLM fork + SM121 CUDA/SparkNet",
+          "split": "TP=2, RoCEv2",
+          "units": 2,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 60.3}],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 126.9},
+            {"c": 8, "ctx": 0, "tps": 205.3}
+          ],
+          "note": "Publisher-reported TP2 champion/Q2 preset on two GB10 Sparks: C1 decode 53.8–60.3 tok/s at T=1.0 prose/code (49.8 at T=0.3), C4 combined 126.9 and C8 combined 205.3 tok/s. Weights are 88.03 GiB/rank; size_gib is the two-rank aggregate. Context is 262K with 665K KV tokens. This is an online-quantization recipe: dense trunk/lm_head use NVFP4 and routed MoE experts are requantized to 3-bit, so it is not a lossless row. The README reports 49/50 GSM8K-50 and 17/17 functional checks. It states a 15.8 s cold 7.3K TTFT but no prompt-length prefill tok/s, so no prefill value is inferred here.",
+          "source": {
+            "label": "ericlewis, spark-nemochonk TP=2 Q2 champion",
+            "url": "https://github.com/ericlewis/spark-nemochonk"
+          }
+        },
+        {
+          "quant": "EXL3 mul1 3.5 bpw + 5–6 bpw dense + native MTP (TensorFold P24)",
+          "bpw": 3.56,
+          "engine": "TensorFold P24 + patches 0006–0023",
+          "split": "TP=2, 200G RoCEv2",
+          "units": 2,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 57.3}],
+          "concurrent": [
+            {"c": 4, "ctx": 0, "tps": 115.5},
+            {"c": 8, "ctx": 0, "tps": 101.4}
+          ],
+          "note": "Publisher-reported on two GB10 Sparks with TensorFold P24 and native MTP. Decode aggregate: C1 57.3, C4 115.5, C8 101.4 tok/s. The source reports prefill only as concurrency aggregates—C1 1,597, C4 6,350, C8 12,583 tok/s—not as prompt-length tok/s, so those values are kept in this note rather than mapped into the site's prompt-length prefill field. The checkpoint is full unpruned EXL3 mul1 at 3.5 bpw for expert matrices, 5–6 bpw dense components, average 3.56 bpw, with native MTP. The measured coding profile is 262K × 4; the card also lists 1M × 1 and other slot profiles. The self-hosted recipe URL was unreachable during this review; the HF model card contains the measurements.",
+          "source": {
+            "label": "benoitc42, TensorFold P24 EXL3 3.5 TP=2",
+            "url": "https://huggingface.co/benoitc42/nemochonk-flash-422b-exl3-mul1-3.5bpw"
+          }
+        },
+        {
+          "quant": "BVT v3.1 2.50 bpw + MXFP8 GDP + NVFP4 MTP-5 (TP=2)",
+          "bpw": 2.50,
+          "engine": "Flare 0.7.8 (Hyperflare)",
+          "split": "TP=2 + DCP=2, RoCE",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [{"ctx": 8192, "tps": 2256.3}],
+          "decode": [{"ctx": 0, "tps": 30.1}],
+          "concurrent": [
+            {"c": 8, "ctx": 0, "tps": 117.0},
+            {"c": 16, "ctx": 0, "tps": 165.6}
+          ],
+          "note": "Use only the @gb10 section of the publisher card; the same card has RTX PRO 6000 numbers that are not Spark results. On two GB10 Sparks with TP=2 + DCP=2, MTP-5 and vision: cold 8K prefill 2,256.3 tok/s, coding C1 30.1 tok/s, real-chat C1 25.0, C8 108.9–117.0 and C16 160.9–165.6 tok/s. Static VRAM is 84.99 GiB/rank with a 6.62M-token KV pool. BVT v3.1 is 2.499997 effective bpw with zero QAD according to the publisher; that fidelity claim was not independently audited.",
+          "source": {
+            "label": "eidonix, BVT3 2.50 Flare TP=2 gb10",
+            "url": "https://huggingface.co/eidonix/NemoChonk-Flash-422B-A24B-Preview-BVT3-2.50bpw-TP2-FLARE/tree/gb10"
+          }
+        },
+        {
+          "quant": "EXL3 mul1 3.0 bpw + native MTP-3 + FP8 Sparse-DSA KV (DGPP TP=2)",
+          "bpw": 3.0,
+          "engine": "DGPP native C++/CUDA + 9 patches",
+          "split": "TP=2, dual-rail RoCEv2",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 3265, "tps": 1005.5},
+            {"ctx": 3092, "tps": 989.6},
+            {"ctx": 6432, "tps": 1017.6},
+            {"ctx": 49767, "tps": 1038.4}
+          ],
+          "decode": [{"ctx": 0, "tps": 37.13}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 49.07}],
+          "note": "Publisher-reported reproducible DGPP recipe on two GB10 Sparks with Mia-AiLab EXL3 3.0bpw, native MTP-3, optional BF16 vision and a 1M-token FP8 Sparse-DSA KV cache. C1 code decode 37.13 tok/s with 1,005.5 tok/s prefill; reasoning chat 41.48 tok/s with 989.6 tok/s prefill. Cold prefill is 1,017.6 tok/s at 6,432 tokens and 1,038.4 at 49,767 tokens. C4 coding aggregate is 49.07 tok/s; the default max_concurrency is 3, so the fourth stream queues. The warm ~50K prefix-cache result (51,337.9 effective tok/s) is not included as cold prefill.",
+          "source": {
+            "label": "rafaelcaricio, DGPP EXL3 3.0 TP=2",
+            "url": "https://github.com/rafaelcaricio/NemoChonk-Flash-422B-A24B-EXL3-2x-DGX-Sparks"
+          }
+        },
+        {
+          "quant": "hVQ 1.96 bpw routed experts + Q4_K body + MTP-3 (single Spark)",
+          "bpw": 1.96,
+          "value_note": "bpw is the publisher's routed-expert average, not a whole-model average; the body uses Q4_K and several components remain at source precision.",
+          "engine": "ds4-dfm-rs / nemočonk_vq (experimental)",
+          "split": "single Spark + SSD K/V offload",
+          "units": 1,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 65536, "tps": 1542.16},
+            {"ctx": 130944, "tps": 1520.20},
+            {"ctx": 261888, "tps": 1475.59},
+            {"ctx": 523776, "tps": 1361.69},
+            {"ctx": 1047552, "tps": 1109.67}
+          ],
+          "decode": [
+            {"ctx": 65536, "tps": 37.03},
+            {"ctx": 1047552, "tps": 17.73}
+          ],
+          "note": "Experimental single-Spark hVQ/GGUF-style recipe from Baekpica, with raw CSV links in the model card. Headline 64K result: 1,542.16 prompt tok/s and 37.03 generated tok/s with three MTP proposals; the detailed sweep uses 65,472 tokens at 1,502.78/37.40 and a repeat measured 1,544.81/36.97 at 64K. Long-context table: 130,944 tokens 1,520.20/34.82; 261,888 1,475.59/32.17; 523,776 1,361.69/26.10; 1,047,552 1,109.67/17.73. The card reports 103.3 GiB resident weights and 113.56 GiB resident at 1M with MTP on, with older K/V and vision read from SSD. Retrieval from a full 1M prompt is untested, rates exclude loading/checksums, and this custom format requires ds4-dfm-rs rather than stock llama.cpp.",
+          "source": {
+            "label": "Baekpica, VQ-GGUF ds4-dfm-rs TP=1",
+            "url": "https://huggingface.co/Baekpica/NemoChonk-Flash-422B-A24B-Preview-VQ-GGUF"
+          }
+        }
+      ]
+    }
+  ]
+}
