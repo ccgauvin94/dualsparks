@@ -4,8 +4,11 @@
     "v5.1.1",
     "v5.1",
     "v5.0.2",
+    "v5.0.1",
     "v5",
-    "v4.3.2"
+    "v4.3.2",
+    "v4.1.1",
+    "v4.1"
   ],
   "urls": {
     "minimax-m3": "https://artificialanalysis.ai/models/minimax-m3",
@@ -15,6 +18,12 @@
     "step-5-preview": "https://artificialanalysis.ai/models/step-5-preview",
     "ling-3-2-flash": "https://artificialanalysis.ai/models/ling-3-2-flash",
     "ling-3-1-flash-1019": "https://artificialanalysis.ai/models/ling-3-1-flash",
+    "ling-3-0-flash": "https://artificialanalysis.ai/models/ling-3-0-flash",
+    "ling-3-0-flash-vl": "https://artificialanalysis.ai/models/ling-3-0-flash-vl",
+    "ling-3-0-tiny": "https://artificialanalysis.ai/models/ling-3-0-tiny",
+    "ling-3-1-flash": "https://artificialanalysis.ai/models/ling-3-1-flash",
+    "ling-3-2-air": "https://artificialanalysis.ai/models/ling-3-2-air",
+    "ling-3-3-flash": "https://artificialanalysis.ai/models/ling-3-3-flash",
     "tencent-hy4": "https://artificialanalysis.ai/models/tencent-hy4"
   },
   "scores": {
@@ -56,7 +65,24 @@
       "v5.0.2": 19
     },
     "ling-3-2-air": {
+      "v5.0.1": 23,
       "v5.0.2": 23
+    },
+    "ling-3-0-flash": {
+      "v4.1": 37,
+      "v4.1.1": 38,
+      "v4.3.2": 20
+    },
+    "ling-3-0-flash-vl": {
+      "v4.1.1": 42,
+      "v4.3.2": 25
+    },
+    "ling-3-0-tiny": {
+      "v4.1.1": 25,
+      "v4.3.2": 11
+    },
+    "ling-3-1-flash": {
+      "v4.3.2": 41
     },
     "qwen4-35b-a3b": {
       "v5.0.2": 25,
@@ -111,7 +137,12 @@
     },
     "ling-3-1-flash-1019": {
       "v4.3.2": 44,
-      "v5": 30
+      "v5": 30,
+      "v5.0.1": 30,
+      "v5.0.2": 30
+    },
+    "ling-3-3-flash": {
+      "v5.1.1": 41
     },
     "tencent-hy4": {
       "v5.1.1": 32

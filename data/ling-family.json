@@ -1,0 +1,281 @@
+{
+  "source": {
+    "label": "InclusionAI Ling 3 family — official cards and measured GB10 recipes",
+    "url": "https://huggingface.co/inclusionAI"
+  },
+  "models": [
+    {
+      "id": "ling-3-0-flash",
+      "name": "Ling-3.0-flash",
+      "family": "InclusionAI Ling",
+      "params_total_b": 124,
+      "params_active_b": 5.1,
+      "params_note": "Official card: 124B total / 5.1B active; Hub metadata may report about 127B including auxiliary components",
+      "released": "2026-08",
+      "kv_kib_per_token": null,
+      "aa": {
+        "intelligence": null,
+        "url": "https://artificialanalysis.ai/models/ling-3-0-flash",
+        "note": "Dated AA snapshots include v4.1=37, v4.1.1=38 (also cited by the VL card), and v4.3.2=25 on 2026-09-29 then 20 on 2026-10-07. aa.json uses the latest v4.3.2 snapshot; current v5.x pages are N/A."
+      },
+      "links": {
+        "checkpoint": "https://huggingface.co/inclusionAI/Ling-3.0-flash",
+        "int4": "https://huggingface.co/inclusionAI/Ling-3.0-flash-int4",
+        "cookbook": "https://github.com/inclusionAI/ling-cookbook"
+      },
+      "recipes": [
+        {
+          "quant": "MXFP4 experts + FP8 LM head + NEXTN-3 (official cookbook)",
+          "bpw": 4.0,
+          "engine": "SGLang inclusionAI ling_v3_support_mxfp4_humming",
+          "split": "single Spark, TP=1",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 53.8}],
+          "note": "Official cookbook notebook on one GB10: Humming MoE backend, online FP8 LM head and three-step NEXTN drafting. Publisher reports decode increasing from the 37.8 tok/s baseline to approximately 53.8 tok/s, with lossless accuracy across GSM8K. The notebook uses a 262,144-token context; it does not state a clean prompt-length prefill tok/s, so none is inferred.",
+          "source": {
+            "label": "inclusionAI, official SGLang MXFP4",
+            "url": "https://github.com/inclusionAI/ling-cookbook/blob/main/guide/local-deploy/ling-3.0-flash/dgx-spark-sglang-ling-3-flash-mxfp4-humming.ipynb"
+          }
+        },
+        {
+          "quant": "Official INT4 + MTP n=1 (vLLM-ling-v3)",
+          "bpw": 4.0,
+          "engine": "vLLM-ling-v3 fork",
+          "split": "single Spark, TP=1",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 40.9}],
+          "note": "Publisher-reported single-Spark official INT4 recipe. Original mean 38.7 tok/s, re-verified code 40.9 / freeform 40.1 tok/s on 2026-08-22; cudagraphs without MTP 22.9 and eager without MTP 20.8. The server reports a 262,144-token context, but the depth benchmark shows decode falling at roughly 45K and 90K tokens; cold prefill is described only as roughly 0.9–2.5K tok/s. The vendor fork is required for correct KDA math.",
+          "source": {
+            "label": "sudoingX, official INT4 vLLM",
+            "url": "https://github.com/sudoingX/dgx-spark-ling"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ling-3-0-flash-vl",
+      "name": "Ling-3.0-flash-VL",
+      "family": "InclusionAI Ling",
+      "params_total_b": 124,
+      "params_active_b": 5.5,
+      "params_note": "Official card: 124B total / 5.5B active; native multimodal language tower plus vision projector",
+      "released": "2026-09",
+      "kv_kib_per_token": null,
+      "aa": {
+        "intelligence": null,
+        "url": "https://artificialanalysis.ai/models/ling-3-0-flash-vl"
+      },
+      "links": {
+        "checkpoint": "https://huggingface.co/inclusionAI/Ling-3.0-flash-VL",
+        "weights": "https://huggingface.co/Baekpica/Ling-3.0-flash-VL-Mixed-Quant-GGUF"
+      },
+      "recipes": [
+        {
+          "quant": "Mixed Q4_K/Q5_K experts + BF16 vision (MQ-Q5-KDA-VIT-BF16)",
+          "size_gib": 78.3233,
+          "bpw": 5.3512,
+          "value_note": "bpw is the language tower's effective average; complete multimodal residency is 78.3233 GiB including the BF16 vision tower and projector.",
+          "engine": "ds4-dfm-rs",
+          "split": "single Spark + two KV banks",
+          "units": 1,
+          "max_ctx": 65536,
+          "prefill": [
+            {"ctx": 8192, "tps": 2048},
+            {"ctx": 65536, "tps": 1423}
+          ],
+          "decode": [{"ctx": 0, "tps": 24.53}],
+          "note": "Publisher-reported single-Spark mixed-quant recipe with raw sweep CSVs. The 2K–64K #50 sweep reports mean prefill 1,736 tok/s and 1,423 tok/s at 65,536 tokens, with mean decode 24.53 tok/s; the 8K point is 2,048 tok/s. Complete multimodal residency is 78.3233 GiB and language-tower effective bpw is 5.3512. Qualified two-bank context is 65,536 tokens (native 131,072), with no MTP, video, full-131K session, or published quality benchmark. Custom ds4-dfm-rs runtime is required.",
+          "source": {
+            "label": "Baekpica, VL mixed-quant ds4",
+            "url": "https://huggingface.co/Baekpica/Ling-3.0-flash-VL-Mixed-Quant-GGUF"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ling-3-0-tiny",
+      "name": "Ling-3.0-tiny",
+      "family": "InclusionAI Ling",
+      "params_total_b": 7.9,
+      "params_active_b": 1.3,
+      "params_note": "Official card: 7.9B total / 1.3B active",
+      "released": "2026-08",
+      "kv_kib_per_token": null,
+      "aa": {
+        "intelligence": null,
+        "url": "https://artificialanalysis.ai/models/ling-3-0-tiny"
+      },
+      "links": {
+        "checkpoint": "https://huggingface.co/inclusionAI/Ling-3.0-tiny",
+        "cookbook": "https://docs.sglang.io/cookbook/autoregressive/InclusionAI/Ling-3.0-tiny"
+      },
+      "recipes": [
+        {
+          "quant": "Official FP8 (DGX Spark)",
+          "bpw": 8.0,
+          "engine": "SGLang/vLLM official cookbook",
+          "split": "single Spark, TP=1",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 8192, "tps": 105}],
+          "note": "Official model card reports approximately 100–105 tokens/s on one DGX Spark with FP8 and about 8.34 GiB peak memory at an 8K context. The card also provides a 262,144-token YaRN recipe; the headline speed measurement is at 8K, not a full-context benchmark. No prefill tok/s is stated.",
+          "source": {
+            "label": "inclusionAI, official Tiny FP8",
+            "url": "https://huggingface.co/inclusionAI/Ling-3.0-tiny"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ling-3-1-flash",
+      "name": "Ling-3.1-flash",
+      "family": "InclusionAI Ling",
+      "params_total_b": 560,
+      "params_active_b": 25,
+      "params_note": "Official card: 560B total / 25B active; Hub metadata reports about 572B",
+      "released": "2026-10",
+      "kv_kib_per_token": null,
+      "aa": {
+        "intelligence": null,
+        "url": "https://artificialanalysis.ai/models/ling-3-1-flash",
+        "note": "The AA URL later resolves to Ling 3.1 Flash 1019. The original 3.1 score is kept separately from the 1019 revision using dated snapshots."
+      },
+      "links": {
+        "checkpoint": "https://huggingface.co/inclusionAI/Ling-3.1-flash",
+        "weights": "https://huggingface.co/bertholomus/Ling-3.1-flash-EXL3-3.03bpw"
+      },
+      "recipes": [
+        {
+          "quant": "EXL3 mul1 3.03 bpw + MTP-4 (Bertholomus TP=2)",
+          "bpw": 3.03,
+          "engine": "TensorFold ling-3.1-tp2 + bailing_v3",
+          "split": "TP=2, direct RoCE",
+          "units": 2,
+          "max_ctx": 196608,
+          "prefill": [
+            {"ctx": 31744, "tps": 587},
+            {"ctx": 122880, "tps": 359},
+            {"ctx": 195584, "tps": 279}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 47.9},
+            {"ctx": 31744, "tps": 40.3},
+            {"ctx": 122880, "tps": 32.2},
+            {"ctx": 195584, "tps": 29.8}
+          ],
+          "note": "Publisher-reported original Ling 3.1 recipe on two GB10 Sparks with MTP drafting. Drafted decode is 39.8–47.9 tok/s on prompts up to 8K (23.6–24.1 serial), 40.3 at 31K, 32.2 at 122K and 29.8 at 191K. Prompt rates are 595–703 tok/s from 1K–8K, 587 at 31K, 359 at 122K and 279 at 191K. The tested window is 196,608 tokens with drafting; 262,144 with MTP does not fit, and the model card's 1M claim was not run. Weights use 104 GiB/rank with about 2 GiB free. Quality against the original FP8 model is not measured; only engine arithmetic and 6/6 drafting parity are reported.",
+          "source": {
+            "label": "Bertholomus, original 3.1 EXL3 TP=2",
+            "url": "https://huggingface.co/bertholomus/Ling-3.1-flash-EXL3-3.03bpw"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ling-3-1-flash-1019",
+      "recipes": [
+        {
+          "quant": "EXL3 mul1 3.03 bpw + MTP-4 (Bertholomus TP=2)",
+          "bpw": 3.03,
+          "engine": "TensorFold ling-3.1-tp2 + bailing_v3",
+          "split": "TP=2, direct RoCE",
+          "units": 2,
+          "max_ctx": 262144,
+          "prefill": [
+            {"ctx": 36864, "tps": 696},
+            {"ctx": 261120, "tps": 224}
+          ],
+          "decode": [
+            {"ctx": 0, "tps": 39.3},
+            {"ctx": 261120, "tps": 29.1}
+          ],
+          "note": "Publisher-reported Ling 3.1 Flash 1019 recipe on two GB10 Sparks, distinct from the existing ajensenwaud 2.71 bpw row. Drafted decode is 35.1–39.3 tok/s on prompts up to 6.6K (22.5–24.1 serial), and 28.8–29.1 at approximately 255K. Prompt rates are 568–696 tok/s from 2K–36K and 224 at approximately 255K. The tested window is 262,144 tokens; the model card's 1M window was not run. Weights use 103.4 GiB/rank with about 2–4 GiB free. Quality against original FP8 is not measured; drafting parity is 6/6.",
+          "source": {
+            "label": "Bertholomus, 1019 EXL3 TP=2",
+            "url": "https://huggingface.co/bertholomus/Ling-3.1-flash-1019-EXL3-3.03bpw"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ling-3-2-air",
+      "recipes": [
+        {
+          "quant": "NVFP4-A16 + MTP n=1 (primitive-ai)",
+          "bpw": 4.0,
+          "engine": "vLLM nightly + tonyd2wild patches",
+          "split": "single Spark, TP=1",
+          "units": 1,
+          "max_ctx": 262144,
+          "decode": [{"ctx": 0, "tps": 41.2}],
+          "concurrent": [{"c": 8, "ctx": 0, "tps": 30}],
+          "note": "Publisher-reported NVIDIA forum result for primitive-ai/Ling-3.2-air-NVFP4A16 on one GB10: single-stream 41.2 code / 47.3 reasoning / 37.1 prose tok/s, with real eight-lane agent work around 20–30 tok/s (the c8 value is the upper end). Prefill is reported only as approximately 2,400–2,700 tok/s, so no prompt-length value is assigned. The recipe uses a 262,144-token window, MTP n=1, a 1,954,682-token KV pool, 72.5 GiB resident weights and 93.1 GiB engine reservation. The A16 activation config is derived from byte-identical NVFP4 shards; the forum author did not independently run the vendor benchmark comparisons.",
+          "source": {
+            "label": "vp011978, Air NVFP4-A16",
+            "url": "https://forums.developer.nvidia.com/t/ling-3-2-air-nvfp4-a16-on-a-single-dgx-spark-installed-measured-working/390341"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ling-3-3-flash",
+      "name": "Ling-3.3-flash",
+      "family": "InclusionAI Ling",
+      "params_total_b": 560,
+      "params_active_b": 25,
+      "params_note": "Official card: 560B total / 25B active; Hub metadata reports about 564B including multimodal/draft components",
+      "released": "2026-12-25",
+      "kv_kib_per_token": null,
+      "aa": {
+        "intelligence": null,
+        "url": "https://artificialanalysis.ai/models/ling-3-3-flash"
+      },
+      "links": {
+        "checkpoint": "https://huggingface.co/inclusionAI/Ling-3.3-flash",
+        "dspark": "https://huggingface.co/inclusionAI/Ling-3.3-flash-dspark",
+        "weights": "https://huggingface.co/BobClawblaw/Ling-3.3-flash-EXL3-2.5bpw-mul1",
+        "basalt": "https://huggingface.co/Xylolabs/Ling-3.3-flash-Basalt"
+      },
+      "recipes": [
+        {
+          "quant": "EXL3 mul1 2.5 bpw + FP8 backbone + official DSpark (TP=2)",
+          "size_gib": 178.12,
+          "bpw": 2.5,
+          "engine": "TensorFold feat/ling33-cuda-4xspark-perf @ a461b5467a",
+          "split": "TP=2, dual-rail RoCE",
+          "units": 2,
+          "max_ctx": 262144,
+          "prefill": [
+            {"ctx": 4142, "tps": 544.6},
+            {"ctx": 16429, "tps": 470.0},
+            {"ctx": 32813, "tps": 445.7}
+          ],
+          "decode": [{"ctx": 0, "tps": 29.8}],
+          "note": "Publisher-reported two-Spark Ling 3.3 recipe with the official BF16 DSpark drafter. Overall drafted decode is 29.8 tok/s versus 14.2 plain (2.10x), with prose 21.9, code 34.5 and structured 35.0 tok/s; greedy parity is 4/4. Cold prefill is 544.6 tok/s at 4,142 tokens, 470.0 at 16,429 and 445.7 at 32,813. Checkpoint is 178.12 GiB, with 101.54 GiB residency and about 11 GiB free per rank. Vision passes 6/6; MMLU 52/57 and GSM8K 48/50 are publisher-reported. The 4x Spark results are excluded.",
+          "source": {
+            "label": "cantkow, Ling 3.3 EXL3 TP=2",
+            "url": "https://github.com/cantkow/ling-33-flash-exl3-2p5bpw-2x-dgx-sparks"
+          }
+        },
+        {
+          "quant": "IQ1_M routed experts + Basalt SSD cache (single Spark)",
+          "bpw": 1.0,
+          "value_note": "bpw describes the roughly 1-bit routed experts, with some IQ2_XXS; it is not a whole-model average.",
+          "engine": "Basalt d24e770 + Xylolabs patch",
+          "split": "single Spark + SSD expert cache",
+          "units": 1,
+          "max_ctx": 65536,
+          "prefill": [{"ctx": 512, "tps": 62.98}],
+          "decode": [{"ctx": 65536, "tps": 4.48}],
+          "note": "Experimental single-Spark Basalt recipe using the 139.1 GB IQ1_M pack. Default context is 65,536 tokens: pp512 is 62.98 tok/s including time to the first output ID, and tg128 is 4.48 tok/s on a counting prompt. Peak shared use is 110.95 GiB with 10.74 GiB minimum available. The publisher's IQ1_M accuracy is weak (chat KL 0.4246, top-1 78.8%), and a 19,953-token request took 391 s to first token. This is a measured alternative, not a recommended replacement for the two-Spark EXL3 row.",
+          "source": {
+            "label": "Xylolabs, Ling 3.3 Basalt TP=1",
+            "url": "https://huggingface.co/Xylolabs/Ling-3.3-flash-Basalt"
+          }
+        }
+      ]
+    }
+  ]
+}

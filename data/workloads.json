@@ -50,5 +50,8 @@
   "qwen4-35b-a3b|fly9i|EXL3 4-bit trunk + 6-bit experts (E4AH-X6; TP=1)": {"code": 127.6, "prose": 103.9},
   "mistral-5-flash|ericlewis|Online NVFP4 trunk + 3-bit MoE (Q2 champion; TP=2)": {"code": 60.3, "prose": 53.8},
   "mistral-5-flash|eidonix|BVT v3.1 2.50 bpw + MXFP8 GDP + NVFP4 MTP-5 (TP=2)": {"code": 30.1, "prose": 25.0},
-  "mistral-5-flash|rafaelcaricio|EXL3 mul1 3.0 bpw + native MTP-3 + FP8 Sparse-DSA KV (DGPP TP=2)": {"code": 37.13, "prose": 41.48}
+  "mistral-5-flash|rafaelcaricio|EXL3 mul1 3.0 bpw + native MTP-3 + FP8 Sparse-DSA KV (DGPP TP=2)": {"code": 37.13, "prose": 41.48},
+  "ling-3-0-flash|sudoingX|Official INT4 + MTP n=1 (vLLM-ling-v3)": {"code": 40.9, "prose": 38.7},
+  "ling-3-2-air|vp011978|NVFP4-A16 + MTP n=1 (primitive-ai)": {"code": 41.2, "prose": 37.1},
+  "ling-3-3-flash|cantkow|EXL3 mul1 2.5 bpw + FP8 backbone + official DSpark (TP=2)": {"code": 34.5, "prose": 21.9}
 }
