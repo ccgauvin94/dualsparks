@@ -1,0 +1,126 @@
+{
+  "source": {
+    "label": "fly9i/spark-engine current GB10 recipes",
+    "url": "https://github.com/fly9i/spark-engine"
+  },
+  "models": [
+    {
+      "id": "deepseek-v4-1-flash-1214",
+      "recipes": [
+        {
+          "quant": "Official MXFP4/FP8 + S2 NVMe expert cache (TP=2; v0.4.0)",
+          "bpw": 5.35,
+          "engine": "spark-engine v0.4.0 pure Rust + CUDA 13.5",
+          "split": "TP=2, RoCE + S2 NVMe expert cache",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 8172, "tps": 3369},
+            {"ctx": 16364, "tps": 5211},
+            {"ctx": 32748, "tps": 5714},
+            {"ctx": 65516, "tps": 6005}
+          ],
+          "decode": [{"ctx": 0, "tps": 78.7}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 121.6}],
+          "note": "Publisher-reported v0.4.0 TP2 results over pure-Rust HTTP with clean cold prompts. Greedy C1: code 78.7, prose 52.3, structured 106.3 tok/s; C4: code 121.6, prose 87.4, structured 202.6. Sampled T=1 C1: code 71.3, prose 44.3, zh_prose 35.4, qa 34.4. Cold E2E prefill uses the listed exact prompt lengths and zero prefix-cache hits. The publisher describes the defaults as lossless; official MXFP4/FP8 weights are already quantized, and TP2 uses S2 scale compression plus a hot-expert NVMe cache rather than holding the full checkpoint resident. The repository contains benchmark scripts but no checked-in raw result JSONs, so these numbers are not independently reproduced here. bpw is an estimate from the approximately 510 GB checkpoint; resident fit is not claimed. TP3 numbers are excluded.",
+          "source": {
+            "label": "fly9i, spark-engine DS41 TP=2 v0.4.0",
+            "url": "https://github.com/fly9i/spark-engine/blob/main/docs/benchmarks.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen4-35b-a3b",
+      "recipes": [
+        {
+          "quant": "Official FP8 (spark-engine TP=1)",
+          "bpw": 8.0,
+          "engine": "spark-engine v0.4.0 / Qwen4",
+          "split": "single Spark",
+          "units": 1,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 4096, "tps": 2723},
+            {"ctx": 16384, "tps": 2790},
+            {"ctx": 65536, "tps": 2659}
+          ],
+          "decode": [{"ctx": 0, "tps": 85.7}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 163.3}],
+          "note": "Detailed docs/qwen4.md table after the 2026-12-07 official MTP update, one GB10 Spark with a 1M-token KV pool. Served C1 at T=0.7 with thinking on: prose 60.3, structured 98.6, code 85.7 tok/s; greedy prose 69.2. C4: prose 129.4, structured 190.4, code 163.3, greedy prose 142.7. Prefill is the detailed table's mean of 3 new texts at 4K/16K/64K; the README summary has different values and is not mixed in. Official FP8 routed experts; other weights are BF16. Resident memory with 1M KV and vision is 84.2 GiB.",
+          "source": {
+            "label": "fly9i, spark-engine Qwen4 official FP8 TP=1",
+            "url": "https://github.com/fly9i/spark-engine/blob/main/docs/qwen4.md"
+          }
+        },
+        {
+          "quant": "EXL3 6-bit trunk + 6-bit experts (E6AH-X6; TP=1)",
+          "bpw": 6.0,
+          "engine": "spark-engine v0.4.0 / Qwen4",
+          "split": "single Spark",
+          "units": 1,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 4096, "tps": 2964},
+            {"ctx": 16384, "tps": 2873},
+            {"ctx": 65536, "tps": 2750}
+          ],
+          "decode": [{"ctx": 0, "tps": 119.1}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 197.3}],
+          "note": "Detailed docs/qwen4.md table after the 2026-12-07 official MTP update, one GB10 Spark with a 1M-token KV pool. E6AH-X6 is a lossy 6-bit trunk + 6-bit routed-expert recipe quantized from original BF16. Served C1 at T=0.7 with thinking on: prose 95.7, structured 134.3, code 119.1 tok/s; greedy prose 96.9. C4: prose 176.5, structured 248.9, code 197.3, greedy prose 193.1. Prefill is the detailed table's mean of 3 new texts at 4K/16K/64K. Resident memory is 74.4 GiB with 1M KV and vision, or 55.3 GiB with optional NVMe PLE offload (which is slower for decode).",
+          "source": {
+            "label": "fly9i, spark-engine Qwen4 E6AH-X6 TP=1",
+            "url": "https://github.com/fly9i/spark-engine/blob/main/docs/qwen4.md"
+          }
+        },
+        {
+          "quant": "EXL3 4-bit trunk + 6-bit experts (E4AH-X6; TP=1)",
+          "bpw": 4.0,
+          "value_note": "bpw is the nominal 4-bit trunk precision; routed experts are 6-bit, so this is not an effective whole-model average.",
+          "engine": "spark-engine v0.4.0 / Qwen4",
+          "split": "single Spark",
+          "units": 1,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 4096, "tps": 2994},
+            {"ctx": 16384, "tps": 3050},
+            {"ctx": 65536, "tps": 2892}
+          ],
+          "decode": [{"ctx": 0, "tps": 127.6}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 224.5}],
+          "note": "Detailed docs/qwen4.md table after the 2026-12-07 official MTP update, one GB10 Spark with a 1M-token KV pool. E4AH-X6 is a lossy 4-bit trunk + 6-bit routed-expert recipe quantized from original BF16; bpw above is the nominal trunk precision, not a whole-model average. Served C1 at T=0.7 with thinking on: prose 103.9, structured 152.0, code 127.6 tok/s; greedy prose 109.5. C4: prose 187.4, structured 266.4, code 224.5, greedy prose 196.5. Prefill is the detailed table's mean of 3 new texts at 4K/16K/64K. Resident memory is 73.9 GiB with 1M KV and vision.",
+          "source": {
+            "label": "fly9i, spark-engine Qwen4 E4AH-X6 TP=1",
+            "url": "https://github.com/fly9i/spark-engine/blob/main/docs/qwen4.md"
+          }
+        }
+      ]
+    },
+    {
+      "id": "qwen3-8-flash-next",
+      "recipes": [
+        {
+          "quant": "EXL3 4.05 bpw + FP8 KV (spark-engine TP=1)",
+          "bpw": 4.05,
+          "engine": "spark-engine v0.4.0 / Qwen",
+          "split": "single Spark",
+          "units": 1,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 13449, "tps": 2056},
+            {"ctx": 13456, "tps": 2084},
+            {"ctx": 77204, "tps": 1994},
+            {"ctx": 77274, "tps": 1976}
+          ],
+          "decode": [{"ctx": 0, "tps": 68.4}],
+          "concurrent": [{"c": 4, "ctx": 0, "tps": 139.2}],
+          "note": "Detailed docs/benchmarks.md table for Qwen3.8-Flash-Next on one GB10 Spark. Greedy thinking-off prose C1 is 68.4 tok/s and C4 aggregate is 139.2; structured greedy C1/C4 is 157.8/310.3. Prefill uses the two exact prompt lengths at each size: 13,449/13,456 tokens at 2,056/2,084 tok/s and 77,204/77,274 tokens at 1,994/1,976 tok/s. EXL3 4.05 bpw with FP8 KV; native 1M context with YaRN above 262K, while the published prefill measurements top out around 77K. Checkpoint is about 101 GB on disk including a 39 GB n-gram table; KV pool is about 14 GiB.",
+          "source": {
+            "label": "fly9i, spark-engine Qwen3.8 TP=1",
+            "url": "https://github.com/fly9i/spark-engine/blob/main/docs/benchmarks.md"
+          }
+        }
+      ]
+    }
+  ]
+}

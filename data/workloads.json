@@ -43,5 +43,9 @@
   "tencent-hy4-1-flash|PlusTen-AI|INT4 original + FP8 Engram + DFly2.1 (Plus custom engine)": {"code": 57.2, "prose": 53.1},
   "tencent-hy4-1-flash|atakann|NVFP4 experts + FP8 Engram (atakans; vLLM TP=2)": {"code": 55.6, "prose": 21.5},
   "tencent-hy4-1-flash|Preyazz|NVFP4 all-MLP + FP8 Engram (Preyazz; vLLM TP=2)": {"code": 51.7},
-  "tencent-hy4-1-flash|cglab|FITQ2 3.05 bpw + DFly2.1 (WarpGrid TP=1)": {"code": 50.36}
+  "tencent-hy4-1-flash|cglab|FITQ2 3.05 bpw + DFly2.1 (WarpGrid TP=1)": {"code": 50.36},
+  "deepseek-v4-1-flash-1214|fly9i|Official MXFP4/FP8 + S2 NVMe expert cache (TP=2; v0.4.0)": {"code": 78.7, "prose": 52.3},
+  "qwen4-35b-a3b|fly9i|Official FP8 (spark-engine TP=1)": {"code": 85.7, "prose": 60.3},
+  "qwen4-35b-a3b|fly9i|EXL3 6-bit trunk + 6-bit experts (E6AH-X6; TP=1)": {"code": 119.1, "prose": 95.7},
+  "qwen4-35b-a3b|fly9i|EXL3 4-bit trunk + 6-bit experts (E4AH-X6; TP=1)": {"code": 127.6, "prose": 103.9}
 }
