@@ -39,5 +39,9 @@
   "deepseek-v4-1-flash-1214|knapcio|Lossless original weights + NVMe offload (TP=2)": {"code": 55.8, "prose": 46.5},
   "deepseek-v4-1-flash-1214|knapcio|Lossless original weights + NVMe offload (TP=1)": {"code": 19.8, "prose": 19.2},
   "deepseek-v4-1-flash-1214|wojo|EXL3 2.8 bpw + FP8 KV (Plus-Ten; Turbo; expert top-p 0.85)": {"code": 102.1, "prose": 65.1},
-  "deepseek-v4-1-flash-1214|wojo|EXL3 2.8 bpw + FP8 KV (Plus-Ten; Sprint; expert top-p 0.85)": {"code": 103.3, "prose": 66.1}
+  "deepseek-v4-1-flash-1214|wojo|EXL3 2.8 bpw + FP8 KV (Plus-Ten; Sprint; expert top-p 0.85)": {"code": 103.3, "prose": 66.1},
+  "tencent-hy4-1-flash|PlusTen-AI|INT4 original + FP8 Engram + DFly2.1 (Plus custom engine)": {"code": 57.2, "prose": 53.1},
+  "tencent-hy4-1-flash|atakann|NVFP4 experts + FP8 Engram (atakans; vLLM TP=2)": {"code": 55.6, "prose": 21.5},
+  "tencent-hy4-1-flash|Preyazz|NVFP4 all-MLP + FP8 Engram (Preyazz; vLLM TP=2)": {"code": 51.7},
+  "tencent-hy4-1-flash|cglab|FITQ2 3.05 bpw + DFly2.1 (WarpGrid TP=1)": {"code": 50.36}
 }

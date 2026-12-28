@@ -1,0 +1,115 @@
+{
+  "source": {
+    "label": "Hy4.1 Flash — best five public DGX Spark recipes, reviewed 2026-12-27",
+    "url": "https://github.com/Tencent-Hunyuan/Hy4.1-flash"
+  },
+  "models": [
+    {
+      "id": "tencent-hy4-1-flash",
+      "recipes": [
+        {
+          "quant": "NVFP4 experts + FP8G linear + DFly2.1 (TensorFold config C)",
+          "bpw": 4.0,
+          "engine": "TensorFold (patched hy41-nvfp4-tp2)",
+          "split": "TP=2, RoCEv2 + NVMe Engram",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [{"ctx": 42600, "tps": 1380}],
+          "decode": [{"ctx": 0, "tps": 61.8}],
+          "concurrent": [
+            {"c": 2, "ctx": 0, "tps": 69.5},
+            {"c": 3, "ctx": 0, "tps": 87.7}
+          ],
+          "note": "Publisher-reported config C (all + DFly2.1) on two GB10 Sparks. C1 short decode 61.8; reasoning high 55.9; sparse 43.3; tool JSON call 92.4; copy-friendly C1/C2/C3 89.7/92.7/162.0 tok/s. Standard C2/C3 aggregate 69.5/87.7. Mixed 42.6K uncached prefill with active decode is 1,380 tok/s. Model memory is 50.69 GiB/Spark plus a 25.52 GiB KV arena; custom patched TensorFold and NVMe Engram are required.",
+          "source": {
+            "label": "canadoce, TensorFold TP=2 config C",
+            "url": "https://github.com/canadoce/Hy4.1-Flash-NVFP4-2x-DGX-Sparks-TensorFold"
+          }
+        },
+        {
+          "quant": "INT4 original + FP8 Engram + DFly2.1 (Plus custom engine)",
+          "bpw": 4.0,
+          "engine": "Plus 2.0.6 custom C++/CUDA",
+          "split": "TP=2, ConnectX-7 RDMA",
+          "units": 2,
+          "max_ctx": 1048576,
+          "prefill": [
+            {"ctx": 16384, "tps": 3732},
+            {"ctx": 32768, "tps": 3841},
+            {"ctx": 65536, "tps": 3889},
+            {"ctx": 131072, "tps": 3845}
+          ],
+          "decode": [{"ctx": 8192, "tps": 57.2}],
+          "concurrent": [{"c": 4, "ctx": 8192, "tps": 141.2}],
+          "note": "Publisher-reported Engine 2.0.0 benchmark table at 8K context, thinking max, T=0.9, 2,048 output tokens: code 57.2, JSON 61.1, prose 53.1 at C1; C4 totals code 141.2, JSON 141.6, prose 112.8. Cold prefill is one request at 16K/32K/64K/128K. Original tencent/Hy4.1-flash-INT4 weights with FP8 Engram by default; checkpoint is 215.4 GB on each node and the engine holds about 81 GiB/Spark. The README labels the table Engine 2.0.0 while /version reports Plus 2.0.6.",
+          "source": {
+            "label": "PlusTen-AI, custom Plus engine TP=2",
+            "url": "https://github.com/PlusTen-AI/HY4.1-Flash-TP2"
+          }
+        },
+        {
+          "quant": "NVFP4 experts + FP8 Engram (atakans; vLLM TP=2)",
+          "bpw": 4.0,
+          "engine": "vLLM hy41-flash",
+          "split": "TP=2 + expert parallel, QSFP",
+          "units": 2,
+          "max_ctx": 262144,
+          "prefill": [
+            {"ctx": 32768, "tps": 2203},
+            {"ctx": 65536, "tps": 2788},
+            {"ctx": 131072, "tps": 2115}
+          ],
+          "decode": [{"ctx": 0, "tps": 55.6}],
+          "note": "Publisher-reported on two GB10 Sparks, thinking off, T=1, 700 output tokens, median of 3: code 55.6, JSON 48.6, rewrite 47.7, explain 34.9, translate 23.9, story 21.5 tok/s. Prompt-depth decode (first/second turn): 32K 33.5/35.0, 64K 25.5/37.2, 128K 24.5/31.5. Stock vLLM with TP=2 + expert parallel, DFly=7 and 262,144 context; checkpoint is 164.9 GB and lowest free memory was 13–14 GiB/Spark. FP8 Engram RMS error is 2.58–2.60%.",
+          "source": {
+            "label": "atakann, vLLM TP=2 NVFP4+FP8 Engram",
+            "url": "https://github.com/atakann/dgx-spark-recipes/blob/main/recipes/llm/hy4.1-flash-nvfp4-vllm-tp2.yaml"
+          }
+        },
+        {
+          "quant": "NVFP4 all-MLP + FP8 Engram (Preyazz; vLLM TP=2)",
+          "size_gib": 153.5,
+          "bpw": 4.0,
+          "engine": "vLLM hy41-flash",
+          "split": "TP=2 + expert parallel, RoCEv2",
+          "units": 2,
+          "max_ctx": 262144,
+          "prefill": [
+            {"ctx": 46883, "tps": 1952.1},
+            {"ctx": 94333, "tps": 2384.6},
+            {"ctx": 188583, "tps": 2487.9}
+          ],
+          "decode": [{"ctx": 0, "tps": 51.7}],
+          "note": "Publisher-reported independent all-MLP NVFP4 + FP8 Engram checkpoint, zero SSD offload, stock vLLM TP=2 + EP, 262K context and DFly=7. Coding no-think 51.70 tok/s; reasoning 46.80. Prompt-depth table: 46,883 tokens prefill 1,952.1 / decode 30.00; 94,333 tokens 2,384.6 / 30.86; 188,583 tokens 2,487.9 / 23.87. Checkpoint is 153.5 GiB (164.8 GB); vLLM reports 48.33 GiB weights + 18.8 GiB KV per Spark. A separate 32K DFly=5 comparison is not mixed into this row.",
+          "source": {
+            "label": "Preyazz, vLLM TP=2 NVFP4+FP8 Engram",
+            "url": "https://huggingface.co/Preyazz/Hy4.1-flash-NVFP4-EngramFP8"
+          }
+        },
+        {
+          "quant": "FITQ2 3.05 bpw + DFly2.1 (WarpGrid TP=1)",
+          "size_gib": 83.58,
+          "bpw": 3.05,
+          "engine": "WarpGrid v0.12.1+",
+          "split": "single Spark, TP=1",
+          "units": 1,
+          "max_ctx": 262144,
+          "prefill": [
+            {"ctx": 6144, "tps": 1098},
+            {"ctx": 16384, "tps": 1447}
+          ],
+          "decode": [{"ctx": 0, "tps": 32.16}],
+          "concurrent": [
+            {"c": 2, "ctx": 0, "tps": 40.62},
+            {"c": 4, "ctx": 0, "tps": 127.36}
+          ],
+          "note": "Publisher-reported GB10 row for FITQ2 3.05 bpw of Hy4.1 INT4, 83.58 GiB fully resident with zero disk offload, WarpGrid v0.12.1+, single Spark, 4×262,144 context pool, FP8 KV and vision. DFly2.1 C1 mean 32.16 tok/s (code 49.34–50.36); C2 40.62; C4 code 127.36 and prose 74.02. Prefill uses chunk=2048: 1,098 tok/s at approximately 6K and 1,447 at approximately 16K. The Decode column uses the code override; the mean and prose concurrency figures remain in this note. Strix Halo and Apple M5 Max results are excluded.",
+          "source": {
+            "label": "cglab, FITQ2 3.05 WarpGrid TP=1",
+            "url": "https://huggingface.co/cglab-org/Hy4.1-flash-FITQ2-3.05bpw"
+          }
+        }
+      ]
+    }
+  ]
+}
